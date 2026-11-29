@@ -153,10 +153,13 @@ const catalogJSON = JSON.stringify(catalog).replace(/</g, '\\u003c');
         Order instantly on WhatsApp · COD
       </a>
 
-      <a href="/resell"
-         class="mt-3 w-full h-[46px] rounded-full border border-gold/60 text-gold-dark text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-gold/10 transition-colors flex items-center justify-center gap-2">
-        💼 Resell this piece &amp; earn margin →
-      </a>
+      {p.affiliateUrl && (
+        <a href={p.affiliateUrl}
+           target="_blank" rel="noopener noreferrer"
+           class="mt-3 w-full h-[46px] rounded-full border border-stone-300 text-stone-700 text-[10px] uppercase tracking-[0.18em] font-semibold hover:border-ink hover:text-ink hover:bg-stone-50 transition-colors flex items-center justify-center gap-2">
+          <span>⚡ View &amp; Buy on Marketplace (Meesho / Partner) ↗</span>
+        </a>
+      )}
 
       <!-- Pincode checker -->
       <div class="mt-7 rounded-2xl border border-stone-200 bg-white/70 p-5">
