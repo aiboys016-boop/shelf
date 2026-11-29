@@ -7,10 +7,10 @@ const { activeNav = '' } = Astro.props;
 
 const LINKS = [
   { href: '/', label: 'Store', key: 'store' },
+  { href: '/shop', label: 'Shop All', key: 'shop' },
   { href: '/women', label: "Women's", key: 'women' },
   { href: '/men', label: "Men's", key: 'men' },
-  { href: '/deals', label: 'Deals', key: 'deals' },
-  { href: '/resell', label: 'Resell & Earn', key: 'resell' },
+  { href: '/deals', label: 'Deals Vault', key: 'deals' },
 ];
 ---
 
@@ -19,7 +19,7 @@ const LINKS = [
   <div class="flex whitespace-nowrap animate-marquee text-[10px] uppercase tracking-[0.28em] font-medium">
     {[0, 1].map(() => (
       <div class="flex shrink-0">
-        {['Complimentary COD shipping over ₹499', 'AW/26 editorial drop — live now', 'Resellers earn up to 15% commission', 'Verified lowest prices, handpicked daily'].map((t) => (
+        {['Complimentary COD shipping over ₹499', 'AW/26 editorial drop — live now', 'Curated luxury couture drops — handpicked daily', 'Verified lowest prices, authentic fabrics'].map((t) => (
           <span class="mx-8 flex items-center gap-3">
             <span class="w-1 h-1 rounded-full bg-gold inline-block"></span>{t}
           </span>
@@ -96,10 +96,10 @@ const LINKS = [
         </button>
 
         <a
-          href="/resell"
+          href="/deals"
           class="hidden lg:inline-flex ml-3 items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-gold-dark transition-colors duration-300"
         >
-          Start Earning
+          Deals Vault
         </a>
       </div>
     </div>
