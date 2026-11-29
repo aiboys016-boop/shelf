@@ -313,3 +313,159 @@ export async function getLiveOrders() {
   }
 }
 
+// ── Wishlink Re-Engineered: Platform Detector ──
+export function detectPlatform(url = '') {
+  const u = String(url || '').toLowerCase();
+  if (u.includes('myntra')) return 'Myntra';
+  if (u.includes('amazon') || u.includes('amzn')) return 'Amazon';
+  if (u.includes('ajio')) return 'Ajio';
+  if (u.includes('zara')) return 'Zara';
+  if (u.includes('flipkart')) return 'Flipkart';
+  if (u.includes('nykaa')) return 'Nykaa';
+  if (u.includes('urbanic')) return 'Urbanic';
+  if (u.includes('meesho')) return 'Meesho';
+  return 'Meesho';
+}
+
+// ── Creator Profiles (for Wishlink Storefronts) ──
+export const CREATOR_PROFILES = {
+  shreya_fits: {
+    handle: 'shreya_fits',
+    name: 'Shreya Malhotra',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+    bio: 'Streetwear & thrift aesthetics 🎀 140k fam\nReel outfits & viral finds from Meesho, Myntra & Amazon 👇',
+    followers: '18.4K',
+    productsCount: 34,
+    instagram: 'https://instagram.com/shreya_fits',
+  },
+  malvikasitlani: {
+    handle: 'malvikasitlani',
+    name: 'Malvika Sitlani',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
+    bio: 'Building MASIC 💛 802k+ YouTube fam\nTap any reel to grab exact outfits & makeup looks 👇',
+    followers: '32.1K',
+    productsCount: 55,
+    instagram: 'https://instagram.com/malvikasitlaniofficial',
+  },
+  aarav_street: {
+    handle: 'aarav_street',
+    name: 'Aarav Mehta',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+    bio: 'Men oversized drip & boot aesthetics ⚡\nBest streetwear steals curated across marketplaces',
+    followers: '45.2K',
+    productsCount: 28,
+    instagram: 'https://instagram.com/aarav_street',
+  },
+  self_official: {
+    handle: 'self_official',
+    name: 'SELF. Studio',
+    avatar: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80',
+    bio: 'Official curated collective ⚡ Handpicked editorial drops & lowest price finds',
+    followers: '120K',
+    productsCount: 60,
+    instagram: 'https://instagram.com',
+  },
+};
+
+// ── Reel & Post Feeds with Tagged Products ──
+export const STATIC_REELS = [
+  {
+    id: 'reel-1',
+    creator: 'shreya_fits',
+    type: 'reels',
+    title: 'College Outfits Under ₹499 You Need 🎀',
+    caption: 'Everything linked below! Direct checkout on Meesho & Myntra with COD.',
+    media: '/images/women/w1-corset-top.webp',
+    views: '248K',
+    likes: '18.2K',
+    productIds: ['shf-1', 'shf-5', 'shf-j1'],
+  },
+  {
+    id: 'reel-2',
+    creator: 'shreya_fits',
+    type: 'reels',
+    title: 'Y2K Cargo Pants + Baby Tee Airport Drip ✈️',
+    caption: 'The most flattering cargos from Meesho + silver Cuban chain set.',
+    media: '/images/women/w2-linen-dress.webp',
+    views: '195K',
+    likes: '14.5K',
+    productIds: ['shf-c1', 'shf-t1', 'shf-b1'],
+  },
+  {
+    id: 'reel-3',
+    creator: 'aarav_street',
+    type: 'reels',
+    title: 'Top 3 Winter Chelsea Boots & Jackets You Actually Need ❄️',
+    caption: 'Stop overpaying for boots! Found the exact suede pairs under ₹800.',
+    media: '/images/men/m4-chelsea.webp',
+    views: '310K',
+    likes: '28.6K',
+    productIds: ['shf-b1', 'shf-m1', 'shf-c1'],
+  },
+  {
+    id: 'reel-4',
+    creator: 'malvikasitlani',
+    type: 'reels',
+    title: 'Haute Festive Chikankari Set Styling ✨',
+    caption: 'My favorite Lucknowi Chikankari set with golden drop studs.',
+    media: '/images/women/w3-kurti.webp',
+    views: '520K',
+    likes: '42.1K',
+    productIds: ['shf-3', 'shf-5'],
+  },
+  {
+    id: 'post-1',
+    creator: 'shreya_fits',
+    type: 'posts',
+    title: 'Saturday Sunset Golden Hour Fit 🌅',
+    caption: 'Cropped cardigan + earrings styling for dinner.',
+    media: '/images/women/w4-cardigan.webp',
+    views: '85K',
+    likes: '9.8K',
+    productIds: ['shf-4', 'shf-5'],
+  },
+  {
+    id: 'post-2',
+    creator: 'aarav_street',
+    type: 'posts',
+    title: 'Tactile Heavyweight Flannel Shoot 🍂',
+    caption: 'Minimalist streetwear outfit breakdown.',
+    media: '/images/men/m2-shacket.webp',
+    views: '112K',
+    likes: '11.3K',
+    productIds: ['shf-m2', 'shf-c1'],
+  },
+];
+
+// ── Curated Themed Collections ──
+export const STATIC_COLLECTIONS = [
+  {
+    id: 'col-1',
+    title: 'Winter Streetwear Edit',
+    badge: '12 Items',
+    image: '/images/men/m4-chelsea.webp',
+    category: 'hoodies',
+  },
+  {
+    id: 'col-2',
+    title: 'Under ₹499 Steals',
+    badge: '18 Items',
+    image: '/images/women/w1-corset-top.webp',
+    category: 'u499',
+  },
+  {
+    id: 'col-3',
+    title: 'Y2K Baggy & Cargos',
+    badge: '8 Items',
+    image: '/images/women/w2-linen-dress.webp',
+    category: 'cargos',
+  },
+  {
+    id: 'col-4',
+    title: 'Chikankari & Ethnic Sets',
+    badge: '10 Items',
+    image: '/images/women/w3-kurti.webp',
+    category: 'kurtis',
+  },
+];
+
