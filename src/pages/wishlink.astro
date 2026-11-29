@@ -1,16 +1,20 @@
 ---
 /**
- * wishlink.astro — THE LOCKED WISHLINK CREATOR & REELS PORTAL
+ * wishlink.astro — THE CURATED WISHLINK DROPS & REEL STUDIO
  * -----------------------------------------------------------
- * High-craft Wishlink experience with real video playback,
- * zero storage leaks (100% external CDN streaming), and strict navigation locking.
+ * Pink Rain-inspired luxury streetwear catalog UI (max-w-7xl, spacious 4-column grid),
+ * paired with a dedicated Creator Profile & Reel Studio Drawer (real CDN video streaming).
  *
  * Core Features:
- *   • 🔒 Locked Navigation: Trapped inside Wishlink (no accidental exit to main boutique).
- *   • 🎬 Real Video Reels: Interactive HTML5 vertical video playback with mute/unmute and loop.
- *   • 🛍️ Tagged Outfit Drawer: Tapping any Reel reveals the exact pieces worn with 1-tap buy links.
- *   • ⚡ Multi-Platform Affiliate: Myntra, Meesho, Amazon, Ajio, Zara support.
- *   • 👤 Creator Bio & Follower System: Follow state saved in localStorage.
+ *   • 🛍️ Wide Luxury Catalog Grid: Spacious, high-craft product cards (NOT cramped mobile view).
+ *   • 👤 Dedicated Creator Profile & Reel Studio Section/Drawer:
+ *       - Access @shreya_fits bio, 18.4K followers, Follow toggle, and Instagram link.
+ *       - "Save Shreya's Shop on WhatsApp" integration.
+ *       - 🎬 Interactive 9:16 Reels with real CDN video playback (0 MB local server storage).
+ *       - 👗 Tagged Outfits Breakdown modal with 1-tap direct marketplace buy links.
+ *   • 🔄 Admin Drops Sync: Real-time ingest of custom pieces & price overrides from /admin.
+ *   • 🔒 Locked Navigation: Trapped inside Wishlink portal (ZERO links to main store).
+ *   • 🏷️ Strictly Branded: SELF. (S-E-L-F) throughout.
  */
 import Layout from '../layouts/Layout.astro';
 import {
@@ -30,6 +34,21 @@ const discountPct = (p) => {
 };
 
 const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
+
+// Filter categories inspired by Pink Rain & DigiCommerce Winter 2026 High Demand Streetwear
+const CATEGORIES = [
+  { key: 'all', label: 'All Drops' },
+  { key: 'hoodies', label: 'Hoodies & Sweats' },
+  { key: 'tees', label: 'Graphic & Baby Tees' },
+  { key: 'cargos', label: 'Baggy Cargos & Joggers' },
+  { key: 'outerwear', label: 'Jackets & Outerwear' },
+  { key: 'dresses', label: 'Y2K Corsets & Dresses' },
+  { key: 'boots', label: 'Chelsea Boots & Shoes' },
+  { key: 'jewelry', label: 'Minimalist Jewelry' },
+  { key: 'kurtis', label: 'Kurtis & Sets' },
+  { key: 'u499', label: 'Under ₹499 Steals' },
+  { key: 'rare', label: 'Mega 60%+ Off' },
+];
 
 // Verified High-Speed CDN Reel Video Stream (0 MB local server storage)
 const CDN_REEL_VIDEO = 'https://videos.wishlink.com/du/main-website/site/live/hero/hero-h264.mp4';
@@ -68,720 +87,1067 @@ const clientDataJSON = JSON.stringify({
 ---
 
 <Layout
-  title="Wishlink Reel Drops — SELF."
+  title="Curated Wishlink Drops — SELF."
   activeNav="wishlink"
   hideNavbar={true}
   hideFooter={true}
-  description="Explore creator reel outfits, curated looks, and viral fashion finds across Meesho, Myntra & Amazon with direct checkout."
+  description="Explore trending fashion pieces as seen on Instagram Reels. Curated daily, verified low prices, 1-tap direct marketplace purchase via Meesho with Free COD."
 >
 
   <script is:inline id="wishlinkData" type="application/json" set:html={clientDataJSON}></script>
 
-  <div class="min-h-screen bg-white text-stone-900 pb-28 select-none">
+  <div class="min-h-screen bg-[#FAFAF8] text-stone-900 pb-20 select-none">
 
-    <!-- ── Sticky Locked Wishlink Header (ZERO Leaks to Main Boutique) ── -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
-      <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-        <!-- Left: Wordmark & Wishlink Badge (Locks inside Wishlink) -->
-        <div class="flex items-center gap-2">
-          <a href="/wishlink" class="font-serif text-lg font-bold tracking-tight text-ink flex items-baseline">
-            SELF<span class="text-gold">.</span>
-          </a>
-          <span class="text-[9px] uppercase tracking-[0.2em] font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
-            Reel Studio
-          </span>
-        </div>
+    <!-- ── Top ticker: Pink Rain clean announcement style ── -->
+    <aside class="bg-stone-950 text-stone-300 py-2.5 px-4 text-center border-b border-stone-800">
+      <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Curated Reel Outfits · Verified Lowest Market Prices · 100% Free COD Pan-India</span>
+      </div>
+    </aside>
 
-        <!-- Center: Current Creator Handle -->
-        <span id="topHandleText" class="font-medium text-xs text-stone-700 truncate max-w-[130px]">
-          @shreya_fits
-        </span>
+    <!-- ── Dedicated Wishlink Header (LOCKED: Zero Leaks to Main Store) ── -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-stone-200/90 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-[72px]">
+          <!-- Wordmark (Locks inside Wishlink) -->
+          <div class="flex items-baseline gap-2.5">
+            <a href="/wishlink" class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink">
+              SELF<span class="text-gold">.</span>
+            </a>
+            <span class="text-[9px] uppercase tracking-[0.28em] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+              Reel Drops
+            </span>
+          </div>
 
-        <!-- Right: Follow + Share + Studio -->
-        <div class="flex items-center gap-2">
-          <button
-            id="followBtn"
-            class="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#E8455A] text-white hover:bg-[#d63a4e] transition-all shadow-sm"
-          >
-            Follow
-          </button>
-          <button
-            id="shareStoreBtn"
-            class="p-2 text-stone-600 hover:text-ink rounded-full hover:bg-stone-100 transition-colors"
-            title="Share Storefront"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-            </svg>
-          </button>
-          <a
-            href="/admin"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-stone-200 text-[10px] uppercase tracking-wider font-semibold text-stone-700 hover:text-ink hover:border-stone-400 transition-colors bg-stone-50"
-            title="Open Creator Drops Studio"
-          >
-            ⚙️ Studio
-          </a>
+          <!-- Desktop Category Quick Links (Pink Rain Style) -->
+          <nav class="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em] font-medium text-stone-500">
+            <button type="button" data-nav-chip="all" class="text-ink font-semibold hover:text-rose-600 transition-colors">All Items</button>
+            <button type="button" data-nav-chip="hoodies" class="hover:text-ink transition-colors">Hoodies</button>
+            <button type="button" data-nav-chip="tees" class="hover:text-ink transition-colors">Tees</button>
+            <button type="button" data-nav-chip="cargos" class="hover:text-ink transition-colors">Cargos</button>
+            <button type="button" data-nav-chip="outerwear" class="hover:text-ink transition-colors">Jackets</button>
+            <button type="button" data-nav-chip="kurtis" class="hover:text-ink transition-colors">Kurtis</button>
+            <button type="button" data-nav-chip="dresses" class="hover:text-ink transition-colors">Dresses</button>
+            <button type="button" data-nav-chip="u499" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Under ₹499</button>
+          </nav>
+
+          <!-- Right Action Controls -->
+          <div class="flex items-center gap-2.5">
+            <!-- Open Creator Profile Drawer Trigger -->
+            <button
+              id="openProfileDrawerHeaderBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-stone-800 text-xs font-semibold transition-all shadow-2xs group"
+              title="Open Creator Profile & Reels"
+            >
+              <img
+                id="headerAvatarImg"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+                class="w-5 h-5 rounded-full object-cover ring-1 ring-rose-400 group-hover:scale-105 transition-transform"
+                alt="Creator Profile"
+              />
+              <span id="headerCreatorHandle" class="text-rose-700 font-medium">@shreya_fits</span>
+              <span class="text-[9px] uppercase tracking-wider bg-rose-600 text-white px-1.5 py-0.5 rounded-full font-bold">
+                Profile &amp; Reels
+              </span>
+            </button>
+
+            <!-- Studio Button -->
+            <a
+              href="/admin"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-stone-200 text-[10px] uppercase tracking-wider font-semibold text-stone-700 hover:text-ink hover:border-stone-400 transition-colors bg-white shadow-2xs"
+              title="Open Drops Studio"
+            >
+              ⚙️ Studio
+            </a>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- ── Main Creator Feed Container ── -->
-    <main class="max-w-2xl mx-auto px-4 pt-5">
+    <!-- ── Main Wide Store Container (Original Spacious max-w-7xl) ── -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
 
-      <!-- ── Creator Switcher Bar ── -->
-      <div class="mb-5 flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
-        <span class="text-[10px] uppercase tracking-wider text-stone-400 shrink-0 font-semibold">Curator:</span>
-        <button data-switch-creator="shreya_fits" class="creator-chip active px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-          @shreya_fits
-        </button>
-        <button data-switch-creator="aarav_street" class="creator-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-          @aarav_street
-        </button>
-        <button data-switch-creator="self_official" class="creator-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-          @self_official
-        </button>
-      </div>
-
-      <!-- ── Creator Bio Section ── -->
-      <section class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm mb-5">
-        <div class="flex items-start gap-4">
-          <!-- Profile Pic with Gradient Ring -->
-          <div class="relative shrink-0 p-0.5 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-fuchsia-600 shadow-sm">
-            <img
-              id="bioAvatar"
-              src={CREATOR_PROFILES.shreya_fits.avatar}
-              alt="Creator Avatar"
-              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-white"
-            />
-          </div>
-
-          <!-- Name & Details -->
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <h1 id="bioName" class="font-serif text-xl sm:text-2xl font-bold text-ink leading-tight">
-                {CREATOR_PROFILES.shreya_fits.name}
-              </h1>
-              <span class="text-[9px] uppercase tracking-wider font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">
-                Verified Curator
+      <!-- ── Creator Profile Summary & Action Strip ── -->
+      <section class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-xs mb-8 transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Left: Creator Identity & Bio -->
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="relative shrink-0">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600">
+                <img
+                  id="curatorBannerAvatar"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80"
+                  class="w-full h-full rounded-full object-cover border-2 border-white"
+                  alt="Curator Avatar"
+                />
+              </div>
+              <span class="absolute -bottom-1 -right-1 bg-blue-500 text-white rounded-full p-0.5" title="Verified Creator">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
               </span>
             </div>
 
-            <!-- Instagram Link -->
-            <a
-              id="bioInstagramLink"
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-700 font-medium mt-0.5"
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="curatorBannerName" class="font-serif text-lg sm:text-xl font-bold text-ink">Shreya Malhotra</h2>
+                <span id="curatorBannerHandle" class="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
+                  @shreya_fits
+                </span>
+                <span id="curatorBannerFollowers" class="text-xs text-stone-500 font-medium">
+                  · 18.4K Followers
+                </span>
+              </div>
+              <p id="curatorBannerBio" class="text-xs text-stone-600 mt-1 line-clamp-1 max-w-xl font-light">
+                Streetwear &amp; thrift aesthetics 🎀 Reel outfits &amp; viral finds from Meesho, Myntra &amp; Amazon.
+              </p>
+
+              <!-- Curator Switcher Chips -->
+              <div class="flex items-center gap-1.5 mt-2 overflow-x-auto no-scrollbar text-xs">
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold shrink-0">Switch Curator:</span>
+                <button type="button" data-switch-creator="shreya_fits" class="creator-chip active px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition-all">
+                  @shreya_fits
+                </button>
+                <button type="button" data-switch-creator="aarav_street" class="creator-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition-all">
+                  @aarav_street
+                </button>
+                <button type="button" data-switch-creator="self_official" class="creator-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition-all">
+                  @self_official
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Action Buttons (Reel Studio & WhatsApp Save) -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <!-- 🎬 Open Reel Studio Drawer Button -->
+            <button
+              id="openReelStudioBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-white hover:bg-rose-600 text-xs font-semibold transition-all shadow-sm"
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
               </svg>
-              <span id="bioHandleText">@shreya_fits</span>
+              <span>🎬 Open Reel Studio &amp; Videos (3)</span>
+            </button>
+
+            <!-- 💬 Save on WhatsApp -->
+            <a
+              id="bannerWhatsappBtn"
+              href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SELF!%20Save%20my%20favorite%20creator%20wishlink%20storefront."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-emerald-500 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-700 text-xs font-semibold transition-colors shadow-2xs"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+              <span>Save on WhatsApp</span>
             </a>
-
-            <!-- Bio Description -->
-            <p id="bioText" class="text-xs text-stone-600 mt-2 leading-relaxed whitespace-pre-line">
-              {CREATOR_PROFILES.shreya_fits.bio}
-            </p>
-          </div>
-        </div>
-
-        <!-- Stats Bar -->
-        <div class="mt-4 pt-3.5 border-t border-stone-100 grid grid-cols-2 text-center bg-stone-50/80 rounded-xl py-2">
-          <div class="border-r border-stone-200">
-            <span id="statProductsCount" class="block font-bold text-ink text-sm sm:text-base">
-              {CREATOR_PROFILES.shreya_fits.productsCount}
-            </span>
-            <span class="text-[10px] text-stone-500 uppercase tracking-wider">Products</span>
-          </div>
-          <div>
-            <span id="statFollowersCount" class="block font-bold text-ink text-sm sm:text-base">
-              {CREATOR_PROFILES.shreya_fits.followers}
-            </span>
-            <span class="text-[10px] text-stone-500 uppercase tracking-wider">Followers</span>
           </div>
         </div>
       </section>
 
-      <!-- ── Search Input ── -->
-      <div class="relative mb-5">
-        <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-        </svg>
-        <input
-          id="storeSearch"
-          type="text"
-          placeholder="Search in @shreya_fits's store..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 text-xs text-ink placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-ink transition-all"
-        />
+      <!-- ── Pink Rain Minimalist Streetwear Hero Header ── -->
+      <header class="mb-8 text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 border border-stone-200/90 mb-3">
+          <span class="text-rose-600 text-[10px] uppercase tracking-[0.24em] font-bold">⚡ Curated Reel Drops</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-ink tracking-tight leading-tight">
+          Curated Drops <span class="italic text-gold-dark font-serif">&amp; Steals</span>
+        </h1>
+        <p class="text-stone-500 text-xs sm:text-sm font-light mt-2.5 leading-relaxed">
+          Everything featured in our recent Instagram reels. Tap any piece to order directly on Meesho with cash on delivery and easy 7-day returns.
+        </p>
+
+        <!-- Live Search Bar -->
+        <div class="mt-5 relative max-w-md mx-auto">
+          <input
+            type="text"
+            id="wishlinkSearch"
+            placeholder="Search hoodies, corsets, tees, jackets, cargos..."
+            class="w-full pl-11 pr-4 py-2.5 sm:py-3 rounded-full border border-stone-300 bg-white text-xs sm:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-all shadow-xs"
+          />
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </header>
+
+      <!-- ── Category Filter Scroller (Sticky Pink Rain Style) ── -->
+      <div class="sticky top-[64px] sm:top-[72px] z-30 bg-[#FAFAF8]/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-y border-stone-200 mb-8 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        {CATEGORIES.map((c, i) => (
+          <button
+            type="button"
+            data-category-filter={c.key}
+            class={`whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold transition-all duration-200 ${
+              i === 0
+                ? 'bg-ink text-white shadow-sm'
+                : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400 hover:text-ink'
+            }`}
+          >
+            {c.label}
+          </button>
+        ))}
       </div>
 
-      <!-- ── The Wishlink Navigation Tabs ── -->
-      <nav class="sticky top-14 z-30 bg-white border-b border-stone-200/90 mb-6 -mx-4 px-4 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
-        <button data-main-tab="reels" class="wish-tab active flex-1 py-3 text-center text-xs font-semibold whitespace-nowrap transition-colors border-b-2">
-          Reels
-        </button>
-        <button data-main-tab="products" class="wish-tab flex-1 py-3 text-center text-xs font-semibold whitespace-nowrap transition-colors border-b-2">
-          Products
-        </button>
-        <button data-main-tab="collections" class="wish-tab flex-1 py-3 text-center text-xs font-semibold whitespace-nowrap transition-colors border-b-2">
-          Collections
-        </button>
-      </nav>
+      <!-- ── The Grand Responsive Luxury Product Grid (Spacious 4-Column Layout) ── -->
+      <div id="wishlinkGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        {products.map((p) => {
+          const disc = discountPct(p);
+          const isRare = disc >= 60;
+          const platform = detectPlatform(p.affiliateUrl);
+          const ctaLabel = platform === 'Myntra' ? 'Shop on Myntra' : (platform === 'Amazon' ? 'Buy on Amazon' : 'Buy on Meesho');
+          return (
+            <div
+              class="group bg-white rounded-2xl border border-stone-200/90 overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300"
+              data-wish-card
+              data-id={p.id}
+              data-category={p.category.toLowerCase()}
+              data-price={p.price}
+              data-disc={disc}
+              data-title={p.title.toLowerCase()}
+              data-creator={(p.creator || 'shreya_fits').toLowerCase()}
+            >
+              <!-- Image Frame with Direct Marketplace Link -->
+              <a
+                href={p.affiliateUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative aspect-[3/4] block overflow-hidden bg-stone-100"
+                title={`Buy ${p.title} on ${platform}`}
+              >
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+                />
 
-      <!-- ══════════════════════════════════════════════════════════════════ -->
-      <!-- TAB 1: REELS & VIDEOS (Interactive Real Video Playback) -->
-      <!-- ══════════════════════════════════════════════════════════════════ -->
-      <section id="tabContentReels" class="tab-pane">
-        <div id="reelsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-          <!-- Dynamically populated with real video tags -->
-        </div>
-      </section>
+                <!-- Top Left: Discount Pill -->
+                {disc > 0 && (
+                  <span class="absolute top-2.5 left-2.5 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                    −{disc}%
+                  </span>
+                )}
 
-      <!-- ══════════════════════════════════════════════════════════════════ -->
-      <!-- TAB 2: PRODUCTS (Direct Affiliate Cards) -->
-      <!-- ══════════════════════════════════════════════════════════════════ -->
-      <section id="tabContentProducts" class="tab-pane hidden">
-        <!-- Category Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar text-xs">
-          <button data-prod-filter="all" class="prod-chip active px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-            All
-          </button>
-          <button data-prod-filter="hoodies" class="prod-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-            Hoodies
-          </button>
-          <button data-prod-filter="tees" class="prod-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-            Tees
-          </button>
-          <button data-prod-filter="cargos" class="prod-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-            Cargos
-          </button>
-          <button data-prod-filter="boots" class="prod-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-            Boots
-          </button>
-          <button data-prod-filter="kurtis" class="prod-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0">
-            Kurtis
-          </button>
-          <button data-prod-filter="u499" class="prod-chip px-3 py-1 rounded-full text-xs font-medium border transition-colors shrink-0 text-emerald-700">
-            Under ₹499
-          </button>
-        </div>
+                <!-- Top Right: Reel Verified Pill -->
+                <span class="absolute top-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-white text-[8px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full">
+                  {isRare ? '⚡ Hot Drop' : 'Reel Pick'}
+                </span>
+              </a>
 
-        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-          <!-- Dynamically populated by JS -->
-        </div>
-      </section>
+              <!-- Card Content -->
+              <div class="p-3.5 sm:p-4 flex flex-col flex-1 justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-stone-400 font-medium block truncate">
+                      {p.category}
+                    </span>
+                    <span class="text-[9px] font-semibold text-stone-400 uppercase tracking-wider shrink-0">
+                      {platform}
+                    </span>
+                  </div>
+                  <a
+                    href={p.affiliateUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-serif text-[13px] sm:text-[14px] text-ink font-normal line-clamp-1 hover:text-rose-600 transition-colors"
+                  >
+                    {p.title}
+                  </a>
 
-      <!-- ══════════════════════════════════════════════════════════════════ -->
-      <!-- TAB 3: COLLECTIONS -->
-      <!-- ══════════════════════════════════════════════════════════════════ -->
-      <section id="tabContentCollections" class="tab-pane hidden">
-        <div id="collectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Dynamically populated by JS -->
-        </div>
-      </section>
+                  <div class="flex items-baseline gap-2 mt-1.5">
+                    <span class="font-serif text-base sm:text-lg font-bold text-ink">{money(p.price)}</span>
+                    {p.mrp > p.price && (
+                      <span class="text-[11px] sm:text-xs text-stone-400 line-through">{money(p.mrp)}</span>
+                    )}
+                  </div>
+                </div>
 
-      <!-- Empty Result Box -->
-      <div id="emptyFeedBox" class="hidden text-center py-16">
-        <p class="font-serif text-lg text-ink">No items found</p>
-        <p class="text-xs text-stone-400 mt-1">Try a different search keyword or category tab.</p>
+                <!-- Action CTAs: Direct Marketplace Redirect + WhatsApp Share -->
+                <div class="mt-3.5 grid grid-cols-[1fr_auto] gap-2 pt-2.5 border-t border-stone-100">
+                  <a
+                    href={p.affiliateUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-2 px-3 rounded-full bg-ink text-white hover:bg-rose-600 transition-all duration-300 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold text-center flex items-center justify-center gap-1.5 shadow-2xs"
+                  >
+                    <span>{ctaLabel}</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+
+                  <a
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`⚡ Check out this reel outfit: ${p.title} — down to ${money(p.price)}! Direct link: ${p.affiliateUrl}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on WhatsApp"
+                    title="Share on WhatsApp"
+                    class="w-8 h-8 rounded-full border border-stone-200 bg-stone-50 hover:bg-emerald-50 hover:border-emerald-300 text-stone-600 hover:text-emerald-700 transition-colors flex items-center justify-center shrink-0"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Empty State -->
+      <div id="wishlinkEmpty" class="hidden text-center py-20">
+        <p class="font-serif text-2xl text-ink">No matching pieces found</p>
+        <p class="text-sm text-stone-500 mt-2">Try a different search keyword or category filter.</p>
       </div>
 
     </main>
 
-    <!-- ── Bottom Fixed WhatsApp Save Button ── -->
-    <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200/80 px-4 py-2.5">
-      <div class="max-w-2xl mx-auto flex items-center gap-3">
-        <a
-          id="whatsappSaveBtn"
-          href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SELF!%20Save%20my%20favorite%20creator%20wishlink%20storefront."
-          target="_blank"
-          rel="noopener"
-          class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-emerald-500 bg-white hover:bg-emerald-50 text-emerald-600 font-semibold text-xs transition-colors shadow-sm"
-        >
-          <img src="https://images.wishlink.com/wishlink-userapp/assets/whatsapp-icon-green.svg" class="w-4 h-4" alt="WhatsApp" onerror="this.style.display='none'" />
-          <span id="whatsappSaveText">Save @shreya_fits's Shop on WhatsApp</span>
-        </a>
-        <a
-          href="/admin"
-          class="shrink-0 p-2.5 rounded-xl border border-stone-200 text-stone-700 hover:text-ink hover:bg-stone-100 transition-colors"
-          title="Open Creator Drops Studio"
-        >
-          ⚙️
-        </a>
+    <!-- ── Dedicated Locked Wishlink Footer (100% Isolated from Main Store) ── -->
+    <footer class="bg-stone-950 text-stone-300 border-t border-stone-800 mt-20">
+      <div class="max-w-7xl mx-auto px-6 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <!-- Brand & Mission -->
+          <div class="md:col-span-5">
+            <div class="flex items-baseline gap-2">
+              <span class="font-serif text-2xl text-white font-semibold">SELF<span class="text-gold">.</span></span>
+              <span class="text-[9px] uppercase tracking-[0.26em] text-rose-500 font-semibold">Reels Wishlink Studio</span>
+            </div>
+            <p class="text-xs text-stone-400 font-light mt-3.5 leading-relaxed max-w-sm">
+              Curated Gen-Z &amp; Streetwear fashion drops featured across Instagram Reels. Every drop is price-checked for verified wholesale rates with 100% complimentary Cash on Delivery via Meesho &amp; marketplace partners.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-2 text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-3 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Zero Markup · Official Meesho Dispatch &amp; Doorstep Returns</span>
+            </div>
+          </div>
+
+          <!-- Quick Categories -->
+          <div class="md:col-span-3">
+            <h4 class="text-[10px] uppercase tracking-[0.28em] text-gold mb-4 font-semibold">Trending Edits</h4>
+            <ul class="space-y-2.5 text-xs text-stone-400">
+              <li><button type="button" data-nav-chip="hoodies" class="hover:text-white transition-colors text-left">Oversized Hoodies &amp; Sweats</button></li>
+              <li><button type="button" data-nav-chip="tees" class="hover:text-white transition-colors text-left">Graphic Tees &amp; Baby Tops</button></li>
+              <li><button type="button" data-nav-chip="cargos" class="hover:text-white transition-colors text-left">Baggy Cargos &amp; Joggers</button></li>
+              <li><button type="button" data-nav-chip="outerwear" class="hover:text-white transition-colors text-left">Jackets &amp; Puffer Vests</button></li>
+              <li><button type="button" data-nav-chip="dresses" class="hover:text-white transition-colors text-left">Y2K Corsets &amp; Slip Dresses</button></li>
+              <li><button type="button" data-nav-chip="u499" class="hover:text-white transition-colors text-left">Under ₹499 Steals</button></li>
+            </ul>
+          </div>
+
+          <!-- How It Works / Trust -->
+          <div class="md:col-span-4">
+            <h4 class="text-[10px] uppercase tracking-[0.28em] text-gold mb-4 font-semibold">Wishlink Fulfillment Promise</h4>
+            <p class="text-xs text-stone-400 font-light leading-relaxed mb-4">
+              Orders placed via the <strong>"Buy on Meesho ↗"</strong> button are fulfilled directly by verified marketplace suppliers with free Cash on Delivery across 24,000+ pincodes in India.
+            </p>
+            <a
+              href="/admin"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-700 bg-stone-900 text-stone-300 hover:text-white hover:border-stone-500 text-xs font-semibold transition-colors"
+            >
+              <span>⚙️ Open Drops Studio Manager</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400 font-light">
+          <p>© 2026 SELF. All rights reserved. Direct marketplace fulfillment via Meesho, Myntra &amp; partners.</p>
+          <div class="flex items-center gap-4">
+            <a href="/wishlink" class="hover:text-stone-300 transition-colors">Wishlink Portal</a>
+            <span class="text-stone-700">·</span>
+            <a href="/admin" class="hover:text-stone-300 transition-colors">Drops Studio</a>
+          </div>
+        </div>
       </div>
-    </div>
+    </footer>
 
     <!-- ══════════════════════════════════════════════════════════════════════ -->
-    <!-- REAL VIDEO REEL DRAWER (With Tagged Outfits Breakdown) -->
+    <!-- 👤 DEDICATED CREATOR PROFILE & REEL STUDIO DRAWER ("Profile Section") -->
     <!-- ══════════════════════════════════════════════════════════════════════ -->
-    <div id="reelModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-md p-0 sm:p-4 transition-all">
-      <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-300">
-        <!-- Modal Header -->
-        <div class="p-3.5 border-b border-stone-100 flex items-center justify-between">
+    <div id="profileDrawerBackdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <aside
+      id="profileDrawer"
+      class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    >
+      <!-- Drawer Header -->
+      <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-stone-50/80">
+        <div class="flex items-center gap-2">
+          <span class="font-serif font-bold text-ink">Creator Profile</span>
+          <span class="text-[9px] uppercase tracking-wider bg-rose-100 text-rose-700 font-bold px-2 py-0.5 rounded-full">
+            Reels &amp; Bio
+          </span>
+        </div>
+        <button
+          id="closeProfileDrawerBtn"
+          type="button"
+          class="p-2 text-stone-500 hover:text-ink rounded-full hover:bg-stone-200/60 transition-colors"
+          title="Close Drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Content (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 no-scrollbar">
+
+        <!-- Creator Profile Card -->
+        <div class="text-center pb-5 border-b border-stone-100">
+          <div class="w-20 h-20 mx-auto rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 mb-3">
+            <img
+              id="drawerAvatar"
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+              class="w-full h-full rounded-full object-cover border-2 border-white"
+              alt="Avatar"
+            />
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5">
+            <h3 id="drawerName" class="font-serif text-xl font-bold text-ink">Shreya Malhotra</h3>
+            <span class="text-blue-500" title="Verified Creator">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+            </span>
+          </div>
+
+          <p id="drawerHandle" class="text-xs font-semibold text-rose-600 mt-0.5">@shreya_fits</p>
+
+          <p id="drawerBio" class="text-xs text-stone-600 mt-2.5 max-w-xs mx-auto leading-relaxed">
+            Streetwear &amp; thrift aesthetics 🎀 140k fam. Reel outfits &amp; viral finds from Meesho, Myntra &amp; Amazon.
+          </p>
+
+          <!-- Follow Button & Stats -->
+          <div class="flex items-center justify-center gap-6 mt-4 pt-3 border-t border-stone-100">
+            <div>
+              <span id="drawerDropsCount" class="block font-bold text-ink text-sm">34</span>
+              <span class="text-[10px] uppercase tracking-wider text-stone-400">Drops</span>
+            </div>
+            <div>
+              <span id="drawerFollowersCount" class="block font-bold text-ink text-sm">18.4K</span>
+              <span class="text-[10px] uppercase tracking-wider text-stone-400">Followers</span>
+            </div>
+            <div>
+              <button
+                id="drawerFollowBtn"
+                type="button"
+                class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#E8455A] text-white hover:bg-[#d63a4e] transition-all shadow-xs"
+              >
+                Follow
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Links: WhatsApp + Instagram -->
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <a
+              id="drawerWhatsappLink"
+              href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SELF!%20Save%20my%20favorite%20creator%20wishlink%20storefront."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+              <span>Save on WhatsApp</span>
+            </a>
+            <a
+              id="drawerInstagramLink"
+              href="https://instagram.com/shreya_fits"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-stone-200 bg-stone-50 text-stone-700 text-xs font-semibold hover:text-ink hover:bg-stone-100 transition-colors"
+            >
+              <span>Instagram</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Section Navigation inside Drawer: Reels vs Collections -->
+        <div class="flex items-center border-b border-stone-200 my-4">
+          <button
+            id="drawerTabReelsBtn"
+            type="button"
+            class="flex-1 py-2.5 text-center text-xs font-bold border-b-2 border-ink text-ink transition-colors"
+          >
+            🎬 Reels &amp; Videos (3)
+          </button>
+          <button
+            id="drawerTabCollectionsBtn"
+            type="button"
+            class="flex-1 py-2.5 text-center text-xs font-bold border-b-2 border-transparent text-stone-400 hover:text-ink transition-colors"
+          >
+            🛍️ Collections (4)
+          </button>
+        </div>
+
+        <!-- REELS SECTION (Interactive Real Video Playback) -->
+        <div id="drawerReelsPane">
+          <p class="text-[11px] text-stone-400 mb-3">Tap any reel to watch video &amp; view tagged pieces:</p>
+          <div id="drawerReelsList" class="grid grid-cols-2 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- COLLECTIONS SECTION -->
+        <div id="drawerCollectionsPane" class="hidden">
+          <p class="text-[11px] text-stone-400 mb-3">Tap any collection to filter the store catalog:</p>
+          <div id="drawerCollectionsList" class="space-y-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-3.5 border-t border-stone-200 bg-stone-50 flex items-center justify-between text-xs">
+        <span class="text-stone-400">Zero-Storage CDN Delivery</span>
+        <button
+          id="closeProfileDrawerBottomBtn"
+          type="button"
+          class="px-4 py-1.5 rounded-full bg-ink text-white font-semibold text-xs hover:bg-rose-600 transition-colors"
+        >
+          Back to Store
+        </button>
+      </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- 🎬 REAL VIDEO REEL MODAL (With Tagged Outfits Breakdown Drawer) -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div id="reelModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md p-0 sm:p-4 transition-all">
+      <div class="relative w-full max-w-lg bg-stone-900 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+
+        <!-- Top Modal Bar -->
+        <div class="p-3.5 bg-stone-900/95 border-b border-stone-800 flex items-center justify-between text-white z-10">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-            <h3 class="font-serif text-base font-bold text-ink">Reel Outfit Breakdown</h3>
+            <span id="modalReelTitle" class="font-medium text-xs truncate max-w-[240px]">Reel Outfit Breakdown</span>
           </div>
-          <button id="closeReelModal" class="p-1 rounded-full text-stone-400 hover:text-ink transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 6 6 18M6 6l12 12" />
+          <button id="closeReelModal" class="p-1.5 text-stone-400 hover:text-white rounded-full hover:bg-stone-800 transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
         </div>
 
-        <!-- Video Player Frame -->
-        <div class="relative aspect-[16/10] bg-black overflow-hidden flex items-center justify-center">
+        <!-- Video Player Frame (100% External CDN Streaming - 0 MB Server Storage) -->
+        <div class="relative aspect-[9/16] max-h-[46vh] bg-black mx-auto w-full flex items-center justify-center overflow-hidden">
           <video
-            id="modalVideoPlayer"
+            id="reelVideoPlayer"
             src=""
             playsinline
             loop
-            controls
-            class="w-full h-full object-cover"
+            preload="metadata"
+            class="w-full h-full object-contain"
           ></video>
-          <!-- Title overlay -->
-          <div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[10px] font-semibold max-w-[80%] truncate">
-            <span id="modalReelTitle"></span>
+
+          <!-- Floating Video Controls -->
+          <div class="absolute bottom-3 right-3 flex items-center gap-2">
+            <button id="reelMuteToggle" class="p-2 rounded-full bg-black/60 text-white hover:bg-black/80 backdrop-blur-sm transition-colors" title="Mute/Unmute">
+              🔊
+            </button>
           </div>
         </div>
 
-        <!-- Tagged Products List (Direct Affiliate Links) -->
-        <div class="p-4 overflow-y-auto space-y-3 flex-1" id="modalProductsList">
-          <!-- Populated by JS -->
+        <!-- Tagged Outfits Breakdown Sheet -->
+        <div class="p-4 bg-white text-stone-900 flex-1 overflow-y-auto max-h-[40vh] no-scrollbar">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-stone-400 flex items-center gap-1.5">
+              <span>🛍️ Pieces Worn in This Reel</span>
+              <span id="modalPiecesCount" class="bg-rose-100 text-rose-700 px-1.5 py-0.2 rounded-full text-[9px] font-bold"></span>
+            </span>
+            <span class="text-[10px] text-emerald-600 font-semibold">1-Tap Direct Checkout</span>
+          </div>
+
+          <div id="modalTaggedProductsList" class="space-y-2.5">
+            <!-- Populated via JS -->
+          </div>
         </div>
 
-        <!-- Modal Footer -->
-        <div class="p-3 bg-stone-50 border-t border-stone-100 text-center">
-          <span class="text-[10px] text-stone-500 font-medium">
-            ✦ Direct checkout on partner stores · Zero markup · Pan-India Free COD
-          </span>
-        </div>
       </div>
     </div>
 
   </div>
 
-  <!-- ── Interactive Locked Wishlink Engine ── -->
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .creator-chip.active { background-color: #1c1917; color: #fff; border-color: #1c1917; }
+    .creator-chip { background-color: #fff; color: #57534e; border-color: #e7e5e4; }
+  </style>
+
   <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 🔒 HARD NAVIGATION LOCK: Prevent accidental leaks to main store
-      history.pushState(null, '', window.location.href);
-      window.addEventListener('popstate', () => {
-        history.pushState(null, '', window.location.href);
-        // Scroll to top of Wishlink instead of exiting
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+    (function wishlinkApp() {
+      // ── 🔒 STRICT NAVIGATION LOCK (Trapped inside Wishlink Portal) ──
+      try {
+        history.pushState({ wishlinkLocked: true }, '', window.location.href);
+        window.addEventListener('popstate', function () {
+          history.pushState({ wishlinkLocked: true }, '', window.location.href);
+        });
+      } catch (e) {}
 
-      const rawData = document.getElementById('wishlinkData');
-      if (!rawData) return;
-      const data = JSON.parse(rawData.textContent || '{}');
-
-      let activeCreator = 'shreya_fits';
-      let activeTab = 'reels';
-      let currentQuery = '';
-      let activeProdCategory = 'all';
-
-      // Read ?creator= from URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlCreator = urlParams.get('creator');
-      if (urlCreator) {
-        const clean = urlCreator.replace('@', '').trim().toLowerCase();
-        if (data.creators[clean]) {
-          activeCreator = clean;
-        }
+      // ── Client Data Load ──
+      let rawData = { products: [], reels: [], collections: [], creators: {} };
+      try {
+        const el = document.getElementById('wishlinkData');
+        if (el) rawData = JSON.parse(el.textContent || '{}');
+      } catch (err) {
+        console.error('Data parse error:', err);
       }
 
-      // DOM Elements
-      const bioAvatar = document.getElementById('bioAvatar');
-      const bioName = document.getElementById('bioName');
-      const bioHandleText = document.getElementById('bioHandleText');
-      const bioInstagramLink = document.getElementById('bioInstagramLink');
-      const bioText = document.getElementById('bioText');
-      const statProductsCount = document.getElementById('statProductsCount');
-      const statFollowersCount = document.getElementById('statFollowersCount');
-      const topHandleText = document.getElementById('topHandleText');
-      const storeSearch = document.getElementById('storeSearch');
-      const whatsappSaveText = document.getElementById('whatsappSaveText');
-      const whatsappSaveBtn = document.getElementById('whatsappSaveBtn');
-      const followBtn = document.getElementById('followBtn');
+      // ── 🔄 SYNC FROM ADMIN DROPS (localStorage overrides) ──
+      const OVR_KEY = 'self_admin_overrides_v1';
+      let overrides = {};
+      try { overrides = JSON.parse(localStorage.getItem(OVR_KEY) || '{}'); } catch {}
 
-      const reelsGrid = document.getElementById('reelsGrid');
-      const productsGrid = document.getElementById('productsGrid');
-      const collectionsGrid = document.getElementById('collectionsGrid');
+      // Merge overrides: newly added drops from admin + updated prices
+      const catalogMap = new Map();
+      rawData.products.forEach((p) => catalogMap.set(p.id, Object.assign({}, p)));
 
-      // Modal Elements
-      const reelModal = document.getElementById('reelModal');
-      const closeReelModal = document.getElementById('closeReelModal');
-      const modalVideoPlayer = document.getElementById('modalVideoPlayer');
-      const modalReelTitle = document.getElementById('modalReelTitle');
-      const modalProductsList = document.getElementById('modalProductsList');
-
-      // Update Creator Bio
-      function renderCreatorProfile() {
-        const c = data.creators[activeCreator] || data.creators.shreya_fits;
-        if (bioAvatar) bioAvatar.src = c.avatar;
-        if (bioName) bioName.textContent = c.name;
-        if (bioHandleText) bioHandleText.textContent = `@${c.handle}`;
-        if (bioInstagramLink) bioInstagramLink.href = c.instagram;
-        if (bioText) bioText.textContent = c.bio;
-        if (statFollowersCount) statFollowersCount.textContent = c.followers;
-        if (topHandleText) topHandleText.textContent = `@${c.handle}`;
-        if (storeSearch) storeSearch.placeholder = `Search in @${c.handle}'s store...`;
-        if (whatsappSaveText) whatsappSaveText.textContent = `Save @${c.handle}'s Shop on WhatsApp`;
-        if (whatsappSaveBtn) {
-          whatsappSaveBtn.href = `https://api.whatsapp.com/send?phone=916486771356&text=${encodeURIComponent(`Hi SELF! Save @${c.handle}'s storefront: ${window.location.origin}/wishlink?creator=${c.handle}`)}`;
+      Object.keys(overrides).forEach((id) => {
+        const item = overrides[id];
+        if (!item) return;
+        if (item.id && !catalogMap.has(item.id)) {
+          // Newly added custom drop from admin
+          catalogMap.set(item.id, {
+            id: item.id,
+            title: item.title,
+            category: item.category,
+            price: Number(item.price),
+            mrp: Number(item.mrp),
+            discount: item.mrp > item.price ? Math.round((1 - item.price / item.mrp) * 100) : 0,
+            rating: item.rating || 4.8,
+            reviewsCount: item.reviewsCount || 120,
+            image: item.image,
+            affiliateUrl: item.affiliateUrl || 'https://www.meesho.com',
+            gender: item.gender || 'women',
+            creator: (item.creator || 'shreya_fits').toLowerCase(),
+            is_active: item.is_active !== false,
+            is_deleted: !!item.is_deleted,
+          });
+        } else if (catalogMap.has(id)) {
+          // Inline edit override
+          const existing = catalogMap.get(id);
+          Object.assign(existing, item);
         }
+      });
 
-        document.querySelectorAll('[data-switch-creator]').forEach((btn) => {
-          const target = btn.getAttribute('data-switch-creator');
-          if (target === activeCreator) {
-            btn.classList.add('bg-stone-900', 'text-white', 'border-stone-900');
-            btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-200');
+      const allActiveProducts = Array.from(catalogMap.values()).filter((p) => !p.is_deleted && p.is_active !== false);
+
+      // State
+      let activeCreator = 'shreya_fits';
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      // Elements
+      const grid = document.getElementById('wishlinkGrid');
+      const emptyBox = document.getElementById('wishlinkEmpty');
+      const searchInput = document.getElementById('wishlinkSearch');
+
+      // ── Render / Filter Main Storefront Product Grid ──
+      function filterAndRenderProducts() {
+        const cards = grid.querySelectorAll('[data-wish-card]');
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute('data-category') || '';
+          const cardTitle = card.getAttribute('data-title') || '';
+          const cardPrice = Number(card.getAttribute('data-price') || 0);
+          const cardDisc = Number(card.getAttribute('data-disc') || 0);
+          const cardCreator = card.getAttribute('data-creator') || '';
+
+          let matchesCat = true;
+          if (activeCategory === 'u499') {
+            matchesCat = cardPrice <= 499;
+          } else if (activeCategory === 'rare') {
+            matchesCat = cardDisc >= 60;
+          } else if (activeCategory !== 'all') {
+            matchesCat = cardCat.includes(activeCategory);
+          }
+
+          let matchesSearch = true;
+          if (searchQuery) {
+            matchesSearch = cardTitle.includes(searchQuery) || cardCat.includes(searchQuery);
+          }
+
+          if (matchesCat && matchesSearch) {
+            card.style.display = '';
+            visibleCount++;
           } else {
-            btn.classList.remove('bg-stone-900', 'text-white', 'border-stone-900');
-            btn.classList.add('bg-white', 'text-stone-700', 'border-stone-200');
+            card.style.display = 'none';
           }
         });
 
-        const followKey = `self_followed_${c.handle}`;
-        const isFollowed = localStorage.getItem(followKey) === '1';
-        updateFollowBtnUI(isFollowed);
-      }
-
-      function updateFollowBtnUI(followed) {
-        if (!followBtn) return;
-        if (followed) {
-          followBtn.textContent = 'Following ✓';
-          followBtn.classList.remove('bg-[#E8455A]', 'text-white');
-          followBtn.classList.add('bg-stone-100', 'text-stone-700', 'border', 'border-stone-300');
-        } else {
-          followBtn.textContent = 'Follow';
-          followBtn.classList.add('bg-[#E8455A]', 'text-white');
-          followBtn.classList.remove('bg-stone-100', 'text-stone-700', 'border', 'border-stone-300');
+        if (emptyBox) {
+          if (visibleCount === 0) emptyBox.classList.remove('hidden');
+          else emptyBox.classList.add('hidden');
         }
       }
 
-      // Render Reels Feed with Real CDN Video Playback
-      function renderReels() {
-        if (!reelsGrid) return;
-        const reels = data.reels.filter((r) => {
-          const matchCreator = activeCreator === 'self_official' || r.creator === activeCreator || r.creator === 'shreya_fits';
-          const matchQuery = !currentQuery || r.title.toLowerCase().includes(currentQuery);
-          return matchCreator && matchQuery;
+      // ── Category Filter Scroller Click Listeners ──
+      document.querySelectorAll('[data-category-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-category-filter]').forEach((b) => {
+            b.className = 'whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold transition-all duration-200 bg-white border border-stone-200 text-stone-600 hover:border-stone-400 hover:text-ink';
+          });
+          btn.className = 'whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold transition-all duration-200 bg-ink text-white shadow-sm';
+          activeCategory = btn.getAttribute('data-category-filter');
+          filterAndRenderProducts();
+        });
+      });
+
+      // Quick links from navbar/footer
+      document.querySelectorAll('[data-nav-chip]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetKey = btn.getAttribute('data-nav-chip');
+          const targetBtn = document.querySelector(`[data-category-filter="${targetKey}"]`);
+          if (targetBtn) targetBtn.click();
+          grid.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Realtime Search
+      searchInput?.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        filterAndRenderProducts();
+      });
+
+      // ── Creator Switching & Bio Updates ──
+      function updateCreatorProfileUI(handle) {
+        activeCreator = handle;
+        const profile = rawData.creators[handle] || rawData.creators['shreya_fits'];
+        if (!profile) return;
+
+        // Top Header
+        const headerHandle = document.getElementById('headerCreatorHandle');
+        if (headerHandle) headerHandle.textContent = `@${profile.handle}`;
+        const headerAvatar = document.getElementById('headerAvatarImg');
+        if (headerAvatar) headerAvatar.src = profile.avatar;
+
+        // Curator Banner
+        const bannerAvatar = document.getElementById('curatorBannerAvatar');
+        if (bannerAvatar) bannerAvatar.src = profile.avatar;
+        const bannerName = document.getElementById('curatorBannerName');
+        if (bannerName) bannerName.textContent = profile.name;
+        const bannerHandle = document.getElementById('curatorBannerHandle');
+        if (bannerHandle) bannerHandle.textContent = `@${profile.handle}`;
+        const bannerFollowers = document.getElementById('curatorBannerFollowers');
+        if (bannerFollowers) bannerFollowers.textContent = `· ${profile.followers} Followers`;
+        const bannerBio = document.getElementById('curatorBannerBio');
+        if (bannerBio) bannerBio.textContent = profile.bio.replace(/\\n/g, ' ');
+
+        // WhatsApp Share links
+        const waText = encodeURIComponent(`Hi SELF! Save @${profile.handle}'s curated Wishlink storefront on WhatsApp.`);
+        const waUrl = `https://api.whatsapp.com/send?phone=916486771356&text=${waText}`;
+        const bannerWa = document.getElementById('bannerWhatsappBtn');
+        if (bannerWa) bannerWa.href = waUrl;
+        const drawerWa = document.getElementById('drawerWhatsappLink');
+        if (drawerWa) drawerWa.href = waUrl;
+
+        // Drawer
+        const drawerAvatar = document.getElementById('drawerAvatar');
+        if (drawerAvatar) drawerAvatar.src = profile.avatar;
+        const drawerName = document.getElementById('drawerName');
+        if (drawerName) drawerName.textContent = profile.name;
+        const drawerHandle = document.getElementById('drawerHandle');
+        if (drawerHandle) drawerHandle.textContent = `@${profile.handle}`;
+        const drawerBio = document.getElementById('drawerBio');
+        if (drawerBio) drawerBio.textContent = profile.bio;
+        const drawerFollowers = document.getElementById('drawerFollowersCount');
+        if (drawerFollowers) drawerFollowers.textContent = profile.followers;
+        const drawerIg = document.getElementById('drawerInstagramLink');
+        if (drawerIg && profile.instagram) drawerIg.href = profile.instagram;
+
+        // Chips update
+        document.querySelectorAll('[data-switch-creator]').forEach((c) => {
+          if (c.getAttribute('data-switch-creator') === handle) c.classList.add('active');
+          else c.classList.remove('active');
         });
 
-        if (reels.length === 0) {
-          reelsGrid.innerHTML = '';
-          return;
+        renderDrawerReels(handle);
+      }
+
+      document.querySelectorAll('[data-switch-creator]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const handle = btn.getAttribute('data-switch-creator');
+          updateCreatorProfileUI(handle);
+        });
+      });
+
+      // ── Drawer Open / Close Logic ──
+      const drawer = document.getElementById('profileDrawer');
+      const backdrop = document.getElementById('profileDrawerBackdrop');
+
+      function openDrawer() {
+        backdrop.classList.remove('pointer-events-none', 'opacity-0');
+        backdrop.classList.add('opacity-100');
+        drawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openProfileDrawerHeaderBtn')?.addEventListener('click', openDrawer);
+      document.getElementById('openReelStudioBtn')?.addEventListener('click', openDrawer);
+      document.getElementById('closeProfileDrawerBtn')?.addEventListener('click', closeDrawer);
+      document.getElementById('closeProfileDrawerBottomBtn')?.addEventListener('click', closeDrawer);
+      backdrop?.addEventListener('click', closeDrawer);
+
+      // Follow Button Toggle
+      const followBtn = document.getElementById('drawerFollowBtn');
+      let isFollowing = localStorage.getItem('self_follow_' + activeCreator) === 'true';
+      if (followBtn) {
+        if (isFollowing) {
+          followBtn.textContent = 'Following ✓';
+          followBtn.classList.replace('bg-[#E8455A]', 'bg-stone-200');
+          followBtn.classList.replace('text-white', 'text-stone-800');
         }
+        followBtn.addEventListener('click', () => {
+          isFollowing = !isFollowing;
+          localStorage.setItem('self_follow_' + activeCreator, String(isFollowing));
+          if (isFollowing) {
+            followBtn.textContent = 'Following ✓';
+            followBtn.classList.replace('bg-[#E8455A]', 'bg-stone-200');
+            followBtn.classList.replace('text-white', 'text-stone-800');
+          } else {
+            followBtn.textContent = 'Follow';
+            followBtn.classList.replace('bg-stone-200', 'bg-[#E8455A]');
+            followBtn.classList.replace('text-stone-800', 'text-white');
+          }
+        });
+      }
 
-        reelsGrid.innerHTML = reels.map((r) => `
+      // ── Drawer Tabs (Reels vs Collections) ──
+      const tabReelsBtn = document.getElementById('drawerTabReelsBtn');
+      const tabCollectionsBtn = document.getElementById('drawerTabCollectionsBtn');
+      const paneReels = document.getElementById('drawerReelsPane');
+      const paneCollections = document.getElementById('drawerCollectionsPane');
+
+      tabReelsBtn?.addEventListener('click', () => {
+        tabReelsBtn.className = 'flex-1 py-2.5 text-center text-xs font-bold border-b-2 border-ink text-ink transition-colors';
+        tabCollectionsBtn.className = 'flex-1 py-2.5 text-center text-xs font-bold border-b-2 border-transparent text-stone-400 hover:text-ink transition-colors';
+        paneReels.classList.remove('hidden');
+        paneCollections.classList.add('hidden');
+      });
+
+      tabCollectionsBtn?.addEventListener('click', () => {
+        tabCollectionsBtn.className = 'flex-1 py-2.5 text-center text-xs font-bold border-b-2 border-ink text-ink transition-colors';
+        tabReelsBtn.className = 'flex-1 py-2.5 text-center text-xs font-bold border-b-2 border-transparent text-stone-400 hover:text-ink transition-colors';
+        paneCollections.classList.remove('hidden');
+        paneReels.classList.add('hidden');
+      });
+
+      // ── Render Reels Inside Drawer ──
+      function renderDrawerReels(creatorHandle) {
+        const container = document.getElementById('drawerReelsList');
+        if (!container) return;
+
+        const filteredReels = rawData.reels.filter((r) => r.creator === creatorHandle || creatorHandle === 'self_official');
+        const reelsToRender = filteredReels.length > 0 ? filteredReels : rawData.reels;
+
+        container.innerHTML = reelsToRender.map((r) => `
           <div
-            data-open-reel="${r.id}"
-            class="group relative aspect-[9/16] rounded-2xl overflow-hidden cursor-pointer bg-stone-900 shadow-sm hover:shadow-md transition-all duration-300"
+            data-reel-id="${r.id}"
+            class="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 shadow-xs cursor-pointer hover:shadow-lg transition-all"
           >
-            <!-- Background Image Poster -->
-            <img src="${r.media}" alt="${r.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+            <img src="${r.media}" alt="${r.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
 
-            <!-- Dark Gradient Overlay -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-
-            <!-- Top Left: Live Play Icon -->
-            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-[10px] font-semibold">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9V3z"/></svg>
-              <span>${r.views}</span>
+            <!-- Play Icon -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </span>
             </div>
 
-            <!-- Top Right: Tagged Outfits Badge -->
-            <div class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-bold shadow-sm">
-              <span>🛍️ ${r.taggedProducts.length}</span>
-            </div>
-
-            <!-- Center Reel Pulse Indicator -->
-            <div class="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none">
-              <div class="w-11 h-11 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center text-white shadow-lg">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-
-            <!-- Bottom Content -->
-            <div class="absolute bottom-0 inset-x-0 p-3 text-white">
-              <p class="text-xs font-semibold line-clamp-2 leading-snug drop-shadow-sm">${r.title}</p>
-              <div class="mt-2 flex items-center justify-between">
-                <span class="text-[9px] text-white/80">❤️ ${r.likes}</span>
-                <span class="text-[9px] uppercase tracking-wider font-bold bg-white text-ink px-2 py-0.5 rounded-full">
-                  Tap to Shop ↗
-                </span>
-              </div>
+            <!-- Bottom Title & Views -->
+            <div class="absolute bottom-2.5 inset-x-2.5 text-white">
+              <span class="text-[9px] uppercase tracking-wider font-bold bg-rose-600 px-1.5 py-0.5 rounded-full inline-block mb-1">
+                ${r.views} views
+              </span>
+              <p class="text-[11px] font-medium leading-tight line-clamp-2">${r.title}</p>
             </div>
           </div>
         `).join('');
 
-        document.querySelectorAll('[data-open-reel]').forEach((card) => {
-          card.addEventListener('click', () => {
-            const rid = card.getAttribute('data-open-reel');
-            const foundReel = data.reels.find((x) => x.id === rid);
-            if (foundReel) openReelDrawer(foundReel);
+        // Attach reel modal opener
+        container.querySelectorAll('[data-reel-id]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const rid = el.getAttribute('data-reel-id');
+            const found = rawData.reels.find((x) => x.id === rid);
+            if (found) openReelModal(found);
           });
         });
       }
 
-      // Render Products Feed
-      function renderProducts() {
-        if (!productsGrid) return;
-        const prods = data.products.filter((p) => {
-          const matchCreator = activeCreator === 'self_official' || p.creator === activeCreator || p.creator === 'shreya_fits';
-          const matchQuery = !currentQuery || p.title.toLowerCase().includes(currentQuery) || p.category.toLowerCase().includes(currentQuery);
+      // ── Render Collections Inside Drawer ──
+      function renderDrawerCollections() {
+        const container = document.getElementById('drawerCollectionsList');
+        if (!container) return;
 
-          let matchCat = true;
-          if (activeProdCategory === 'hoodies') matchCat = /hoodie|sweat/i.test(p.category + ' ' + p.title);
-          else if (activeProdCategory === 'tees') matchCat = /tee|top/i.test(p.category + ' ' + p.title);
-          else if (activeProdCategory === 'cargos') matchCat = /cargo|jogger/i.test(p.category + ' ' + p.title);
-          else if (activeProdCategory === 'boots') matchCat = /boot|shoe/i.test(p.category + ' ' + p.title);
-          else if (activeProdCategory === 'kurtis') matchCat = /kurti/i.test(p.category + ' ' + p.title);
-          else if (activeProdCategory === 'u499') matchCat = p.price <= 499;
+        container.innerHTML = rawData.collections.map((col) => `
+          <div
+            data-collection-cat="${col.category}"
+            class="flex items-center gap-3 p-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-stone-100 hover:border-ink transition-all cursor-pointer group"
+          >
+            <img src="${col.image}" alt="" class="w-12 h-14 rounded-lg object-cover bg-stone-200 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <span class="text-[9px] uppercase tracking-wider font-bold text-rose-600 block">${col.badge}</span>
+              <h4 class="font-serif text-sm font-semibold text-ink group-hover:text-rose-600 transition-colors">${col.title}</h4>
+            </div>
+            <span class="text-stone-400 group-hover:text-ink text-sm">→</span>
+          </div>
+        `).join('');
 
-          return matchCreator && matchQuery && matchCat;
+        container.querySelectorAll('[data-collection-cat]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const cat = el.getAttribute('data-collection-cat');
+            closeDrawer();
+            const targetFilterBtn = document.querySelector(`[data-category-filter="${cat}"]`);
+            if (targetFilterBtn) targetFilterBtn.click();
+            grid.scrollIntoView({ behavior: 'smooth' });
+          });
         });
+      }
 
-        if (statProductsCount) statProductsCount.textContent = prods.length;
+      // ── 🎬 Interactive Reel Video Modal & Tagged Outfits Breakdown ──
+      const reelModal = document.getElementById('reelModal');
+      const closeReelModalBtn = document.getElementById('closeReelModal');
+      const videoPlayer = document.getElementById('reelVideoPlayer');
+      const muteToggle = document.getElementById('reelMuteToggle');
+      const modalReelTitle = document.getElementById('modalReelTitle');
+      const modalPiecesCount = document.getElementById('modalPiecesCount');
+      const modalList = document.getElementById('modalTaggedProductsList');
 
-        if (prods.length === 0) {
-          productsGrid.innerHTML = '';
-          return;
-        }
+      function openReelModal(reel) {
+        modalReelTitle.textContent = reel.title;
+        modalPiecesCount.textContent = `${reel.taggedProducts.length} pieces`;
 
-        productsGrid.innerHTML = prods.map((p) => {
-          const platformColor = p.platform === 'Myntra' ? 'bg-red-600' : (p.platform === 'Amazon' ? 'bg-amber-600' : 'bg-[#E8455A]');
+        modalList.innerHTML = reel.taggedProducts.map((p) => {
+          const disc = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
           return `
-            <div class="group bg-white rounded-2xl border border-stone-200/80 overflow-hidden flex flex-col hover:shadow-lift transition-all duration-300">
-              <a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="relative aspect-[3/4] block overflow-hidden bg-stone-100">
-                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                
-                <span class="absolute top-2 left-2 ${platformColor} text-white text-[8px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full shadow-sm">
-                  ${p.platform}
-                </span>
-
-                ${p.discount > 0 ? `
-                  <span class="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
-                    -${p.discount}%
-                  </span>
-                ` : ''}
-              </a>
-
-              <div class="p-3 flex flex-col flex-1 justify-between">
-                <div>
-                  <span class="text-[9px] uppercase tracking-wider text-stone-400 block">${p.category}</span>
-                  <a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-xs text-ink line-clamp-1 mt-0.5 hover:text-gold-dark transition-colors">
-                    ${p.title}
-                  </a>
-                  <div class="flex items-baseline gap-1.5 mt-1">
-                    <span class="font-bold text-sm text-ink">₹${p.price}</span>
-                    ${p.mrp > p.price ? `<span class="text-[10px] text-stone-400 line-through">₹${p.mrp}</span>` : ''}
-                  </div>
+            <div class="flex items-center justify-between gap-3 p-2 rounded-xl border border-stone-100 bg-stone-50/80">
+              <img src="${p.image}" class="w-12 h-14 rounded-lg object-cover bg-stone-200 shrink-0" alt="" />
+              <div class="flex-1 min-w-0">
+                <span class="text-[9px] uppercase tracking-wider text-stone-400 block truncate">${p.category}</span>
+                <a href="${p.affiliateUrl}" target="_blank" class="font-serif text-xs font-semibold text-ink hover:text-rose-600 line-clamp-1">
+                  ${p.title}
+                </a>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span class="font-bold text-xs text-ink">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="text-[10px] text-stone-400 line-through">₹${p.mrp}</span>` : ''}
+                  ${disc > 0 ? `<span class="text-[9px] font-bold text-rose-600">-${disc}%</span>` : ''}
                 </div>
+              </div>
+              <a
+                href="${p.affiliateUrl}"
+                target="_blank"
+                rel="noopener"
+                class="px-3 py-1.5 rounded-full bg-ink text-white hover:bg-rose-600 text-[10px] uppercase font-bold shrink-0 transition-colors"
+              >
+                Buy ↗
+              </a>
+            </div>
+          `;
+        }).join('');
 
-                <a
-                  href="${p.affiliateUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mt-2.5 w-full py-2 rounded-xl bg-ink text-white hover:bg-gold-dark text-[10px] uppercase tracking-wider font-bold text-center transition-colors flex items-center justify-center gap-1 shadow-sm"
-                >
-                  <span>Shop on ${p.platform}</span>
-                  <span>↗</span>
+        videoPlayer.src = reel.videoUrl;
+        reelModal.classList.remove('hidden');
+        videoPlayer.play().catch(() => {});
+      }
+
+      function closeReelModal() {
+        videoPlayer.pause();
+        videoPlayer.src = '';
+        reelModal.classList.add('hidden');
+      }
+
+      closeReelModalBtn?.addEventListener('click', closeReelModal);
+      reelModal?.addEventListener('click', (e) => {
+        if (e.target === reelModal) closeReelModal();
+      });
+
+      muteToggle?.addEventListener('click', () => {
+        videoPlayer.muted = !videoPlayer.muted;
+        muteToggle.textContent = videoPlayer.muted ? '🔇' : '🔊';
+      });
+
+      // ── Append Any New Custom Pieces Added in Admin to the Product Grid ──
+      function injectNewAdminPieces() {
+        const existingIds = new Set();
+        grid.querySelectorAll('[data-wish-card]').forEach((c) => existingIds.add(c.getAttribute('data-id')));
+
+        Object.keys(overrides).forEach((id) => {
+          const item = overrides[id];
+          if (!item || existingIds.has(item.id) || item.is_deleted || item.is_active === false) return;
+
+          const disc = item.mrp > item.price ? Math.round((1 - item.price / item.mrp) * 100) : 0;
+          const cardEl = document.createElement('div');
+          cardEl.className = 'group bg-white rounded-2xl border border-stone-200/90 overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300';
+          cardEl.setAttribute('data-wish-card', '');
+          cardEl.setAttribute('data-id', item.id);
+          cardEl.setAttribute('data-category', (item.category || '').toLowerCase());
+          cardEl.setAttribute('data-price', String(item.price));
+          cardEl.setAttribute('data-disc', String(disc));
+          cardEl.setAttribute('data-title', (item.title || '').toLowerCase());
+          cardEl.setAttribute('data-creator', (item.creator || 'shreya_fits').toLowerCase());
+
+          cardEl.innerHTML = `
+            <a href="${item.affiliateUrl || '#'}" target="_blank" rel="noopener noreferrer" class="relative aspect-[3/4] block overflow-hidden bg-stone-100">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106" />
+              ${disc > 0 ? `<span class="absolute top-2.5 left-2.5 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">−${disc}%</span>` : ''}
+              <span class="absolute top-2.5 right-2.5 bg-rose-600 text-white text-[8px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full">New Drop</span>
+            </a>
+            <div class="p-3.5 sm:p-4 flex flex-col flex-1 justify-between">
+              <div>
+                <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-stone-400 font-medium block truncate mb-1">${item.category}</span>
+                <a href="${item.affiliateUrl || '#'}" target="_blank" class="font-serif text-[13px] sm:text-[14px] text-ink font-normal line-clamp-1 hover:text-rose-600 transition-colors">${item.title}</a>
+                <div class="flex items-baseline gap-2 mt-1.5">
+                  <span class="font-serif text-base sm:text-lg font-bold text-ink">₹${item.price}</span>
+                  ${item.mrp > item.price ? `<span class="text-[11px] sm:text-xs text-stone-400 line-through">₹${item.mrp}</span>` : ''}
+                </div>
+              </div>
+              <div class="mt-3.5 grid grid-cols-[1fr_auto] gap-2 pt-2.5 border-t border-stone-100">
+                <a href="${item.affiliateUrl || '#'}" target="_blank" class="w-full py-2 px-3 rounded-full bg-ink text-white hover:bg-rose-600 transition-all text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold text-center flex items-center justify-center gap-1.5 shadow-2xs">
+                  <span>Buy on Meesho</span>
+                  <span class="text-xs">↗</span>
+                </a>
+                <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`⚡ Check out this reel outfit: ${item.title} — down to ₹${item.price}! Direct link: ${item.affiliateUrl}`)}" target="_blank" class="w-8 h-8 rounded-full border border-stone-200 bg-stone-50 hover:bg-emerald-50 hover:border-emerald-300 text-stone-600 hover:text-emerald-700 transition-colors flex items-center justify-center shrink-0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                 </a>
               </div>
             </div>
           `;
-        }).join('');
-      }
-
-      // Render Collections
-      function renderCollections() {
-        if (!collectionsGrid) return;
-        collectionsGrid.innerHTML = data.collections.map((col) => `
-          <div
-            data-select-col="${col.category}"
-            class="group relative h-40 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all duration-300"
-          >
-            <img src="${col.image}" alt="${col.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-            <div class="absolute bottom-0 inset-x-0 p-4 text-white">
-              <span class="text-[10px] uppercase tracking-widest text-gold-light font-bold block mb-0.5">${col.badge}</span>
-              <h3 class="font-serif text-lg font-bold">${col.title}</h3>
-              <span class="text-xs text-white/80 underline font-medium mt-1 inline-block">Browse Collection →</span>
-            </div>
-          </div>
-        `).join('');
-
-        document.querySelectorAll('[data-select-col]').forEach((card) => {
-          card.addEventListener('click', () => {
-            const cat = card.getAttribute('data-select-col');
-            activeProdCategory = cat;
-            switchTab('products');
-            const chip = document.querySelector(`[data-prod-filter="${cat}"]`);
-            if (chip) chip.click();
-          });
+          grid.insertBefore(cardEl, grid.firstChild);
         });
       }
 
-      // Open Reel Drawer with Real Playing Video
-      function openReelDrawer(reel) {
-        if (!reelModal) return;
-        modalReelTitle.textContent = reel.title;
-        modalVideoPlayer.src = reel.videoUrl;
-        modalVideoPlayer.play().catch(() => {});
-
-        if (reel.taggedProducts.length === 0) {
-          modalProductsList.innerHTML = `<p class="text-xs text-stone-400 py-4 text-center">No products tagged in this outfit.</p>`;
-        } else {
-          modalProductsList.innerHTML = reel.taggedProducts.map((p) => {
-            const platformColor = p.platform === 'Myntra' ? 'bg-red-600' : (p.platform === 'Amazon' ? 'bg-amber-600' : 'bg-[#E8455A]');
-            return `
-              <div class="flex items-center gap-3 p-2.5 rounded-2xl border border-stone-200 bg-white hover:border-ink transition-colors">
-                <img src="${p.image}" alt="${p.title}" class="w-16 h-20 rounded-xl object-cover shrink-0 bg-stone-100" />
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-1.5 mb-0.5">
-                    <span class="${platformColor} text-white text-[8px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full">
-                      ${p.platform}
-                    </span>
-                    <span class="text-[9px] text-stone-400 uppercase tracking-wider">${p.category}</span>
-                  </div>
-                  <h4 class="font-medium text-xs text-ink truncate">${p.title}</h4>
-                  <div class="flex items-baseline gap-1.5 mt-1">
-                    <span class="font-bold text-sm text-ink">₹${p.price}</span>
-                    ${p.mrp > p.price ? `<span class="text-[10px] text-stone-400 line-through">₹${p.mrp}</span>` : ''}
-                    ${p.discount > 0 ? `<span class="text-[9px] font-bold text-red-600">-${p.discount}%</span>` : ''}
-                  </div>
-                </div>
-                <a
-                  href="${p.affiliateUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="shrink-0 px-3.5 py-2.5 rounded-xl bg-ink text-white hover:bg-gold-dark text-[10px] uppercase tracking-wider font-bold transition-colors shadow-sm"
-                >
-                  Shop ↗
-                </a>
-              </div>
-            `;
-          }).join('');
-        }
-
-        reelModal.classList.remove('hidden');
-      }
-
-      closeReelModal?.addEventListener('click', () => {
-        modalVideoPlayer.pause();
-        reelModal?.classList.add('hidden');
-      });
-
-      reelModal?.addEventListener('click', (e) => {
-        if (e.target === reelModal) {
-          modalVideoPlayer.pause();
-          reelModal.classList.add('hidden');
-        }
-      });
-
-      // Switch Tab
-      function switchTab(tabName) {
-        activeTab = tabName;
-        document.querySelectorAll('.wish-tab').forEach((tab) => {
-          const t = tab.getAttribute('data-main-tab');
-          if (t === tabName) {
-            tab.classList.add('border-ink', 'text-ink');
-            tab.classList.remove('border-transparent', 'text-stone-400');
-          } else {
-            tab.classList.remove('border-ink', 'text-ink');
-            tab.classList.add('border-transparent', 'text-stone-400');
-          }
-        });
-
-        document.getElementById('tabContentReels')?.classList.toggle('hidden', tabName !== 'reels');
-        document.getElementById('tabContentProducts')?.classList.toggle('hidden', tabName !== 'products');
-        document.getElementById('tabContentCollections')?.classList.toggle('hidden', tabName !== 'collections');
-
-        renderAll();
-      }
-
-      document.querySelectorAll('.wish-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const t = tab.getAttribute('data-main-tab');
-          if (t) switchTab(t);
-        });
-      });
-
-      // Category Chips
-      document.querySelectorAll('[data-prod-filter]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('[data-prod-filter]').forEach((c) => {
-            c.classList.remove('bg-stone-900', 'text-white', 'border-stone-900');
-            c.classList.add('bg-white', 'text-stone-700', 'border-stone-200');
-          });
-          chip.classList.add('bg-stone-900', 'text-white', 'border-stone-900');
-          chip.classList.remove('bg-white', 'text-stone-700', 'border-stone-200');
-
-          activeProdCategory = chip.getAttribute('data-prod-filter') || 'all';
-          renderProducts();
-        });
-      });
-
-      // Creator Switcher
-      document.querySelectorAll('[data-switch-creator]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeCreator = btn.getAttribute('data-switch-creator') || 'shreya_fits';
-          renderCreatorProfile();
-          renderAll();
-        });
-      });
-
-      // Follow Button
-      followBtn?.addEventListener('click', () => {
-        const c = data.creators[activeCreator] || data.creators.shreya_fits;
-        const followKey = `self_followed_${c.handle}`;
-        const currentlyFollowed = localStorage.getItem(followKey) === '1';
-        if (currentlyFollowed) {
-          localStorage.removeItem(followKey);
-          updateFollowBtnUI(false);
-        } else {
-          localStorage.setItem(followKey, '1');
-          updateFollowBtnUI(true);
-        }
-      });
-
-      // Share Button
-      document.getElementById('shareStoreBtn')?.addEventListener('click', async () => {
-        const shareUrl = `${window.location.origin}/wishlink?creator=${activeCreator}`;
-        try {
-          if (navigator.share) {
-            await navigator.share({
-              title: `@${activeCreator}'s Wishlink Store`,
-              text: `Check out curated reel outfits on @${activeCreator}'s Wishlink storefront!`,
-              url: shareUrl,
-            });
-          } else {
-            await navigator.clipboard.writeText(shareUrl);
-            alert(`Link copied to clipboard: ${shareUrl}`);
-          }
-        } catch {}
-      });
-
-      storeSearch?.addEventListener('input', (e) => {
-        currentQuery = e.target.value.trim().toLowerCase();
-        renderAll();
-      });
-
-      function renderAll() {
-        renderReels();
-        renderProducts();
-        renderCollections();
-      }
-
-      renderCreatorProfile();
-      switchTab(activeTab);
-    });
+      // Initialize
+      injectNewAdminPieces();
+      updateCreatorProfileUI('shreya_fits');
+      renderDrawerCollections();
+    })();
   </script>
 
 </Layout>

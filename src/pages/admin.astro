@@ -265,6 +265,14 @@ const rowsJSON = JSON.stringify(products.map((p) => ({
       let rows = [];
       try { rows = JSON.parse(document.getElementById('adm-products').textContent || '[]'); } catch {}
 
+      // Merge newly added custom drops from localStorage into rows
+      Object.keys(overrides).forEach((id) => {
+        const item = overrides[id];
+        if (item && item.id && !rows.find((r) => r.id === item.id)) {
+          rows.unshift(item);
+        }
+      });
+
       function fit(r) {
         if (overrides[r.id]) {
           Object.assign(r, overrides[r.id]);
