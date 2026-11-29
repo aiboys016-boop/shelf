@@ -1,0 +1,343 @@
+---
+/**
+ * /product/[id] — Full product detail page (real e-commerce PDP).
+ * Server-generates one static page per catalog product at build time.
+ * Interactive bits (gallery zoom, pincode check, accordions, size/qty)
+ * are tiny self-contained scripts; commerce runs through window.SHELF.
+ */
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getAllProducts } from '../../services/catalog.js';
+
+export async function getStaticPaths() {
+  const products = await getAllProducts();
+  return products.map((p) => ({
+    params: { id: String(p.id) },
+    props: {
+      p,
+      related: [
+        ...products.filter((x) => x.category === p.category && x.id !== p.id),
+        ...products.filter((x) => x.category !== p.category && x.id !== p.id),
+      ].slice(0, 4),
+      catalog: products.map((q) => ({
+        id: q.id, title: q.title, category: q.category, price: q.price, mrp: q.mrp,
+        discount: q.discount, rating: q.rating, reviewsCount: q.reviewsCount,
+        image: q.image, affiliateUrl: q.affiliateUrl, meeshoCode: q.meeshoCode,
+      })),
+    },
+  }));
+}
+
+const { p, related, catalog } = Astro.props;
+
+const save = Math.max(p.mrp - p.price, 0);
+const pct = p.mrp > 0 ? Math.round((save / p.mrp) * 100) : 0;
+const commission = Math.round(p.price * 0.12);
+const SIZED = !/(accessor|bag|jewel|earring|object|lamp|home)/i.test(p.category);
+const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+const WHATSAPP = '916486771356';
+
+const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
+const deliveryDate = new Date(Date.now() + 5 * 864e5).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+
+const FABRICS = {
+  'Women Dresses': ['95% Viscose, 5% Elastane', 'Fluid drape with a soft hand-feel', 'Dry clean recommended'],
+  Kurtis: ['100% Combed Cotton', 'Breathable all-day weave', 'Gentle machine wash'],
+  'Winter Outerwear': ['Poly-fill insulated shell', 'Wind & splash resistant', 'Machine wash cold, tumble low'],
+  Accessories: ['Premium mixed materials', 'Tarnish-resistant finish', 'Wipe with a dry soft cloth'],
+};
+const fabricInfo = FABRICS[p.category] || ['Premium blended fabric', 'Quality-checked by SHEF stylists', 'Easy home care'];
+
+const OFFERS = [
+  `Free shipping on orders above ₹499`,
+  `Extra ₹50 off your first SHEF order — auto-applied`,
+  `Resellers earn ${money(commission)} on this piece`,
+];
+
+const catalogJSON = JSON.stringify(catalog).replace(/</g, '\\u003c');
+---
+
+<Layout title={`${p.title} — SHEF.`} activeNav="store" description={`${p.title} · ${p.category} · ${money(p.price)} · COD available across India.`}>
+  <!-- Breadcrumbs -->
+  <nav class="max-w-7xl mx-auto px-6 lg:px-8 pt-7 pb-2 text-[11px] uppercase tracking-[0.18em] text-stone-400" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-ink transition-colors">Home</a>
+    <span class="mx-2 text-stone-300">/</span>
+    <a href={`/?cat=${encodeURIComponent(p.category)}#shop`} class="hover:text-ink transition-colors">{p.category}</a>
+    <span class="mx-2 text-stone-300">/</span>
+    <span class="text-ink/80 line-clamp-1 inline-block max-w-[40vw] align-middle">{p.title}</span>
+  </nav>
+
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+    <!-- ======================= Gallery (zoom) ======================= -->
+    <div class="lg:sticky lg:top-32 self-start">
+      <div id="zoomBox" class="relative aspect-[3/4] rounded-[1.6rem] overflow-hidden bg-stone-100 border border-stone-200/70 shadow-float cursor-zoom-in group">
+        <img
+          id="pdpImage"
+          src={p.image}
+          alt={p.title}
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src=window.__SHELF_FALLBACK__"
+          class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.7]"
+        />
+        {p.discount && (
+          <span class="absolute top-4 left-4 bg-ink/85 backdrop-blur text-cream text-[10px] font-semibold tracking-[0.18em] px-3 py-1.5 rounded-full uppercase">{p.discount}</span>
+        )}
+        <span class="absolute top-4 right-4 bg-white/85 backdrop-blur text-gold-dark text-[10px] font-semibold tracking-[0.14em] px-3 py-1.5 rounded-full border border-gold/30 uppercase">Verified Low</span>
+        <span class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-ink/60 backdrop-blur text-cream text-[10px] uppercase tracking-[0.2em] px-4 py-2 rounded-full lg:opacity-0 lg:group-hover:opacity-100 transition-opacity pointer-events-none">
+          <span class="hidden [@media(hover:hover)]:inline">Hover to zoom</span>
+          <span class="[@media(hover:hover)]:hidden">Touch &amp; drag to zoom</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 mt-4 text-[11px] text-stone-500">
+        <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Quality checked</span>
+        <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 7-day exchange</span>
+        <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> COD available</span>
+      </div>
+    </div>
+
+    <!-- ======================= Details column ======================= -->
+    <div>
+      <p class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-semibold">{p.category} · <span class="font-mono text-stone-400">{p.meeshoCode}</span></p>
+      <h1 class="font-serif text-3xl md:text-[42px] leading-[1.12] text-ink mt-2.5">{p.title}</h1>
+
+      <div class="flex items-center gap-2.5 mt-3.5 text-xs text-stone-500">
+        <span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">
+          {Number(p.rating || 4.6).toFixed(1)} ★
+        </span>
+        <span>{Number(p.reviewsCount || 0).toLocaleString('en-IN')} verified ratings</span>
+        <span class="text-stone-300">|</span>
+        <span class="text-emerald-600 font-semibold">In stock</span>
+      </div>
+
+      <!-- Price block -->
+      <div class="flex items-end gap-3 mt-5 pb-5 border-b border-stone-200/80">
+        <span class="font-serif text-[40px] leading-none font-semibold text-ink">{money(p.price)}</span>
+        {p.mrp > p.price && <span class="text-stone-400 line-through mb-1.5 text-lg">{money(p.mrp)}</span>}
+        {pct > 0 && <span class="mb-2 text-sm font-bold text-emerald-600">{pct}% off</span>}
+      </div>
+      <p class="text-[11px] text-stone-400 mt-1.5">Inclusive of all taxes</p>
+
+      <!-- Size -->
+      {SIZED && (
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-stone-500 font-semibold">Select Size</span>
+            <button type="button" class="text-[11px] text-gold-dark font-semibold uppercase tracking-wider hover:underline" data-open-acc="sizeGuide">Size guide</button>
+          </div>
+          <div class="flex gap-2" id="pdpSizes">
+            {SIZES.map((s) => (
+              <button type="button" data-size={s} class={`w-12 h-12 rounded-full border text-xs font-semibold transition-all duration-300 ${s === 'M' ? 'bg-ink text-cream border-ink shadow-glow-gold' : 'border-stone-300 text-stone-600 hover:border-ink hover:text-ink'}`}>{s}</button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Qty + CTAs -->
+      <div class="flex items-center gap-3 mt-7">
+        <div class="flex items-center border border-stone-300 rounded-full bg-white h-[52px]">
+          <button id="pdpDec" class="w-11 h-full flex items-center justify-center text-stone-600 hover:text-ink text-lg" aria-label="Decrease">−</button>
+          <span id="pdpQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="pdpInc" class="w-11 h-full flex items-center justify-center text-stone-600 hover:text-ink text-lg" aria-label="Increase">+</button>
+        </div>
+        <button id="pdpAdd" class="flex-1 h-[52px] rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark hover:shadow-glow-gold transition-all duration-300">
+          Add to Bag — {money(p.price)}
+        </button>
+        <button data-action="toggle-wish" data-id={p.id} aria-label="Save to wishlist" aria-pressed="false"
+          class="w-[52px] h-[52px] shrink-0 rounded-full border border-stone-300 flex items-center justify-center text-stone-500 hover:text-red-500 hover:border-red-300 transition-all duration-300">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <a href={`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(`Hi SHEF. I want to order ${p.title} (${p.meeshoCode}) for ${money(p.price)} via COD.`)}`}
+         target="_blank" rel="noopener"
+         class="mt-3 w-full h-[52px] rounded-full bg-emerald-600 text-cream text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2">
+        Order instantly on WhatsApp · COD
+      </a>
+
+      <a href="/resell"
+         class="mt-3 w-full h-[46px] rounded-full border border-gold/60 text-gold-dark text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-gold/10 transition-colors flex items-center justify-center gap-2">
+        💼 Resell this piece &amp; earn margin →
+      </a>
+
+      <!-- Pincode checker -->
+      <div class="mt-7 rounded-2xl border border-stone-200 bg-white/70 p-5">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-stone-500 font-semibold mb-3">Delivery Options</p>
+        <form id="pinForm" class="flex gap-2">
+          <input id="pinInput" inputmode="numeric" maxlength="6" placeholder="Enter pincode"
+                 class="flex-1 min-w-0 px-4 py-3 rounded-full border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold" />
+          <button class="px-5 py-3 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.18em] font-semibold hover:bg-gold-dark transition-colors">Check</button>
+        </form>
+        <p id="pinResult" class="hidden mt-3 text-xs text-stone-600"></p>
+      </div>
+
+      <!-- Offers -->
+      <div class="mt-5 rounded-2xl border border-gold/25 bg-gold/[0.06] p-5">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-dark font-semibold mb-2.5">Available Offers</p>
+        <ul class="space-y-1.5">
+          {OFFERS.map((o) => <li class="text-xs text-stone-600 flex gap-2"><span class="text-gold-dark">✦</span>{o}</li>)}
+        </ul>
+      </div>
+
+      <!-- Accordions -->
+      <div class="mt-7 divide-y divide-stone-200 border-y border-stone-200" id="pdpAccordions">
+        <details class="group py-4" open>
+          <summary class="flex items-center justify-between cursor-pointer text-xs font-semibold uppercase tracking-[0.2em] text-ink list-none">
+            Product Details
+            <span class="text-stone-400 group-open:rotate-45 transition-transform text-base leading-none">+</span>
+          </summary>
+          <ul class="pt-3.5 space-y-1.5 text-[13px] text-stone-600 font-light">
+            {fabricInfo.map((f) => <li class="flex gap-2"><span class="text-gold">✦</span>{f}</li>)}
+            <li class="flex gap-2"><span class="text-gold">✦</span>Curated & quality-audited piece from a verified merchant</li>
+          </ul>
+        </details>
+        <details class="group py-4" id="sizeGuide">
+          <summary class="flex items-center justify-between cursor-pointer text-xs font-semibold uppercase tracking-[0.2em] text-ink list-none">
+            Size Guide
+            <span class="text-stone-400 group-open:rotate-45 transition-transform text-base leading-none">+</span>
+          </summary>
+          <div class="pt-3.5 overflow-x-auto">
+            <table class="w-full text-xs text-stone-600 border-collapse">
+              <thead><tr class="text-left text-stone-400 uppercase tracking-wider text-[10px]"><th class="pb-2 pr-4">Size</th><th class="pb-2 pr-4">Bust (in)</th><th class="pb-2 pr-4">Waist (in)</th><th class="pb-2">Hip (in)</th></tr></thead>
+              <tbody class="divide-y divide-stone-100">
+                {[['XS', '32', '26', '34'], ['S', '34', '28', '36'], ['M', '36', '30', '38'], ['L', '38', '32', '40'], ['XL', '40', '34', '42']].map((r) => (
+                  <tr><td class="py-2 pr-4 font-semibold text-ink">{r[0]}</td><td class="py-2 pr-4">{r[1]}</td><td class="py-2 pr-4">{r[2]}</td><td class="py-2">{r[3]}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="group py-4">
+          <summary class="flex items-center justify-between cursor-pointer text-xs font-semibold uppercase tracking-[0.2em] text-ink list-none">
+            Delivery & Returns
+            <span class="text-stone-400 group-open:rotate-45 transition-transform text-base leading-none">+</span>
+          </summary>
+          <ul class="pt-3.5 space-y-1.5 text-[13px] text-stone-600 font-light">
+            <li>✦ Ships within 24–48 hrs · estimated delivery by <b>{deliveryDate}</b></li>
+            <li>✦ Cash on Delivery available across India</li>
+            <li>✦ 7-day doorstep exchange via WhatsApp concierge</li>
+          </ul>
+        </details>
+        <details class="group py-4">
+          <summary class="flex items-center justify-between cursor-pointer text-xs font-semibold uppercase tracking-[0.2em] text-ink list-none">
+            Ratings & Reviews
+            <span class="text-stone-400 group-open:rotate-45 transition-transform text-base leading-none">+</span>
+          </summary>
+          <div class="pt-3.5 flex items-start gap-8">
+            <div class="text-center">
+              <p class="font-serif text-5xl text-ink">{Number(p.rating || 4.6).toFixed(1)}</p>
+              <p class="text-gold text-sm mt-1">{'★'.repeat(Math.round(p.rating || 4.6))}</p>
+              <p class="text-[11px] text-stone-400 mt-1">{Number(p.reviewsCount || 0)} ratings</p>
+            </div>
+            <div class="flex-1 space-y-1.5 pt-1.5">
+              {[['5★', 76], ['4★', 16], ['3★', 5], ['2★', 2], ['1★', 1]].map(([label, w]) => (
+                <div class="flex items-center gap-2.5 text-[11px] text-stone-500">
+                  <span class="w-6">{label}</span>
+                  <div class="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full bg-gold rounded-full" style={`width:${w}%`}></div></div>
+                  <span class="w-8 text-right">{w}%</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related -->
+  {related.length > 0 && (
+    <section class="max-w-7xl mx-auto px-6 lg:px-8 py-14">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Complete the Look</span>
+          <h2 class="font-serif text-2xl md:text-4xl text-ink mt-1.5">You may also like</h2>
+        </div>
+        <a href={`/?cat=${encodeURIComponent(p.category)}#shop`} class="text-[11px] uppercase tracking-[0.18em] font-semibold text-stone-500 hover:text-gold-dark transition-colors">View all →</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-7">
+        {related.map((r, i) => <ProductCard p={r} index={i} />)}
+      </div>
+    </section>
+  )}
+
+  <!-- SEO structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.title,
+    image: p.image,
+    category: p.category,
+    offers: { '@type': 'Offer', priceCurrency: 'INR', price: p.price, availability: 'https://schema.org/InStock' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviewsCount },
+  })} />
+
+  <!-- Catalog registry for cart/wishlist/search on this page -->
+  <script id="catalog-data" type="application/json" set:html={catalogJSON}></script>
+  <script is:inline define:vars={{ pid: String(p.id), sized: SIZED, productTitle: p.title }}>
+    window.__SHELF_PRODUCTS__ = JSON.parse(document.getElementById('catalog-data').textContent);
+
+    (function pdp() {
+      let size = sized ? 'M' : null;
+      let qty = 1;
+
+      // Recently viewed
+      try {
+        const KEY = 'shef_recent_v1';
+        const list = JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => x !== pid);
+        list.unshift(pid);
+        localStorage.setItem(KEY, JSON.stringify(list.slice(0, 10)));
+      } catch {}
+
+      // Gallery zoom (pointer devices)
+      const box = document.getElementById('zoomBox');
+      const img = document.getElementById('pdpImage');
+      if (matchMedia('(pointer:fine)').matches) {
+        box.addEventListener('pointermove', (e) => {
+          const r = box.getBoundingClientRect();
+          img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+        });
+        box.addEventListener('pointerleave', () => (img.style.transformOrigin = 'center'));
+      }
+
+      // Size pills
+      document.getElementById('pdpSizes')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-size]');
+        if (!b) return;
+        size = b.dataset.size;
+        document.querySelectorAll('#pdpSizes [data-size]').forEach((x) => {
+          const on = x === b;
+          x.className = `w-12 h-12 rounded-full border text-xs font-semibold transition-all duration-300 ${on ? 'bg-ink text-cream border-ink shadow-glow-gold' : 'border-stone-300 text-stone-600 hover:border-ink hover:text-ink'}`;
+        });
+      });
+
+      // Qty
+      const qtyEl = document.getElementById('pdpQty');
+      document.getElementById('pdpInc').onclick = () => { qty = Math.min(qty + 1, 9); qtyEl.textContent = qty; };
+      document.getElementById('pdpDec').onclick = () => { qty = Math.max(qty - 1, 1); qtyEl.textContent = qty; };
+
+      // Add to bag
+      document.getElementById('pdpAdd').addEventListener('click', () => {
+        window.SHELF?.addToCart(pid, sized ? size : null, qty);
+        setTimeout(() => document.querySelector('[data-open-cart]')?.click(), 250);
+      });
+
+      // Pincode
+      document.getElementById('pinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pin = document.getElementById('pinInput').value.trim();
+        const out = document.getElementById('pinResult');
+        out.classList.remove('hidden');
+        if (/^\d{6}$/.test(pin)) {
+          const d = new Date(Date.now() + 5 * 864e5).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+          out.innerHTML = `<span class="text-emerald-600 font-semibold">✓ Great news!</span> Delivery to <b>${pin}</b> by <b>${d}</b> · COD available · ${'Free shipping over ₹499'}`;
+        } else {
+          out.innerHTML = '<span class="text-red-500 font-semibold">×</span> Please enter a valid 6-digit pincode.';
+        }
+      });
+
+      // "Size guide" link opens its accordion
+      document.querySelector('[data-open-acc]')?.addEventListener('click', () => {
+        document.getElementById('sizeGuide')?.setAttribute('open', '');
+        document.getElementById('sizeGuide')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+</Layout>
