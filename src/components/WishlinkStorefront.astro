@@ -159,8 +159,18 @@ const clientDataJSON = JSON.stringify({
           </div>
         </div>
 
-        <!-- Instagram Link -->
+        <!-- Creator Switcher + Instagram Link -->
         <div class="flex items-center gap-2 shrink-0">
+          <select
+            id="creatorSwitcher"
+            class="hidden sm:inline-block text-[11px] px-3 py-1.5 rounded-full border border-stone-200 bg-stone-50/90 font-medium text-stone-700 focus:outline-none focus:border-stone-400 cursor-pointer hover:bg-white transition-colors"
+            title="Preview creator storefront"
+          >
+            <option value="shreya_fits">Creator: Shreya Malhotra</option>
+            <option value="aarav_street">Creator: Aarav Mehta</option>
+            <option value="malvikasitlani">Creator: Malvika Sitlani</option>
+            <option value="shelf_official">Creator: SHELF. Official</option>
+          </select>
           <a
             id="curatorInstagramBtn"
             href="https://instagram.com/shreya_fits"
@@ -471,6 +481,16 @@ const clientDataJSON = JSON.stringify({
 
       const igBtn = document.getElementById('curatorInstagramBtn');
       if (igBtn && creatorData.instagram) igBtn.href = creatorData.instagram;
+
+      const switcher = document.getElementById('creatorSwitcher');
+      if (switcher) {
+        switcher.value = creatorData.handle;
+        switcher.onchange = (e) => {
+          const url = new URL(window.location.href);
+          url.searchParams.set('creator', e.target.value);
+          window.location.href = url.toString();
+        };
+      }
     }
 
     // ── Filter and Render Main Storefront Cards ──
@@ -523,11 +543,21 @@ const clientDataJSON = JSON.stringify({
       }
     }
 
+    // Prioritize creator's reels when a specific creator is selected
+    let displayedReels = rawData.reels || [];
+    if (urlCreator && urlCreator !== 'all' && urlCreator !== 'shelf_official') {
+      const matching = (rawData.reels || []).filter((r) => (r.creator || '').toLowerCase() === urlCreator.toLowerCase());
+      const others = (rawData.reels || []).filter((r) => (r.creator || '').toLowerCase() !== urlCreator.toLowerCase());
+      if (matching.length > 0) {
+        displayedReels = [...matching, ...others];
+      }
+    }
+
     // ── Render Inline Reel Showcase (Video + Tagged Products RIGHT BELOW) ──
     function renderInlineReelShowcase(idx) {
-      if (!rawData.reels || rawData.reels.length === 0) return;
-      currentReelIndex = idx % rawData.reels.length;
-      const reel = rawData.reels[currentReelIndex];
+      if (!displayedReels || displayedReels.length === 0) return;
+      currentReelIndex = idx % displayedReels.length;
+      const reel = displayedReels[currentReelIndex];
 
       const titleEl = document.getElementById('inlineReelTitle');
       if (titleEl) titleEl.textContent = reel.title;
@@ -577,7 +607,7 @@ const clientDataJSON = JSON.stringify({
       // Thumbnails of other reels
       const thumbsEl = document.getElementById('inlineReelsThumbnails');
       if (thumbsEl) {
-        thumbsEl.innerHTML = rawData.reels.map((r, rIdx) => `
+        thumbsEl.innerHTML = displayedReels.map((r, rIdx) => `
           <button
             type="button"
             data-switch-reel="${rIdx}"
