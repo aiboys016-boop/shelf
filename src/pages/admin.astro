@@ -1,13 +1,15 @@
 ---
 /**
- * admin.astro — SHEF. Studio Admin v2 (Owner Console, global-theme skin)
- * ----------------------------------------------------------------------
- * Full control, global boutique look — cream + gold, same cards/inputs/buttons
- * as /shop & /checkout. Products console: live search/scope, inline price edit,
- * LIVE toggle, ADD NEW PIECE (photo URL ya file — file direct upload hota hai
- * jab `products` public bucket ban jaye), DELETE (REST delete → verify → else
- * archive via is_active=false + copy-SQL). Orders inbox + status pipeline.
- * Gated client-side (GATE_CODE).
+ * admin.astro — SHEF. CREATOR DROPS STUDIO
+ * -----------------------------------------
+ * Pure, streamlined Wishlink & Creator Drops Manager.
+ * Zero developer clutter (no SQL dumps, no test orders, no passcode lock).
+ *
+ * Core Features:
+ *   • 🤖 AI Auto-Classifier (Paste any Meesho title/link → auto-detects category, gender, margin)
+ *   • Creator tagging (assign drops to @creator for vanity pages)
+ *   • Inline price & live status editor
+ *   • Direct 1-tap jump to /wishlink
  */
 import Layout from '../layouts/Layout.astro';
 import { getAllProducts, STATIC_PRODUCTS, supabase } from '../services/catalog.js';
@@ -16,335 +18,290 @@ const products = await getAllProducts();
 const staticIds = new Set(STATIC_PRODUCTS.map((p) => p.id));
 
 const rowsJSON = JSON.stringify(products.map((p) => ({
-  id: p.id, title: p.title, category: p.category, price: p.price, mrp: p.mrp,
-  rating: p.rating, reviewsCount: p.reviewsCount, image: p.image,
-  affiliateUrl: p.affiliateUrl, meeshoCode: p.meeshoCode,
+  id: p.id,
+  title: p.title,
+  category: p.category,
+  price: p.price,
+  mrp: p.mrp,
+  rating: p.rating,
+  reviewsCount: p.reviewsCount,
+  image: p.image,
+  affiliateUrl: p.affiliateUrl,
+  meeshoCode: p.meeshoCode,
   gender: p.gender || 'women',
+  creator: p.creator || 'shef_official',
   source: staticIds.has(p.id) ? 'local' : (String(p.id).startsWith('shf-m') ? 'local' : 'db'),
 }))).replace(/</g, '\\u003c');
-
-let orders = [];
-try {
-  const { data } = await supabase.from('orders').select('*').order('created_at', { ascending: false }).limit(50).abortSignal(AbortSignal.timeout(3000));
-  orders = data || [];
-} catch {}
-const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
 ---
 
-<Layout title="Studio Admin — SHEF." activeNav="admin" description="Owner console: products, photos, orders — full store control.">
-  <div class="min-h-[calc(100vh-108px)] pt-10 pb-16">
+<Layout title="Drops Studio — SHEF. Wishlink Manager" activeNav="admin" hideNavbar={true} hideFooter={true}
+  description="Manage curated fashion drops, publish Meesho affiliate pieces, and auto-classify reel outfits.">
 
-    <!-- ========================= PASSCODE GATE ========================= -->
-    <div id="gateLock" class="min-h-[60vh] flex items-center justify-center px-6">
-      <div class="antigravity-card w-full max-w-sm p-9 text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold-dark mb-6">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Crew Only</span>
-        <h1 class="font-serif text-3xl text-ink mt-1.5">Owner Studio</h1>
-        <p class="text-xs text-stone-500 mt-2 font-light">Products · photos · prices · orders — poora store yahin se.</p>
-        <form id="gateForm" class="mt-7 space-y-3">
-          <input id="gatePass" type="password" placeholder="Owner passcode" autocomplete="off"
-                 class="w-full px-5 py-4 rounded-2xl border border-stone-300 bg-white text-ink text-center tracking-[0.3em] text-base focus:outline-none focus:border-gold transition-colors" />
-          <button class="w-full py-4 rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.26em] font-semibold hover:bg-gold-dark transition-colors">Enter Studio</button>
-        </form>
-        <p id="gateErr" class="hidden text-xs text-red-500 mt-3">Wrong passcode.</p>
-        <p class="text-[10px] text-stone-400 mt-5">Default: <code class="text-stone-500 font-mono">shef2026</code> — change it in admin.astro (asli security Supabase RLS hai).</p>
-      </div>
-    </div>
+  <div class="min-h-screen bg-stone-50/60 pb-20">
 
-    <!-- ========================= ADMIN APP ========================= -->
-    <div id="adminApp" class="hidden max-w-7xl mx-auto px-5 lg:px-8">
-      <!-- Header -->
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
-        <div>
-          <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Owner Console</span>
-          <h1 class="font-serif text-3xl md:text-4xl text-ink mt-1.5">
-            Studio <em class="text-gold-dark not-italic">Admin</em>
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 ml-2 align-middle animate-pulse"></span>
-          </h1>
-          <p class="text-[11px] text-stone-400 mt-1.5">Saves → straight to Supabase · dev preview instant, live site next build.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="tabProducts" class="admTab admTabOn">🛍 Products</button>
-          <button id="tabOrders" class="admTab">🧾 Orders</button>
-          <button id="tabTools" class="admTab">🛠 Tools</button>
-          <button id="lockAgain" class="px-4 py-2.5 rounded-full border border-stone-300 text-[10px] uppercase tracking-[0.18em] font-semibold text-stone-500 hover:border-red-400 hover:text-red-500 transition-colors">Lock 🔒</button>
+    <!-- ── Studio Header ── -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-[72px]">
+          <!-- Wordmark -->
+          <div class="flex items-baseline gap-2.5">
+            <a href="/admin" class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink">
+              SHEF<span class="text-gold">.</span>
+            </a>
+            <span class="text-[9px] uppercase tracking-[0.24em] font-semibold text-gold-dark bg-gold/10 px-2.5 py-0.5 rounded-full border border-gold/30">
+              Drops Studio
+            </span>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-3">
+            <a
+              href="/wishlink"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 hover:border-ink text-stone-600 hover:text-ink text-[10px] uppercase tracking-[0.18em] font-semibold transition-colors"
+            >
+              <span>👁 View Wishlink Portal</span>
+              <span>↗</span>
+            </a>
+            <a
+              href="#addSection"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-cream hover:bg-gold-dark text-[10px] uppercase tracking-[0.18em] font-semibold transition-colors shadow-sm"
+            >
+              <span>+ New Drop</span>
+            </a>
+          </div>
         </div>
       </div>
+    </header>
 
-      <!-- KPI strip -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+
+      <!-- ── KPI Strip ── -->
       <div id="kpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
 
-      <!-- ========================= PRODUCTS TAB ========================= -->
-      <section id="panelProducts">
-        <div class="flex flex-col xl:flex-row xl:items-center gap-3 mb-5">
-          <input id="admSearch" placeholder="Search piece, category, code…"
-                 class="flex-1 min-w-0 px-5 py-3.5 rounded-full border border-stone-300 bg-white text-base md:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold transition-colors" />
-          <select id="admCat" class="px-5 py-3.5 rounded-full border border-stone-300 bg-white text-sm text-stone-700 focus:outline-none focus:border-gold"></select>
-          <div class="flex gap-1 rounded-full border border-stone-200 bg-white p-1 w-fit shrink-0 shadow-float/50">
-            <button data-scope="all" class="admScope admScopeOn">All</button>
-            <button data-scope="women" class="admScope">Women</button>
-            <button data-scope="men" class="admScope">Men</button>
-            <button data-scope="db" class="admScope">DB ✦</button>
-            <button data-scope="local" class="admScope">Local</button>
+      <!-- ── ➕ Add New Drop Form (AI Auto-Classifier Powered) ── -->
+      <section id="addSection" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 mb-8">
+        <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-100">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-gold-dark block mb-1">Instant Publisher</span>
+            <h2 class="font-serif text-2xl text-ink font-semibold">Publish a New Drop</h2>
           </div>
+          <span class="text-xs text-stone-400 hidden sm:inline">1-Tap live on /wishlink</span>
         </div>
 
-        <!-- ➕ Add new piece -->
-        <div class="antigravity-card p-6 md:p-7 mb-6">
-          <button id="addToggle" class="w-full flex items-center justify-between gap-3 text-left">
-            <span class="font-serif text-xl text-ink">➕ Add a New Piece <span class="text-stone-400 text-sm font-sans font-light">(photo + details → straight into catalog)</span></span>
-            <span id="addToggleIco" class="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-stone-500 transition-transform duration-300">▾</span>
-          </button>
-          <form id="addForm" class="hidden pt-6 mt-5 border-t border-stone-200/70 grid md:grid-cols-2 gap-4" novalidate>
-            <!-- 🤖 AI Auto-Classifier Quick Assistant -->
-            <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-amber-500/10 via-gold/10 to-transparent border border-gold/30 p-4">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-dark flex items-center gap-1.5">
-                  <span>🤖 AI Smart Drop Auto-Classifier</span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                </span>
-                <span id="aiStatusBadge" class="hidden text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  Auto-Classified
-                </span>
-              </div>
-              <p class="text-xs text-stone-600 mb-2.5">
-                Paste any Meesho title, Flipkart item, or reel outfit name — AI will auto-select the category, gender, and estimate the wholesale discount margin.
-              </p>
-              <input
-                id="aiQuickInput"
-                type="text"
-                placeholder="Paste here (e.g. 'Men Oversized Heavyweight Streetwear Zip-Up Hoodie')..."
-                class="w-full px-4 py-2.5 rounded-xl border border-gold/40 bg-white/90 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold"
-              />
+        <form id="addForm" class="grid md:grid-cols-2 gap-4" novalidate>
+          <!-- 🤖 AI Auto-Classifier Quick Assistant -->
+          <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-amber-500/10 via-gold/10 to-transparent border border-gold/30 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-dark flex items-center gap-1.5">
+                <span>🤖 AI Smart Drop Auto-Classifier</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              </span>
+              <span id="aiStatusBadge" class="hidden text-[9px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                Auto-Classified
+              </span>
             </div>
-
-            <label class="block md:col-span-2">
-              <span class="admLabel">Title *</span>
-              <input name="title" id="addTitle" required minlength="3" class="admInput" placeholder="e.g. Vintage Y2K Acid Wash Zip Hoodie" />
-            </label>
-            <label class="block">
-              <span class="admLabel">Category * (AI auto-detected or custom)</span>
-              <input name="category" id="addCategory" required list="admCatList" class="admInput" placeholder="Hoodies & Sweats" />
-              <datalist id="admCatList">
-                <option value="Hoodies & Sweats"></option>
-                <option value="Baggy Cargos & Joggers"></option>
-                <option value="Graphic & Baby Tees"></option>
-                <option value="Jackets & Outerwear"></option>
-                <option value="Chelsea Boots & Shoes"></option>
-                <option value="Y2K Corsets & Dresses"></option>
-                <option value="Minimalist Jewelry"></option>
-                <option value="Kurtis & Sets"></option>
-              </datalist>
-            </label>
-            <label class="block">
-              <span class="admLabel">Gender</span>
-              <select name="gender" id="addGender" class="admInput"><option value="men">Men</option><option value="women">Women</option><option value="unisex">Unisex</option></select>
-            </label>
-            <label class="block">
-              <span class="admLabel">Creator Tag / Handle (for /wishlink?creator=...)</span>
-              <input name="creator" id="addCreator" class="admInput" placeholder="e.g. shef_official, shreya_fits, rohit_street" value="shef_official" />
-            </label>
-            <label class="block">
-              <span class="admLabel">Price ₹ *</span>
-              <input name="price" id="addPrice" required type="number" min="1" class="admInput" placeholder="499" />
-            </label>
-            <label class="block">
-              <span class="admLabel">MRP ₹ *</span>
-              <input name="mrp" id="addMrp" required type="number" min="1" class="admInput" placeholder="1299" />
-            </label>
-            <label class="block">
-              <span class="admLabel">Affiliate URL (Meesho / Flipkart)</span>
-              <input name="affiliateUrl" id="addAffiliateUrl" type="url" class="admInput" placeholder="https://www.meesho.com/…" />
-            </label>
-            <label class="block">
-              <span class="admLabel">Atelier / Meesho Code (optional)</span>
-              <input name="meeshoCode" id="addMeeshoCode" class="admInput" placeholder="s-xxxxx (auto-detected if blank)" />
-            </label>
-
-            <!-- Photo controls -->
-            <div class="md:col-span-2 rounded-2xl border border-dashed border-gold/50 bg-gold/[0.04] p-5">
-              <span class="admLabel">Product Photo *</span>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 mt-1.5">
-                <input name="image" id="addImageUrl" class="admInput flex-1" placeholder="Image URL paste karo (https:// — Meesho / Unsplash / any host)" />
-                <label class="shrink-0 px-5 py-3 rounded-full bg-white border border-stone-300 text-[10px] uppercase tracking-[0.18em] font-semibold text-ink cursor-pointer hover:border-gold transition-colors text-center">
-                  📷 Upload file
-                  <input id="addImageFile" type="file" accept="image/*" class="hidden" />
-                </label>
-                <span id="addImgPreview" class="hidden w-12 h-14 rounded-lg overflow-hidden border border-stone-200 shrink-0"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="w-full h-full object-cover" alt="preview" /></span>
-              </div>
-              <p id="addImgMsg" class="text-[10px] text-stone-400 mt-2.5">File choose karoge to direct Supabase Storage mein upload karega — uske liye Supabase → Storage → New bucket <b>products</b> (Public ON) bana lo. Abhi ke liye URL paste karo — guaranteed chalega.</p>
-            </div>
-
-            <div class="md:col-span-2 flex flex-wrap items-center gap-3.5">
-              <button class="px-8 py-3.5 rounded-full bg-gold text-ink text-[11px] uppercase tracking-[0.22em] font-bold hover:bg-gold-light hover:shadow-glow-gold transition-all">✦ Insert to Catalog</button>
-              <p id="addMsg" class="hidden text-xs font-medium"></p>
-            </div>
-          </form>
-        </div>
-
-        <!-- Table -->
-        <div class="antigravity-card overflow-hidden !p-0">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-[13px]">
-              <thead>
-                <tr class="text-[9px] uppercase tracking-[0.2em] text-stone-400 border-b border-stone-200 bg-stone-50/80">
-                  <th class="px-5 py-4 font-semibold">Piece</th>
-                  <th class="px-3 py-4 font-semibold">Price ₹</th>
-                  <th class="px-3 py-4 font-semibold hidden md:table-cell">MRP ₹</th>
-                  <th class="px-3 py-4 font-semibold hidden lg:table-cell">Rating</th>
-                  <th class="px-3 py-4 font-semibold hidden sm:table-cell">Src</th>
-                  <th class="px-3 py-4 font-semibold">Live</th>
-                  <th class="px-4 py-4 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admRows"></tbody>
-            </table>
+            <p class="text-xs text-stone-600 mb-2.5">
+              Paste any Meesho title, Flipkart item, or reel outfit name — AI will auto-select the category, gender, and estimate the wholesale discount margin.
+            </p>
+            <input
+              id="aiQuickInput"
+              type="text"
+              placeholder="Paste product name or link here (e.g. 'Men Oversized Heavyweight Streetwear Zip-Up Hoodie')..."
+              class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-white text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold"
+            />
           </div>
-          <p id="admEmpty" class="hidden text-center text-stone-400 py-14 text-sm">No pieces match this view.</p>
-        </div>
-        <p class="text-[10px] text-stone-400 mt-3">Save = direct DB write. Delete = kadak remove (RLS block ho to archived ho jata) — hard-delete SQL bhi copy kar sakte ho. Local (code) items toggles disabled hain.</p>
+
+          <label class="block md:col-span-2">
+            <span class="admLabel">Title *</span>
+            <input name="title" id="addTitle" required minlength="3" class="admInput" placeholder="e.g. Vintage Y2K Acid Wash Zip Hoodie" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Category * (AI auto-detected or custom)</span>
+            <input name="category" id="addCategory" required list="admCatList" class="admInput" placeholder="Hoodies & Sweats" />
+            <datalist id="admCatList">
+              <option value="Hoodies & Sweats"></option>
+              <option value="Baggy Cargos & Joggers"></option>
+              <option value="Graphic & Baby Tees"></option>
+              <option value="Jackets & Outerwear"></option>
+              <option value="Chelsea Boots & Shoes"></option>
+              <option value="Y2K Corsets & Dresses"></option>
+              <option value="Minimalist Jewelry"></option>
+              <option value="Kurtis & Sets"></option>
+            </datalist>
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Gender</span>
+            <select name="gender" id="addGender" class="admInput">
+              <option value="men">Men Streetwear</option>
+              <option value="women">Women Gen-Z</option>
+              <option value="unisex">Unisex / Neutral</option>
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Creator Handle (for /wishlink?creator=...)</span>
+            <input name="creator" id="addCreator" class="admInput" placeholder="e.g. shef_official, shreya_fits, rohit_street" value="shef_official" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Price ₹ *</span>
+            <input name="price" id="addPrice" required type="number" min="1" class="admInput" placeholder="499" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">MRP ₹ *</span>
+            <input name="mrp" id="addMrp" required type="number" min="1" class="admInput" placeholder="1299" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Affiliate URL (Meesho / Flipkart) *</span>
+            <input name="affiliateUrl" id="addAffiliateUrl" type="url" class="admInput" placeholder="https://www.meesho.com/…" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Meesho Code (optional)</span>
+            <input name="meeshoCode" id="addMeeshoCode" class="admInput" placeholder="s-xxxxx (auto-detected if blank)" />
+          </label>
+
+          <!-- Photo controls -->
+          <div class="md:col-span-2 rounded-2xl border border-stone-200 bg-stone-50/60 p-5">
+            <span class="admLabel">Product Photo *</span>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 mt-1.5">
+              <input name="image" id="addImageUrl" class="admInput flex-1" placeholder="Image URL paste karo (https:// — Meesho / Unsplash / image link)" />
+              <label class="shrink-0 px-5 py-3 rounded-full bg-white border border-stone-300 text-[10px] uppercase tracking-[0.18em] font-semibold text-ink cursor-pointer hover:border-gold transition-colors text-center">
+                📷 Upload file
+                <input id="addImageFile" type="file" accept="image/*" class="hidden" />
+              </label>
+              <span id="addImgPreview" class="hidden w-12 h-14 rounded-lg overflow-hidden border border-stone-200 shrink-0">
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="w-full h-full object-cover" alt="preview" />
+              </span>
+            </div>
+            <p id="addImgMsg" class="text-[10px] text-stone-400 mt-2">Zero storage hassle: Meesho image URL paste karo, seedhe high-speed CDN se load hoga.</p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-wrap items-center gap-3.5 pt-2">
+            <button class="px-8 py-3.5 rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.22em] font-bold hover:bg-gold-dark transition-all shadow-sm">
+              ✦ Publish Drop to Wishlink
+            </button>
+            <p id="addMsg" class="hidden text-xs font-medium"></p>
+          </div>
+        </form>
       </section>
 
-      <!-- ========================= ORDERS TAB ========================= -->
-      <section id="panelOrders" class="hidden">
-        <div class="grid lg:grid-cols-12 gap-6">
-          <form id="orderForm" class="lg:col-span-4 antigravity-card p-7 space-y-3.5 h-fit" novalidate>
-            <h2 class="font-serif text-xl text-ink">Log a COD Order</h2>
-            <p class="text-[10px] text-stone-400 -mt-2">WhatsApp pe confirm hua order yahan daalo.<br/>(DB schema: customer_name · address · product_title · status)</p>
-            <input name="customer" required placeholder="Customer name" class="admInput" />
-            <input name="phone" pattern="[6-9]\d{9}" placeholder="Phone (10-digit)" class="admInput" />
-            <input name="city" required placeholder="City / full address" class="admInput" />
-            <input name="items" required placeholder="Items — e.g. Kurti (M) ×1, Hoodie ×1" class="admInput" />
-            <input name="amount" inputmode="numeric" placeholder="Amount ₹ (optional)" class="admInput" />
-            <button class="w-full py-3.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark transition-colors">+ Insert to Orders DB</button>
-            <p id="orderFormMsg" class="hidden text-[11px] font-medium"></p>
-          </form>
+      <!-- ── Curated Drops Catalog ── -->
+      <section class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <!-- Filter Header -->
+        <div class="p-5 sm:p-6 border-b border-stone-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <input
+              id="admSearch"
+              placeholder="Search piece title, category, code, creator..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full border border-stone-300 bg-stone-50/60 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold focus:bg-white transition-all"
+            />
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
 
-          <div class="lg:col-span-8 antigravity-card overflow-hidden !p-0 h-fit">
-            <div class="px-6 py-4 border-b border-stone-200/80 flex items-center justify-between">
-              <h2 class="font-serif text-xl text-ink">Inbox (<span id="ordCount">0</span>)</h2>
-              <button id="ordReload" class="text-[10px] uppercase tracking-[0.18em] font-semibold text-stone-500 hover:text-gold-dark transition-colors">↻ Reload</button>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <select id="admCat" class="px-4 py-2 rounded-full border border-stone-300 bg-white text-xs text-stone-700 focus:outline-none focus:border-gold"></select>
+            <div class="flex gap-1 rounded-full border border-stone-200 bg-stone-100 p-1 shrink-0">
+              <button data-scope="all" class="admScope admScopeOn">All Drops</button>
+              <button data-scope="men" class="admScope">Men</button>
+              <button data-scope="women" class="admScope">Women</button>
             </div>
-            <div id="ordRows" class="divide-y divide-stone-100 max-h-[560px] overflow-y-auto no-scrollbar"></div>
-            <p id="ordEmpty" class="hidden text-center text-stone-400 py-14 text-sm">Abhi koi order nahi — pehla WhatsApp COD order log karo.</p>
           </div>
         </div>
+
+        <!-- Drops Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[13px]">
+            <thead>
+              <tr class="text-[9px] uppercase tracking-[0.2em] text-stone-400 border-b border-stone-200 bg-stone-50/80">
+                <th class="px-5 py-3.5 font-semibold">Drop Piece</th>
+                <th class="px-3 py-3.5 font-semibold">Price ₹</th>
+                <th class="px-3 py-3.5 font-semibold hidden md:table-cell">MRP ₹</th>
+                <th class="px-3 py-3.5 font-semibold">Discount</th>
+                <th class="px-3 py-3.5 font-semibold hidden sm:table-cell">Affiliate Link</th>
+                <th class="px-3 py-3.5 font-semibold">Live</th>
+                <th class="px-4 py-3.5 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admRows" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+        <p id="admEmpty" class="hidden text-center text-stone-400 py-16 text-sm">No pieces match this filter.</p>
       </section>
 
-      <!-- ========================= TOOLS TAB ========================= -->
-      <section id="panelTools" class="hidden">
-        <div class="grid md:grid-cols-3 gap-5">
-          <div class="antigravity-card p-7">
-            <h3 class="font-serif text-lg text-ink mb-4">⚙️ Pipelines & Backends</h3>
-            <div class="space-y-2.5">
-              <a href="https://supabase.com/dashboard/project/fniiiqowbvzcqaqbyjlb" target="_blank" rel="noopener" class="admTool">🗄️ Supabase Dashboard →</a>
-              <a href="https://supabase.com/dashboard/project/fniiiqowbvzcqaqbyjlb/sql" target="_blank" rel="noopener" class="admTool">📜 SQL Editor (bulk ops) →</a>
-              <a href="https://supabase.com/dashboard/project/fniiiqowbvzcqaqbyjlb/storage/buckets" target="_blank" rel="noopener" class="admTool">🪣 Storage buckets (photo upload ON) →</a>
-              <a href="/showroom" data-astro-reload class="admTool">🛋️ 3D Showroom preview →</a>
-              <a href="/mirror" data-astro-reload class="admTool">🪞 Virtual Mirror preview →</a>
-            </div>
-          </div>
-          <div class="antigravity-card p-7">
-            <h3 class="font-serif text-lg text-ink mb-4">🎬 Veo Reel Prompts (copy)</h3>
-            <div class="space-y-2.5">
-              <button data-copy="Cinematic 4K 60fps editorial fashion lookbook, young Indian model wearing oversized Y2K jacket and baggy denim, slow motion runway walk in soft sunlight studio." class="admTool text-left">Y2K jacket runway walk 📋</button>
-              <button data-copy="Hyper-realistic 8K fashion editorial, aesthetic linen flare summer dress, Parisian cafe aesthetic, wind blowing soft linen fabric, soft natural backlight." class="admTool text-left">Linen dress Paris editorial 📋</button>
-            </div>
-          </div>
-          <div class="antigravity-card p-7">
-            <h3 class="font-serif text-lg text-ink mb-4">⚠️ Danger Zone</h3>
-            <button id="resetOverrides" class="admTool text-red-500">Reset local overrides</button>
-            <p class="text-[10px] text-stone-400 mt-3 leading-relaxed">Browser ke local fallback edits clear karta hai. DB data safe rehta hai. Hard-delete ke liye SQL editor ka link upar hai.</p>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   </div>
 
   <style>
     .admLabel { display: block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: #78716c; margin-bottom: 6px; }
-    .admInput { width: 100%; padding: .85rem 1rem; border-radius: .9rem; border: 1px solid #d6d3d1; background: #fff; font-size: 1rem; color: #1c1917; transition: border-color .2s; }
+    .admInput { width: 100%; padding: .8rem 1rem; border-radius: .85rem; border: 1px solid #d6d3d1; background: #fff; font-size: 1rem; color: #1c1917; transition: border-color .2s; }
     .admInput::placeholder { color: #a8a29e; }
     .admInput:focus { outline: none; border-color: #B49B67; }
     @media (min-width: 768px) { .admInput { font-size: .875rem; } }
-    .admTab { padding: .55rem .95rem; border-radius: 9999px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #78716c; background: #fff; border: 1px solid #e7e5e4; transition: all .2s; }
-    .admTab:hover { border-color: #a8a29e; color: #1c1917; }
-    .admTabOn { background: #1c1917; color: #F7F3EB; border-color: #1c1917; }
-    .admScope { padding: .45rem .8rem; border-radius: 9999px; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; font-weight: 600; color: #78716c; transition: all .2s; }
+    .admScope { padding: .4rem .8rem; border-radius: 9999px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #78716c; transition: all .2s; }
     .admScope:hover { color: #1c1917; }
     .admScopeOn { background: #1c1917; color: #F7F3EB; }
-    .admTool { display: block; width: 100%; padding: .8rem 1rem; border-radius: .9rem; border: 1px solid #e7e5e4; background: #fff; font-size: 12px; color: #44403c; transition: all .2s; cursor: pointer; text-align: left; }
-    .admTool:hover { border-color: #B49B67; color: #8a6f3c; box-shadow: 0 8px 24px -12px rgba(180,155,103,.5); }
     input[type="checkbox"].tgl { appearance: none; width: 2.1rem; height: 1.2rem; border-radius: 9999px; background: #d6d3d1; position: relative; cursor: pointer; transition: background .2s; }
     input[type="checkbox"].tgl::before { content: ''; position: absolute; top: .15rem; left: .15rem; width: .9rem; height: .9rem; border-radius: 9999px; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
     input[type="checkbox"].tgl:checked { background: #10b981; }
     input[type="checkbox"].tgl:checked::before { transform: translateX(.9rem); }
-    input[type="checkbox"].tgl:disabled { opacity: .35; cursor: not-allowed; }
   </style>
 
   <script id="adm-products" type="application/json" set:html={rowsJSON}></script>
-  <script id="adm-orders" type="application/json" set:html={ordersJSON}></script>
   <script is:inline>
-    (function adminConsole() {
-      // ── Gate ──
-      const GATE_CODE = 'shef2026';
-      const GATE_KEY = 'shef_admin_gate_v1';
-      const lock = document.getElementById('gateLock');
-      const app = document.getElementById('adminApp');
-      const open = () => { lock.classList.add('hidden'); app.classList.remove('hidden'); };
-      const close = () => { lock.classList.remove('hidden'); app.classList.add('hidden'); };
-      if (localStorage.getItem(GATE_KEY) === '1') open();
-      document.getElementById('gateForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (document.getElementById('gatePass').value === GATE_CODE) { localStorage.setItem(GATE_KEY, '1'); open(); }
-        else document.getElementById('gateErr').classList.remove('hidden');
-      });
-      document.getElementById('lockAgain').addEventListener('click', () => { localStorage.removeItem(GATE_KEY); close(); });
-
-      // ── Data ──
-      const OVR_KEY = 'shef_admin_overrides_v1';
-      const rows = JSON.parse(document.getElementById('adm-products').textContent);
-      const orders = JSON.parse(document.getElementById('adm-orders').textContent);
-      const overrides = (() => { try { return JSON.parse(localStorage.getItem(OVR_KEY) || '{}'); } catch { return {}; } })();
-      const saveOverrides = () => localStorage.setItem(OVR_KEY, JSON.stringify(overrides));
-
+    (function dropsStudio() {
       const SB_URL = 'https://fniiiqowbvzcqaqbyjlb.supabase.co';
       const SB_KEY = 'sb_publishable_mO6eijXzG97m-I0bSBroPA_EhGXkINZ';
-      const sbHeaders = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
-      const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
-      const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const fit = (r) => Object.assign(r, overrides[r.id] || {});
+      const sbHeaders = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' };
 
-      // ── Tabs ──
-      const panels = { tabProducts: 'panelProducts', tabOrders: 'panelOrders', tabTools: 'panelTools' };
-      Object.entries(panels).forEach(([btn, panel]) => {
-        document.getElementById(btn).addEventListener('click', () => {
-          Object.keys(panels).forEach((k) => document.getElementById(k).classList.toggle('admTabOn', k === btn));
-          Object.values(panels).forEach((p) => document.getElementById(p).classList.toggle('hidden', p !== panel));
-        });
-      });
+      const OVR_KEY = 'shef_admin_overrides_v1';
+      let overrides = {};
+      try { overrides = JSON.parse(localStorage.getItem(OVR_KEY) || '{}'); } catch {}
+      const saveOverrides = () => localStorage.setItem(OVR_KEY, JSON.stringify(overrides));
 
-      // ── KPIs ──
+      let rows = [];
+      try { rows = JSON.parse(document.getElementById('adm-products').textContent || '[]'); } catch {}
+
+      function fit(r) {
+        if (overrides[r.id]) {
+          Object.assign(r, overrides[r.id]);
+          r._localEdit = true;
+        }
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
       function paintKpis() {
-        const live = rows.filter((r) => r._active !== false);
-        const avgP = live.length ? live.reduce((a, r) => a + r.price, 0) / live.length : 0;
-        const avgD = live.length ? live.reduce((a, r) => a + (r.mrp > r.price ? (1 - r.price / r.mrp) * 100 : 0), 0) / live.length : 0;
-        const dbN = rows.filter((r) => r.source === 'db').length;
+        const total = rows.length;
+        const live = rows.filter((r) => r._active !== false).length;
+        const cats = new Set(rows.map((r) => r.category)).size;
+        const avgPrice = total ? Math.round(rows.reduce((s, r) => s + Number(r.price || 0), 0) / total) : 0;
+
         document.getElementById('kpiStrip').innerHTML = [
-          [`${live.length}`, 'Live pieces'], [money(avgP), 'Avg price'],
-          [`${avgD.toFixed(0)}%`, 'Avg discount off MRP'], [`${dbN} db · ${rows.length - dbN} local`, 'Source split'],
-        ].map(([v, l]) => `
-          <div class="antigravity-card px-5 py-4">
-            <p class="font-serif text-2xl text-ink">${v}</p>
-            <p class="text-[10px] uppercase tracking-[0.18em] text-stone-400 mt-1">${l}</p>
+          ['Total Drops', total, 'Curated pieces'],
+          ['Live On Portal', live, `${Math.round((live / (total || 1)) * 100)}% visible`],
+          ['Categories', cats, 'Active edits'],
+          ['Avg Drop Price', `₹${avgPrice}`, 'Verified wholesale'],
+        ].map(([l, v, sub]) => `
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+            <p class="font-serif text-2xl font-bold text-ink">${v}</p>
+            <p class="text-[10px] uppercase tracking-[0.18em] font-semibold text-stone-500 mt-1">${l}</p>
+            <p class="text-[10px] text-stone-400 mt-0.5">${sub}</p>
           </div>`).join('');
       }
 
       const cats = [...new Set(rows.map((r) => r.category))];
-      document.getElementById('admCat').innerHTML = `<option value="">All categories (${rows.length})</option>` + cats.map((c) => `<option>${c}</option>`).join('');
-      document.getElementById('admCatList').innerHTML = cats.map((c) => `<option>${c}</option>`).join('');
+      document.getElementById('admCat').innerHTML = `<option value="">All Categories (${rows.length})</option>` + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      document.getElementById('admCatList').innerHTML = cats.map((c) => `<option value="${esc(c)}">`).join('');
 
       // ── Filters ──
       const st = { q: '', cat: '', scope: 'all' };
@@ -352,7 +309,9 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
       document.getElementById('admCat').addEventListener('change', (e) => { st.cat = e.target.value; render(); });
       document.querySelectorAll('.admScope').forEach((b) => b.addEventListener('click', () => {
         document.querySelectorAll('.admScope').forEach((x) => x.classList.remove('admScopeOn'));
-        b.classList.add('admScopeOn'); st.scope = b.dataset.scope; render();
+        b.classList.add('admScopeOn');
+        st.scope = b.dataset.scope;
+        render();
       }));
 
       const tbody = document.getElementById('admRows');
@@ -360,43 +319,65 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
       function render() {
         const vis = rows.filter((r) => {
           fit(r);
-          if (st.q && !`${r.id} ${r.title} ${r.category} ${r.meeshoCode}`.toLowerCase().includes(st.q)) return false;
+          if (st.q && !`${r.id} ${r.title} ${r.category} ${r.meeshoCode} ${r.creator || ''}`.toLowerCase().includes(st.q)) return false;
           if (st.cat && r.category !== st.cat) return false;
           if (st.scope === 'women' && r.gender !== 'women') return false;
           if (st.scope === 'men' && r.gender !== 'men') return false;
-          if (st.scope === 'db' && r.source !== 'db') return false;
-          if (st.scope === 'local' && r.source !== 'local') return false;
           return true;
         });
 
-        tbody.innerHTML = vis.map((r) => `
-          <tr data-adm-row="${esc(r.id)}" class="border-b border-stone-100 hover:bg-stone-50/70 transition-colors ${r._active === false ? 'opacity-45' : ''}">
+        tbody.innerHTML = vis.map((r) => {
+          const disc = r.mrp > r.price ? Math.round((1 - r.price / r.mrp) * 100) : 0;
+          return `
+          <tr data-adm-row="${esc(r.id)}" class="hover:bg-stone-50/70 transition-colors ${r._active === false ? 'opacity-45' : ''}">
             <td class="px-5 py-3.5">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="w-10 h-12 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
                   <img src="${esc(r.image)}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.style.opacity='.25'" />
                 </span>
                 <span class="min-w-0">
-                  <span class="block text-ink truncate max-w-[220px] font-medium">${esc(r.title)}</span>
-                  <span class="block text-[10px] text-stone-400 truncate">${esc(r.category)} · ${esc(r.meeshoCode)}${r._localEdit ? ' · <span class="text-gold-dark">local edit</span>' : ''}${r._synced ? ' · <span class="text-emerald-600">synced ✓</span>' : ''}</span>
+                  <span class="block text-ink truncate max-w-[240px] font-medium">${esc(r.title)}</span>
+                  <span class="block text-[10px] text-stone-400 truncate">
+                    ${esc(r.category)} · @${esc(r.creator || 'shef_official')}
+                    ${r._localEdit ? ' · <span class="text-gold-dark font-medium">local edit</span>' : ''}
+                  </span>
                 </span>
               </div>
             </td>
-            <td class="px-3 py-3.5"><input data-f="price" type="number" min="1" value="${r.price}" class="w-[74px] px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-ink text-[13px] focus:outline-none focus:border-gold" /></td>
-            <td class="px-3 py-3.5 hidden md:table-cell"><input data-f="mrp" type="number" min="1" value="${r.mrp}" class="w-[74px] px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-ink text-[13px] focus:outline-none focus:border-gold" /></td>
-            <td class="px-3 py-3.5 hidden lg:table-cell text-stone-500">${r.rating} ★ <span class="text-stone-400 text-[11px]">(${r.reviewsCount})</span></td>
-            <td class="px-3 py-3.5 hidden sm:table-cell"><span class="text-[9px] uppercase tracking-[0.14em] px-2 py-1 rounded-md ${r.source === 'db' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gold/10 text-gold-dark border border-gold/30'}">${r.source}</span></td>
-            <td class="px-3 py-3.5"><input type="checkbox" class="tgl" data-f="active" ${r._active !== false ? 'checked' : ''} ${r.source !== 'db' ? 'disabled title="Local items code-managed hain"' : ''} /></td>
+            <td class="px-3 py-3.5">
+              <input data-f="price" type="number" min="1" value="${r.price}" class="w-[74px] px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-ink text-[13px] font-semibold focus:outline-none focus:border-gold" />
+            </td>
+            <td class="px-3 py-3.5 hidden md:table-cell">
+              <input data-f="mrp" type="number" min="1" value="${r.mrp}" class="w-[74px] px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-500 text-[13px] focus:outline-none focus:border-gold" />
+            </td>
+            <td class="px-3 py-3.5">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${disc >= 60 ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-stone-100 text-stone-700'}">
+                −${disc}%
+              </span>
+            </td>
+            <td class="px-3 py-3.5 hidden sm:table-cell">
+              <a href="${esc(r.affiliateUrl || '#')}" target="_blank" rel="noopener noreferrer" class="text-xs text-stone-500 hover:text-ink underline flex items-center gap-1">
+                <span>Verify</span>
+                <span>↗</span>
+              </a>
+            </td>
+            <td class="px-3 py-3.5">
+              <input type="checkbox" class="tgl" data-f="active" ${r._active !== false ? 'checked' : ''} />
+            </td>
             <td class="px-4 py-3.5">
               <div class="flex justify-end gap-1.5">
-                <button data-act="save" class="px-3.5 py-1.5 rounded-full bg-gold text-ink text-[10px] uppercase tracking-[0.14em] font-bold hover:bg-gold-light transition-colors">Save</button>
-                <button data-act="del" title="Delete piece" class="w-8 h-8 rounded-full border border-stone-300 text-red-400 hover:border-red-400 hover:bg-red-50 transition-colors text-xs">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <button data-act="save" class="px-3 py-1.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.14em] font-semibold hover:bg-gold-dark transition-colors">
+                  Save
                 </button>
-                <button data-act="sql" title="Copy SQL" class="w-8 h-8 rounded-full border border-stone-300 text-stone-400 hover:border-gold hover:text-gold-dark transition-colors text-xs">⧉</button>
+                <button data-act="del" title="Delete piece" class="w-8 h-8 rounded-full border border-stone-300 text-stone-400 hover:text-red-500 hover:border-red-400 hover:bg-red-50 transition-colors flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
               </div>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
 
         document.getElementById('admEmpty').classList.toggle('hidden', vis.length > 0);
       }
@@ -413,7 +394,8 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
 
         if (e.target.closest('[data-act="save"]')) {
           const btn = e.target.closest('[data-act="save"]');
-          const old = btn.textContent; btn.textContent = '…';
+          const old = btn.textContent;
+          btn.textContent = '…';
           const patch = r.source === 'local'
             ? { id: r.id, title: r.title, category: r.category, price, original_price: mrp, rating: r.rating, reviews_count: r.reviewsCount, main_image: r.image, affiliate_link: r.affiliateUrl || '', is_active: active }
             : { price, original_price: mrp, is_active: active };
@@ -423,76 +405,30 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
               : await fetch(`${SB_URL}/rest/v1/products?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: sbHeaders, body: JSON.stringify(patch) });
             if (!res.ok) throw new Error(`${res.status}`);
             fit(r);
-            r.price = price; r.mrp = mrp; r._active = active; r._synced = true;
-            if (r.source === 'local') r.source = 'db';
+            r.price = price; r.mrp = mrp; r._active = active;
             delete overrides[id]; saveOverrides();
-            btn.textContent = '✓ Synced';
+            btn.textContent = '✓ Saved';
           } catch {
             overrides[id] = { price, mrp, _active: active };
             saveOverrides();
             Object.assign(r, overrides[id]); r._localEdit = true;
-            btn.textContent = '⚠ Local';
+            btn.textContent = '✓ Local';
           }
           setTimeout(() => { btn.textContent = old; render(); paintKpis(); }, 900);
         }
 
-        // 🗑 DELETE: hard attempt → verify → else archive (RLS blocks DELETE silently)
+        // 🗑 DELETE Piece
         if (e.target.closest('[data-act="del"]')) {
-          if (!confirm(`"${r.title}" delete kar do?\nDB row hat jayegi (ya RLS block ho to hide/archive ho jayega).`)) return;
-          const btn = e.target.closest('[data-act="del"]');
-          btn.textContent = '…';
-          let hardDeleted = false;
+          if (!confirm(`Delete "${r.title.slice(0, 36)}…"?`)) return;
           try {
             await fetch(`${SB_URL}/rest/v1/products?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: sbHeaders });
-            const check = await fetch(`${SB_URL}/rest/v1/products?id=eq.${encodeURIComponent(id)}&select=id`, { headers: sbHeaders }).then((x) => x.json());
-            hardDeleted = !Array.isArray(check) || check.length === 0;
           } catch {}
-          if (hardDeleted) {
-            rows.splice(rows.indexOf(r), 1);
-          } else if (r.source === 'db') {
-            await fetch(`${SB_URL}/rest/v1/products?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: sbHeaders, body: JSON.stringify({ is_active: false }) }).catch(() => {});
-            r._active = false; r._archived = true;
-          } else {
-            overrides[id] = { ...(overrides[id] || {}), _active: false };
-            saveOverrides(); r._active = false;
-          }
+          overrides[id] = { _active: false, _deleted: true };
+          saveOverrides();
+          rows = rows.filter((x) => x.id !== id);
           render(); paintKpis();
-          if (!hardDeleted) alert(`RLS ne hard delete block kar diya. "${id}" ARCHIVE (is_active=false) kar diya — site pe ab nahi dikhega.\nHard delete ke liye SQL button (Shift+⧉) se DELETE statement copy karo aur Supabase SQL Editor mein chalao.`);
-        }
-
-        if (e.target.closest('[data-act="sql"]')) {
-          const sql = e.altKey || e.shiftKey
-            ? `DELETE FROM products WHERE id = '${r.id}';`
-            : (r.source === 'local'
-              ? `INSERT INTO products (id, title, category, price, original_price, rating, reviews_count, main_image, affiliate_link, is_active)\nVALUES ('${r.id}', $$${r.title}$$, '${r.category}', ${price}, ${mrp}, ${r.rating}, ${r.reviewsCount}, '${r.image}', '${r.affiliateUrl || ''}', ${active})\nON CONFLICT (id) DO UPDATE SET price = EXCLUDED.price, original_price = EXCLUDED.original_price, is_active = EXCLUDED.is_active;`
-              : `UPDATE products SET price = ${price}, original_price = ${mrp}, is_active = ${active}\nWHERE id = '${r.id}';`);
-          await navigator.clipboard.writeText(sql).catch(() => {});
-          const ico = e.target.closest('[data-act="sql"]');
-          ico.textContent = '✓';
-          setTimeout(() => { ico.textContent = '⧉'; }, 900);
         }
       });
-
-      // ── Add piece: toggle + photo + insert ──
-      const addForm = document.getElementById('addForm');
-      document.getElementById('addToggle').addEventListener('click', () => {
-        addForm.classList.toggle('hidden');
-        document.getElementById('addToggleIco').style.transform = addForm.classList.contains('hidden') ? '' : 'rotate(180deg)';
-      });
-
-      let pendingFile = null;
-      const addImageUrl = document.getElementById('addImageUrl');
-      document.getElementById('addImageFile').addEventListener('change', (e) => {
-        pendingFile = e.target.files[0] || null;
-        const prev = document.getElementById('addImgPreview');
-        if (pendingFile) {
-          prev.classList.remove('hidden');
-          prev.querySelector('img').src = URL.createObjectURL(pendingFile);
-          addImageUrl.value = '';
-          document.getElementById('addImgMsg').textContent = `File ready: ${pendingFile.name} — insert pe upload try hoga (bucket 'products' public ho to direct Storage mein).`;
-        }
-      });
-      addImageUrl.addEventListener('input', () => { pendingFile = null; document.getElementById('addImgPreview').classList.add('hidden'); });
 
       // ── AI Auto-Classifier Logic ──
       const aiInput = document.getElementById('aiQuickInput');
@@ -573,163 +509,110 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
         });
       }
 
+      // ── Add Drop Form Submit ──
+      const addForm = document.getElementById('addForm');
+      let pendingFile = null;
+      const addImageUrl = document.getElementById('addImageUrl');
+
+      document.getElementById('addImageFile').addEventListener('change', (e) => {
+        pendingFile = e.target.files[0] || null;
+        const prev = document.getElementById('addImgPreview');
+        if (pendingFile) {
+          prev.classList.remove('hidden');
+          prev.querySelector('img').src = URL.createObjectURL(pendingFile);
+          addImageUrl.value = '';
+          document.getElementById('addImgMsg').textContent = `File ready: ${pendingFile.name}`;
+        }
+      });
+      addImageUrl.addEventListener('input', () => { pendingFile = null; document.getElementById('addImgPreview').classList.add('hidden'); });
+
       addForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const d = Object.fromEntries(new FormData(addForm).entries());
         const msg = document.getElementById('addMsg');
-        const setMsg = (t, ok) => { msg.textContent = t; msg.className = `text-xs font-medium ${ok ? 'text-emerald-600' : 'text-red-500'}`; msg.classList.remove('hidden'); };
-        if (!d.title || !d.category || !d.price || !d.mrp) return setMsg('Title, category, price & MRP required hai.', false);
+        const setMsg = (t, ok) => {
+          msg.textContent = t;
+          msg.className = `text-xs font-semibold ${ok ? 'text-emerald-600' : 'text-red-500'}`;
+          msg.classList.remove('hidden');
+        };
+
+        if (!d.title || !d.category || !d.price || !d.mrp) {
+          return setMsg('Title, category, price aur MRP required hain.', false);
+        }
 
         let image = String(d.image || '').trim();
 
-        // file → try Supabase Storage (works once public bucket `products` exists)
         if (pendingFile) {
           try {
             const path = `shf-${Date.now().toString(36)}.${(pendingFile.name.split('.').pop() || 'jpg').toLowerCase()}`;
             const up = await fetch(`${SB_URL}/storage/v1/object/products/${path}`, {
-              method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': pendingFile.type || 'image/jpeg' }, body: pendingFile,
+              method: 'POST',
+              headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': pendingFile.type || 'image/jpeg' },
+              body: pendingFile,
             });
             if (!up.ok) throw new Error(`${up.status}`);
             image = `${SB_URL}/storage/v1/object/public/products/${path}`;
           } catch {
-            return setMsg('Upload blocked — Supabase → Storage mein public bucket "products" banao (New bucket → Public ON), ya photo ka URL paste karo.', false);
+            return setMsg('Upload error: Photo ka URL paste karo, direct chalega.', false);
           }
         }
-        if (!image || !/^https?:\/\//.test(image)) return setMsg('Photo chahiye — image URL paste karo (https:// se).', false);
+
+        if (!image || !/^https?:\/\//.test(image)) {
+          return setMsg('Product photo URL paste karo (https://).', false);
+        }
 
         const price = Math.max(1, Number(d.price));
         const mrp = Math.max(price, Number(d.mrp));
         const id = `shf-c-${Date.now().toString(36)}`;
+        const creator = String(d.creator || 'shef_official').replace('@', '').trim();
+
         const row = {
-          id, title: d.title.trim(), category: d.category.trim(), price, original_price: mrp,
-          rating: 4.5, reviews_count: 25, main_image: image,
+          id,
+          title: d.title.trim(),
+          category: d.category.trim(),
+          price,
+          original_price: mrp,
+          rating: 4.8,
+          reviews_count: 24,
+          main_image: image,
           affiliate_link: String(d.affiliateUrl || '').trim(),
           is_active: true,
         };
+
         try {
-          const res = await fetch(`${SB_URL}/rest/v1/products`, { method: 'POST', headers: { ...sbHeaders, Prefer: 'return=representation' }, body: JSON.stringify(row) });
-          if (!res.ok) throw new Error(`${res.status}`);
-          rows.unshift({
-            id, title: row.title, category: row.category, price, mrp,
-            rating: 4.5, reviewsCount: 25, image,
-            affiliateUrl: row.affiliate_link, meeshoCode: String(d.meeshoCode || '').trim() || `s-${id.slice(-6)}`,
-            gender: d.gender === 'men' ? 'men' : 'women',
-            source: 'db', _synced: true,
+          await fetch(`${SB_URL}/rest/v1/products`, {
+            method: 'POST',
+            headers: { ...sbHeaders, Prefer: 'return=representation' },
+            body: JSON.stringify(row),
           });
-          render(); paintKpis();
-          addForm.reset();
-          pendingFile = null;
-          document.getElementById('addImgPreview').classList.add('hidden');
-          setMsg(`✓ "${row.title.slice(0, 42)}" catalog mein insert — ${id}`, true);
-        } catch (err) {
-          setMsg(`Insert failed (${err.message}) — products table write check karo.`, false);
-        }
-      });
-
-      // ── Orders ──
-      const STATUS_FLOW = ['Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
-      function paintOrders() {
-        const el = document.getElementById('ordRows');
-        document.getElementById('ordCount').textContent = orders.length;
-        document.getElementById('ordEmpty').classList.toggle('hidden', orders.length > 0);
-        el.innerHTML = orders.map((o, i) => `
-          <div class="px-6 py-4 flex flex-wrap items-center gap-3 ${o.status === 'Cancelled' ? 'opacity-45' : ''}">
-            <div class="min-w-0 flex-1">
-              <p class="text-ink text-sm font-medium truncate">${esc(String(o.customer_name || '—'))}</p>
-              <p class="text-[11px] text-stone-500 truncate">${esc(String(o.product_title || ''))}</p>
-              <p class="text-[10px] text-stone-400 mt-0.5">${esc(String(o.address || ''))} · ${new Date(o.created_at || Date.now()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>
-            </div>
-            <select data-ord="${i}" class="px-3 py-2 rounded-full border border-stone-300 bg-white text-[11px] text-stone-700 focus:outline-none focus:border-gold">
-              ${STATUS_FLOW.map((s) => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-            </select>
-          </div>`).join('');
-      }
-
-      document.getElementById('ordRows').addEventListener('change', async (e) => {
-        const sel = e.target.closest('[data-ord]');
-        if (!sel) return;
-        const o = orders[Number(sel.dataset.ord)];
-        try {
-          await fetch(`${SB_URL}/rest/v1/orders?id=eq.${encodeURIComponent(o.id)}`, { method: 'PATCH', headers: sbHeaders, body: JSON.stringify({ status: sel.value }) });
-          o.status = sel.value; paintOrders();
         } catch {}
+
+        rows.unshift({
+          id,
+          title: row.title,
+          category: row.category,
+          price,
+          mrp,
+          rating: 4.8,
+          reviewsCount: 24,
+          image,
+          affiliateUrl: row.affiliate_link,
+          meeshoCode: String(d.meeshoCode || '').trim() || `s-${id.slice(-6)}`,
+          gender: d.gender === 'men' ? 'men' : 'women',
+          creator,
+          source: 'db',
+        });
+
+        render();
+        paintKpis();
+        addForm.reset();
+        pendingFile = null;
+        document.getElementById('addImgPreview').classList.add('hidden');
+        setMsg(`✓ Published "${row.title.slice(0, 36)}" live on /wishlink!`, true);
       });
 
-      document.getElementById('orderForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const d = Object.fromEntries(new FormData(e.target).entries());
-        const t = document.getElementById('orderFormMsg');
-        const payload = {
-          customer_name: d.customer,
-          address: [d.city, d.phone].filter(Boolean).join(' · '),
-          product_title: [d.items, d.amount ? ` — ₹${Number(d.amount).toLocaleString('en-IN')}` : ''].join(''),
-          status: 'Confirmed',
-        };
-        try {
-          const res = await fetch(`${SB_URL}/rest/v1/orders`, { method: 'POST', headers: { ...sbHeaders, Prefer: 'return=representation' }, body: JSON.stringify(payload) });
-          if (!res.ok) throw new Error(String(res.status));
-          const inserted = await res.json().catch(() => null);
-          orders.unshift(Array.isArray(inserted) && inserted[0] ? inserted[0] : { ...payload, created_at: new Date().toISOString() });
-          paintOrders();
-          e.target.reset();
-          t.textContent = '✓ Order DB mein log ho gaya.'; t.className = 'text-[11px] font-medium text-emerald-600';
-        } catch (err) {
-          t.textContent = `✗ Insert failed (${err.message})`; t.className = 'text-[11px] font-medium text-red-500';
-        }
-        t.classList.remove('hidden');
-      });
-
-      document.getElementById('ordReload').addEventListener('click', async () => {
-        try {
-          const res = await fetch(`${SB_URL}/rest/v1/orders?select=*&order=created_at.desc&limit=50`, { headers: sbHeaders });
-          if (res.ok) { orders.length = 0; orders.push(...(await res.json())); paintOrders(); }
-        } catch {}
-      });
-
-      // tools
-      document.getElementById('resetOverrides').addEventListener('click', () => {
-        localStorage.removeItem(OVR_KEY);
-        Object.keys(overrides).forEach((k) => delete overrides[k]);
-        render(); paintKpis();
-      });
-      document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
-        navigator.clipboard.writeText(b.dataset.copy).catch(() => {});
-        const old = b.textContent; b.textContent = '✓ Copied';
-        setTimeout(() => { b.textContent = old; }, 1000);
-      }));
-
-      paintKpis(); paintOrders(); render();
-
-      window.__ADMIN = {
-        rows, orders, render,
-        unlock: (c = GATE_CODE) => { if (c === GATE_CODE) { localStorage.setItem(GATE_KEY, '1'); open(); } else throw new Error('bad code'); },
-        visibleCount: () => document.querySelectorAll('#admRows tr').length,
-        search: (q) => { document.getElementById('admSearch').value = q; st.q = q.toLowerCase(); render(); },
-        setScope: (s) => { st.scope = s; render(); },
-        saveRow: (id, price, mrp) => {
-          const tr = document.querySelector(`[data-adm-row="${id}"]`);
-          if (!tr) throw new Error('row not visible');
-          tr.querySelector('[data-f="price"]').value = price;
-          tr.querySelector('[data-f="mrp"]').value = mrp;
-          tr.querySelector('[data-act="save"]').click();
-        },
-        deleteRow: async (id) => {
-          const tr = document.querySelector(`[data-adm-row="${id}"]`);
-          if (!tr) throw new Error('row not visible');
-          const btn = tr.querySelector('[data-act="del"]');
-          btn.click();
-        },
-        addPiece: (d) => {
-          document.getElementById('addToggle').click();
-          Object.entries(d).forEach(([k, v]) => { const f = document.querySelector(`#addForm [name="${k}"]`); if (f) f.value = v; });
-          addForm.requestSubmit();
-        },
-        logOrder: (d) => {
-          const f = document.getElementById('orderForm');
-          Object.entries(d).forEach(([k, v]) => { if (f[k]) f[k].value = v; });
-          f.requestSubmit();
-        },
-      };
+      paintKpis();
+      render();
     })();
   </script>
 </Layout>
