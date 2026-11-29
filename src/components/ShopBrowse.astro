@@ -1,0 +1,523 @@
+---
+/**
+ * ShopBrowse.astro — Shared PLP engine for SHEF. shopping sections
+ * -----------------------------------------------------------------
+ * Same premium Myntra-grade listing layout powers THREE pages:
+ *   /shop   → <ShopBrowse />            (All — gender tabs)
+ *   /women  → <ShopBrowse locked="women" />
+ *   /men    → <ShopBrowse locked="men" />
+ * Locked pages render identical structure: breadcrumb, heading, sort,
+ * section-switch pill (All/Women/Men as links), active chips, filter
+ * drawer (category/price/rating/discount), grid, URL-synced facets.
+ */
+import Layout from '../layouts/Layout.astro';
+import ProductCard from './ProductCard.astro';
+import { getAllProducts } from '../services/catalog.js';
+
+const { locked = '' } = Astro.props; // '' | 'women' | 'men'
+const all = await getAllProducts();
+const genderOf = (p) => p.gender || 'women';
+
+const view = locked ? all.filter((p) => genderOf(p) === locked) : all;
+const womenCount = all.filter((p) => genderOf(p) === 'women').length;
+const menCount = all.filter((p) => genderOf(p) === 'men').length;
+
+const catalogJSON = JSON.stringify(view.map((p) => ({
+  id: p.id, title: p.title, category: p.category, price: p.price, mrp: p.mrp,
+  discount: p.discount, rating: p.rating, reviewsCount: p.reviewsCount,
+  image: p.image, affiliateUrl: p.affiliateUrl, meeshoCode: p.meeshoCode,
+}))).replace(/</g, '\\u003c');
+
+const cats = [...new Set(view.map((p) => p.category))];
+const catCounts = Object.fromEntries(cats.map((c) => [c, view.filter((p) => p.category === c).length]));
+
+const GENDER_TABS = [
+  { key: 'all', label: 'All', count: all.length },
+  { key: 'women', label: 'Women', count: womenCount },
+  { key: 'men', label: 'Men', count: menCount },
+];
+
+const SECTION_SWITCH = [
+  { href: '/shop', label: 'All', active: !locked },
+  { href: '/women', label: 'Women', active: locked === 'women' },
+  { href: '/men', label: 'Men', active: locked === 'men' },
+];
+
+const H1 = locked === 'men' ? "Men's Atelier" : locked === 'women' ? "Women's Atelier" : 'The Full Atelier';
+const CRUMB = locked === 'men' ? 'Men' : locked === 'women' ? 'Women' : 'The Full Atelier';
+const TITLE = locked ? `${H1} — SHEF.` : 'Shop All — SHEF.';
+const DESC = locked === 'men'
+  ? 'Streetwear, essentials & shirts — handpicked and price-verified for men.'
+  : locked === 'women'
+    ? 'Kurtis, dresses, jewellery & more — handpicked and price-verified for women.'
+    : 'Browse the full SHEF atelier — filter by category, price, rating and discount.';
+
+const pct = (p) => {
+  const d = Number(String(p.discount ?? '').replace('%', '').replace(/\D.*$/, ''));
+  if (!Number.isNaN(d) && d > 0) return d;
+  return p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+};
+
+const PRICE_BUCKETS = [
+  { id: 'any', label: 'Any price', test: 'any' },
+  { id: 'u299', label: 'Under ₹299', min: 0, max: 299 },
+  { id: 'b299', label: '₹299 – ₹499', min: 299, max: 499 },
+  { id: 'b499', label: '₹499 – ₹999', min: 499, max: 999 },
+  { id: 'b999', label: '₹999 & above', min: 999, max: Infinity },
+];
+const RATING_OPTS = [
+  { id: 'any', label: 'Any rating' },
+  { id: '4up', label: '4.0 ★ & above' },
+  { id: '3up', label: '3.0 ★ & above' },
+];
+const DISC_OPTS = [
+  { id: 'any', label: 'Any discount' },
+  { id: '20up', label: '20% & above' },
+  { id: '30up', label: '30% & above' },
+];
+---
+
+<Layout title={TITLE} activeNav={locked || 'store'} description={DESC}>
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pt-10 pb-8" data-locked={locked}>
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.24em] text-stone-400">
+        <li><a href="/" class="hover:text-gold-dark transition-colors">Home</a></li>
+        <li class="text-stone-300">/</li>
+        {locked && (
+          <>
+            <li><a href="/shop" class="hover:text-gold-dark transition-colors">Shop</a></li>
+            <li class="text-stone-300">/</li>
+          </>
+        )}
+        <li class="text-ink font-semibold">{CRUMB}</li>
+      </ol>
+    </nav>
+
+    <div class="flex items-end justify-between gap-4 mb-5">
+      <div>
+        <h1 class="font-serif text-3xl md:text-5xl text-ink">{H1}</h1>
+        <p class="text-xs text-stone-400 mt-2.5"><span id="resultCount">{view.length}</span> pieces · price-checked &amp; verified</p>
+        <a href="/deals" class="group inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-full bg-ink text-cream text-[9px] uppercase tracking-[0.18em] font-semibold hover:bg-gold-dark transition-colors shadow-float">
+          ⚡ Steal today's drops
+          <span class="w-4 h-4 rounded-full bg-gold text-ink flex items-center justify-center text-[9px] transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="filterBtn" class="lg:hidden px-5 py-2.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filters <span id="filterActiveBadge" class="hidden w-4 h-4 rounded-full bg-gold text-ink text-[9px] font-bold flex items-center justify-center"></span>
+        </button>
+        <label class="hidden sm:flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-stone-500 font-semibold">
+          Sort
+          <div class="relative">
+            <select id="shopSort" class="appearance-none bg-white border border-stone-200 rounded-full pl-5 pr-10 py-2.5 text-stone-700 text-[11px] uppercase tracking-[0.14em] font-semibold focus:outline-none focus:border-gold cursor-pointer transition-colors">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+            <svg class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-stone-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    {/* On The Full Atelier: interactive gender tabs. On dedicated pages: section-switch links. */}
+    {!locked ? (
+      <div id="genderTabs" class="inline-flex items-center rounded-full border border-stone-200 bg-white p-1 gap-0.5 mb-6 shadow-float/40">
+        {GENDER_TABS.map((t, i) => (
+          <button
+            data-gender-tab={t.key}
+            class={`px-5 sm:px-6 py-2 rounded-full text-[10px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center gap-2 ${i === 0 ? 'bg-ink text-cream' : 'text-stone-500 hover:text-ink'}`}
+          >
+            {t.label}
+            <span class={`text-[9px] tracking-normal ${i === 0 ? 'text-gold-light' : 'text-stone-400'}`}>{t.count}</span>
+          </button>
+        ))}
+      </div>
+    ) : (
+      <div id="sectionSwitch" class="inline-flex items-center rounded-full border border-stone-200 bg-white p-1 gap-0.5 mb-6 shadow-float/40">
+        {SECTION_SWITCH.map((t) => (
+          <a
+            href={t.href}
+            data-section={t.label.toLowerCase()}
+            class={`px-5 sm:px-6 py-2 rounded-full text-[10px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 ${t.active ? 'bg-ink text-cream' : 'text-stone-500 hover:text-ink'}`}
+          >
+            {t.label === locked.charAt(0).toUpperCase() + locked.slice(1) ? (
+              <span class="flex items-center gap-2">{t.label}<span class="text-[9px] tracking-normal text-gold-light">{view.length}</span></span>
+            ) : t.label}
+          </a>
+        ))}
+      </div>
+    )}
+
+    <!-- Active chips -->
+    <div id="chipRow" class="hidden flex-wrap items-center gap-2 mb-6"></div>
+
+    <div class="flex gap-8 items-start">
+      <!-- ========================= Filter sidebar ========================= -->
+      <div id="filterScrim" class="fixed inset-0 bg-ink/40 z-[94] hidden lg:hidden"></div>
+      <aside id="filterPanel" class="fixed lg:static inset-y-0 left-0 z-[95] w-[300px] lg:w-[240px] shrink-0 bg-white lg:bg-transparent overflow-y-auto lg:overflow-visible no-scrollbar p-6 lg:p-0 -translate-x-full lg:translate-x-0 transition-transform duration-500 lg:block shadow-lift lg:shadow-none">
+        <div class="flex items-center justify-between lg:hidden mb-6">
+          <span class="font-serif text-xl text-ink">Filters</span>
+          <button id="filterClose" class="w-9 h-9 rounded-full border border-stone-200 flex items-center justify-center text-stone-500">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="lg:sticky lg:top-32 space-y-6">
+          <!-- Search in shop -->
+          <div class="relative">
+            <input id="shopSearch" type="search" placeholder="Search the atelier…"
+                   class="w-full px-4 py-3 pr-10 rounded-xl border border-stone-200 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors" />
+            <svg class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+
+          <details open class="group">
+            <summary class="text-[11px] uppercase tracking-[0.22em] font-semibold text-ink cursor-pointer flex items-center justify-between list-none pb-2.5 border-b border-stone-200 mb-2.5">
+              Category
+              <svg class="text-stone-400 group-open:rotate-180 transition-transform" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="space-y-2 py-1">
+              {cats.map((c) => (
+                <label class="flex items-center gap-2.5 text-sm text-stone-600 cursor-pointer hover:text-ink transition-colors">
+                  <input type="checkbox" data-f-cat value={c} class="w-4 h-4 rounded border-stone-300 accent-gold" />
+                  <span class="flex-1">{c}</span>
+                  <span class="text-[11px] text-stone-400">{catCounts[c]}</span>
+                </label>
+              ))}
+            </div>
+          </details>
+
+          <details open class="group">
+            <summary class="text-[11px] uppercase tracking-[0.22em] font-semibold text-ink cursor-pointer flex items-center justify-between list-none pb-2.5 border-b border-stone-200 mb-2.5">
+              Price
+              <svg class="text-stone-400 group-open:rotate-180 transition-transform" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="space-y-2 py-1">
+              {PRICE_BUCKETS.map((b, i) => (
+                <label class="flex items-center gap-2.5 text-sm text-stone-600 cursor-pointer hover:text-ink transition-colors">
+                  <input type="radio" name="price" data-f-price value={b.id} checked={i === 0} class="w-4 h-4 accent-gold" />
+                  {b.label}
+                </label>
+              ))}
+            </div>
+          </details>
+
+          <details open class="group">
+            <summary class="text-[11px] uppercase tracking-[0.22em] font-semibold text-ink cursor-pointer flex items-center justify-between list-none pb-2.5 border-b border-stone-200 mb-2.5">
+              Rating
+              <svg class="text-stone-400 group-open:rotate-180 transition-transform" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="space-y-2 py-1">
+              {RATING_OPTS.map((r, i) => (
+                <label class="flex items-center gap-2.5 text-sm text-stone-600 cursor-pointer hover:text-ink transition-colors">
+                  <input type="radio" name="rating" data-f-rating value={r.id} checked={i === 0} class="w-4 h-4 accent-gold" />
+                  {r.label}
+                </label>
+              ))}
+            </div>
+          </details>
+
+          <details open class="group">
+            <summary class="text-[11px] uppercase tracking-[0.22em] font-semibold text-ink cursor-pointer flex items-center justify-between list-none pb-2.5 border-b border-stone-200 mb-2.5">
+              Discount
+              <svg class="text-stone-400 group-open:rotate-180 transition-transform" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="space-y-2 py-1">
+              {DISC_OPTS.map((d, i) => (
+                <label class="flex items-center gap-2.5 text-sm text-stone-600 cursor-pointer hover:text-ink transition-colors">
+                  <input type="radio" name="disc" data-f-disc value={d.id} checked={i === 0} class="w-4 h-4 accent-gold" />
+                  {d.label}
+                </label>
+              ))}
+            </div>
+          </details>
+
+          <button id="clearFilters" class="w-full py-3 rounded-full border border-stone-300 text-[10px] uppercase tracking-[0.22em] font-semibold text-stone-500 hover:border-gold hover:text-gold-dark transition-colors">
+            Clear All Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- ========================= Grid ========================= -->
+      <div class="flex-1 min-w-0">
+        <div id="shopGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+          {view.map((p, i) => (
+            <div class="shop-card"
+                 data-id={p.id}
+                 data-cat={p.category}
+                 data-gender={genderOf(p)}
+                 data-price={p.price}
+                 data-pct={pct(p)}
+                 data-rating={p.rating}
+                 data-idx={i}
+                 data-search={`${p.title} ${p.category} ${p.meeshoCode}`.toLowerCase()}
+                 data-title={p.title}>
+              <ProductCard p={p} index={i} />
+            </div>
+          ))}
+        </div>
+        <div id="shopEmpty" class="hidden text-center py-28">
+          <p class="font-serif text-3xl text-ink">Nothing matches this edit</p>
+          <p class="text-sm text-stone-400 mt-3">Loosen a filter or two — the atelier is deep.</p>
+          <button id="emptyClear" class="mt-7 px-8 py-3.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark transition-colors">Clear Filters</button>
+        </div>
+
+        <!-- Pagination -->
+        <div id="shopPager" class="hidden mt-10 flex flex-col items-center gap-3.5">
+          <p id="pageInfo" class="text-[10px] uppercase tracking-[0.22em] text-stone-400 font-semibold"></p>
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <button id="pgPrev" class="w-10 h-10 rounded-full bg-white border border-stone-200 text-stone-500 hover:border-gold hover:text-gold-dark transition-colors disabled:opacity-40 disabled:pointer-events-none" aria-label="Previous page">
+              <svg class="mx-auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div id="pgNums" class="flex items-center gap-2 flex-wrap justify-center"></div>
+            <button id="pgNext" class="w-10 h-10 rounded-full bg-white border border-stone-200 text-stone-500 hover:border-gold hover:text-gold-dark transition-colors disabled:opacity-40 disabled:pointer-events-none" aria-label="Next page">
+              <svg class="mx-auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script id="catalog-data" type="application/json" set:html={catalogJSON}></script>
+  <script is:inline>
+    window.__SHELF_PRODUCTS__ = JSON.parse(document.getElementById('catalog-data').textContent);
+
+    (function shopFilters() {
+      const cards = [...document.querySelectorAll('#shopGrid .shop-card')];
+      const grid = document.getElementById('shopGrid');
+      const chips = document.getElementById('chipRow');
+      const panel = document.getElementById('filterPanel');
+      const scrim = document.getElementById('filterScrim');
+      const LOCKED = document.querySelector('[data-locked]')?.dataset.locked || '';
+
+      const PRICE = { any: [0, Infinity], u299: [0, 299], b299: [299, 499], b499: [499, 999], b999: [999, Infinity] };
+      const RATING = { any: 0, '4up': 4, '3up': 3 };
+      const DISC = { any: 0, '20up': 20, '30up': 30 };
+      const LABELS = {
+        price: { u299: 'Under ₹299', b299: '₹299–₹499', b499: '₹499–₹999', b999: '₹999+' },
+        rating: { '4up': '4★ & up', '3up': '3★ & up' },
+        disc: { '20up': '20%+ off', '30up': '30%+ off' },
+      };
+
+      const PAGE = 16;
+      const state = { gender: LOCKED || 'all', cats: new Set(), price: 'any', rating: 'any', disc: 'any', q: '', sort: 'featured', page: 1 };
+
+      // ── hydrate from URL (?gender=&cat=A&cat=B&price=&rating=&disc=&q=&sort=) ──
+      const url = new URL(location.href);
+      url.searchParams.getAll('cat').forEach((c) => state.cats.add(c));
+      for (const k of ['gender', 'price', 'rating', 'disc', 'sort', 'q']) {
+        const v = url.searchParams.get(k);
+        if (v && !(k === 'gender' && LOCKED)) state[k] = k === 'q' ? v.toLowerCase() : v;
+      }
+
+      const paintTabs = () => {
+        document.querySelectorAll('[data-gender-tab]').forEach((b) => {
+          const on = b.dataset.genderTab === state.gender;
+          b.className = `px-5 sm:px-6 py-2 rounded-full text-[10px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center gap-2 ${on ? 'bg-ink text-cream' : 'text-stone-500 hover:text-ink'}`;
+          b.lastElementChild.className = `text-[9px] tracking-normal ${on ? 'text-gold-light' : 'text-stone-400'}`;
+        });
+      };
+
+      const syncInputs = () => {
+        paintTabs();
+        document.querySelectorAll('[data-f-cat]').forEach((c) => { c.checked = state.cats.has(c.value); });
+        const setRadio = (attr, v) => {
+          document.querySelectorAll(attr).forEach((r) => { r.checked = r.value === v; });
+        };
+        setRadio('[data-f-price]', state.price);
+        setRadio('[data-f-rating]', state.rating);
+        setRadio('[data-f-disc]', state.disc);
+        document.getElementById('shopSort').value = state.sort in { featured: 1, 'price-asc': 1, 'price-desc': 1, discount: 1, rating: 1, newest: 1 } ? state.sort : 'featured';
+        state.sort = document.getElementById('shopSort').value;
+        document.getElementById('shopSearch').value = state.q;
+      };
+
+      const syncUrl = () => {
+        const u = new URL(location.href);
+        u.search = '';
+        if (!LOCKED && state.gender !== 'all') u.searchParams.set('gender', state.gender);
+        state.cats.forEach((c) => u.searchParams.append('cat', c));
+        if (state.price !== 'any') u.searchParams.set('price', state.price);
+        if (state.rating !== 'any') u.searchParams.set('rating', state.rating);
+        if (state.disc !== 'any') u.searchParams.set('disc', state.disc);
+        if (state.q) u.searchParams.set('q', state.q);
+        if (state.sort !== 'featured') u.searchParams.set('sort', state.sort);
+        history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : ''));
+      };
+
+      const activeCount = () => (!LOCKED && state.gender !== 'all') + state.cats.size + (state.price !== 'any') + (state.rating !== 'any') + (state.disc !== 'any') + (state.q ? 1 : 0);
+
+      function paintChips() {
+        const parts = [];
+        if (!LOCKED && state.gender !== 'all') parts.push({ label: state.gender === 'men' ? '♂ Men' : '♀ Women', clear: () => { state.gender = 'all'; } });
+        state.cats.forEach((c) => parts.push({ label: c, clear: () => state.cats.delete(c) }));
+        if (state.price !== 'any') parts.push({ label: LABELS.price[state.price], clear: () => { state.price = 'any'; } });
+        if (state.rating !== 'any') parts.push({ label: LABELS.rating[state.rating], clear: () => { state.rating = 'any'; } });
+        if (state.disc !== 'any') parts.push({ label: LABELS.disc[state.disc], clear: () => { state.disc = 'any'; } });
+        if (state.q) parts.push({ label: `“${state.q}”`, clear: () => { state.q = ''; } });
+
+        chips.innerHTML = '';
+        chips.classList.toggle('hidden', !parts.length);
+        chips.classList.toggle('flex', !!parts.length);
+        parts.forEach((p) => {
+          const b = document.createElement('button');
+          b.className = 'flex items-center gap-2 px-4 py-2 rounded-full bg-stone-100 border border-stone-200 text-[11px] font-medium text-ink hover:border-gold transition-colors';
+          b.innerHTML = `${p.label} <span class="text-stone-400 hover:text-red-500">✕</span>`;
+          b.addEventListener('click', () => { p.clear(); syncInputs(); apply(); });
+          chips.appendChild(b);
+        });
+        if (parts.length) {
+          const all = document.createElement('button');
+          all.className = 'px-4 py-2 text-[11px] font-semibold text-gold-dark hover:underline';
+          all.textContent = 'Clear all';
+          all.addEventListener('click', resetAll);
+          chips.appendChild(all);
+        }
+        const badge = document.getElementById('filterActiveBadge');
+        const n = activeCount();
+        badge.textContent = n;
+        badge.classList.toggle('hidden', !n);
+      }
+
+      function renderPager(visible) {
+        const pager = document.getElementById('shopPager');
+        if (!pager) return;
+        const pages = Math.ceil(visible / PAGE);
+        if (pages <= 1) { pager.classList.add('hidden'); return; }
+        pager.classList.remove('hidden');
+        state.page = Math.min(Math.max(state.page, 1), pages);
+        document.getElementById('pageInfo').textContent =
+          `Showing ${(state.page - 1) * PAGE + 1}–${Math.min(state.page * PAGE, visible)} of ${visible} pieces`;
+        document.getElementById('pgPrev').disabled = state.page <= 1;
+        document.getElementById('pgNext').disabled = state.page >= pages;
+
+        const nums = document.getElementById('pgNums');
+        nums.innerHTML = '';
+        const show = new Set([1, pages, state.page - 1, state.page, state.page + 1]);
+        let lastShown = 0;
+        for (let i = 1; i <= pages; i++) {
+          if (!show.has(i)) {
+            if (lastShown && i - lastShown === 1) continue;
+            if (i - lastShown > 1 && lastShown !== 0) {
+              const dots = document.createElement('span');
+              dots.className = 'text-stone-300 px-1 text-xs';
+              dots.textContent = '…';
+              nums.appendChild(dots);
+            }
+            continue;
+          }
+          const b = document.createElement('button');
+          b.textContent = i;
+          b.dataset.pg = i;
+          b.className = i === state.page
+            ? 'min-w-10 h-10 px-3 rounded-full bg-ink text-cream text-[11px] font-semibold shadow-float transition-all'
+            : 'min-w-10 h-10 px-3 rounded-full bg-white border border-stone-200 text-stone-500 text-[11px] font-semibold hover:border-gold hover:text-gold-dark transition-all';
+          b.addEventListener('click', () => { state.page = i; apply(true); document.getElementById('shopGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+          nums.appendChild(b);
+          lastShown = i;
+        }
+      }
+
+      function apply(fromPager = false) {
+        if (!fromPager) state.page = 1;
+        const [lo, hi] = PRICE[state.price];
+        const minR = RATING[state.rating];
+        const minD = DISC[state.disc];
+        let visible = 0;
+
+        cards.forEach((el) => {
+          const price = Number(el.dataset.price);
+          const ok =
+            (state.gender === 'all' || el.dataset.gender === state.gender) &&
+            (!state.cats.size || state.cats.has(el.dataset.cat)) &&
+            price >= lo && (hi === Infinity || price <= hi) &&
+            Number(el.dataset.rating) >= minR &&
+            Number(el.dataset.pct) >= minD &&
+            (!state.q || el.dataset.search.includes(state.q));
+          el.classList.toggle('hidden', !ok);
+          if (ok) visible++;
+        });
+
+        // ── sort (reorders grid) ──
+        const by = {
+          'price-asc': (a, b) => a.dataset.price - b.dataset.price,
+          'price-desc': (a, b) => b.dataset.price - a.dataset.price,
+          discount: (a, b) => b.dataset.pct - a.dataset.pct,
+          rating: (a, b) => b.dataset.rating - a.dataset.rating,
+          newest: (a, b) => a.dataset.idx - b.dataset.idx,
+          featured: (a, b) => a.dataset.idx - b.dataset.idx,
+        }[state.sort] || ((a, b) => a.dataset.idx - b.dataset.idx);
+        const sorted = [...cards].sort(by);
+        sorted.forEach((el) => grid.appendChild(el));
+        // matches in SORTED order — pagination slices from this
+        const matches = sorted.filter((el) => !el.classList.contains('hidden'));
+
+        // ── pagination window ──
+        const pages = Math.ceil(visible / PAGE);
+        if (state.page > pages) state.page = Math.max(pages, 1);
+        const inPage = new Set(matches.slice((state.page - 1) * PAGE, state.page * PAGE));
+        matches.forEach((el) => el.classList.toggle('hidden', !inPage.has(el)));
+
+        document.getElementById('resultCount').textContent = visible;
+        document.getElementById('shopEmpty').classList.toggle('hidden', visible > 0);
+        renderPager(visible);
+        paintChips();
+        syncUrl();
+      }
+
+      function resetAll() {
+        state.cats.clear();
+        state.gender = LOCKED || 'all';
+        state.price = state.rating = state.disc = 'any';
+        state.q = '';
+        syncInputs();
+        apply();
+      }
+
+      // ── listeners ──
+      document.querySelectorAll('[data-gender-tab]').forEach((b) => b.addEventListener('click', () => {
+        state.gender = b.dataset.genderTab;
+        paintTabs();
+        apply();
+      }));
+      document.querySelectorAll('[data-f-cat]').forEach((c) => c.addEventListener('change', () => {
+        c.checked ? state.cats.add(c.value) : state.cats.delete(c.value);
+        apply();
+      }));
+      [['data-f-price', 'price'], ['data-f-rating', 'rating'], ['data-f-disc', 'disc']].forEach(([attr, key]) => {
+        document.querySelectorAll(`[${attr}]`).forEach((r) => r.addEventListener('change', () => { state[key] = r.value; apply(); }));
+      });
+      let t;
+      document.getElementById('shopSearch').addEventListener('input', (e) => {
+        clearTimeout(t);
+        t = setTimeout(() => { state.q = e.target.value.toLowerCase().trim(); apply(); }, 160);
+      });
+      document.getElementById('shopSort').addEventListener('change', (e) => { state.sort = e.target.value; apply(); });
+      document.getElementById('clearFilters').addEventListener('click', resetAll);
+      document.getElementById('pgPrev')?.addEventListener('click', () => { state.page = Math.max(1, state.page - 1); apply(true); document.getElementById('shopGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('pgNext')?.addEventListener('click', () => { state.page += 1; apply(true); document.getElementById('shopGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('emptyClear')?.addEventListener('click', resetAll);
+
+      // mobile drawer
+      const setDrawer = (open) => {
+        panel.classList.toggle('-translate-x-full', !open);
+        scrim.classList.toggle('hidden', !open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      document.getElementById('filterBtn').addEventListener('click', () => setDrawer(true));
+      document.getElementById('filterClose').addEventListener('click', () => setDrawer(false));
+      scrim.addEventListener('click', () => setDrawer(false));
+
+      syncInputs();
+      apply();
+
+      // debug hooks (e2e)
+      window.__SHOP = { state, apply, count: () => document.querySelectorAll('#shopGrid .shop-card:not(.hidden)').length };
+    })();
+  </script>
+</Layout>

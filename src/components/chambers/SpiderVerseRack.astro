@@ -7,11 +7,12 @@
   <section class="relative w-full h-[680px] md:h-[760px] overflow-hidden select-none" id="spiderStage">
     <!-- Studio 3D Canvas Background -->
     <div 
-      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out" 
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out brightness-[0.8] saturate-[1.18]" 
       id="spiderViewportBg" 
-      style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBttR8gpQBVyOMF4hc3PfyXGPaAZSPf8y5SYsxyRFpeSGDo77Hn2OA52_nEVhUXRHDkNG_aDKLIX5ItkBXAJ0dkWzGVhIJjb9qdD8ZRkpwaswlEiNJrVdKe9_582wxSPFeoe3mkUoJWlVFB9FsG6xPRkLG_37MeCitFfWCgKoL4GjmyPOL7sCqwJ0SFUY_X0sEG3tPSRPkEkCRbi4IVXJDSfOz1hvBkF3IZjYV3UYvkiim-CH1Og0a6kA');"
+      style="background-image: url('/showroom/img/23.jpg');"
     >
       <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/30 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(24,3,8,0.62)_100%)] pointer-events-none"></div>
     </div>
 
     <!-- Top HUD Telemetry & Filter Bar -->
@@ -22,7 +23,7 @@
           <span>Chamber 09 · Spider-Verse & Cyber Athletic</span>
         </div>
         <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
-          <span class="material-symbols-outlined text-[14px] text-accent-blue">cyclone</span>
+          <span class="material-symbols-outlined text-[14px] text-accent-blue">&#xebd5;</span>
           <span>CYBER WEAVE SERIES 01</span>
         </div>
       </div>
@@ -40,7 +41,7 @@
       <!-- Hotspot 1: Classic Spider Compression -->
       <div class="absolute top-[36%] left-[18%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
         <button onclick="selectSpiderProduct(0)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-rose-600 hover:text-white transition-all cursor-pointer group">
-          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="material-symbols-outlined text-[16px]">&#xe145;</span>
           <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
             Classic Spider Compression · ₹3,499
           </span>
@@ -50,7 +51,7 @@
       <!-- Hotspot 2: Stealth Venom Bodysuit -->
       <div class="absolute top-[38%] left-[34%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
         <button onclick="selectSpiderProduct(1)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-rose-600 hover:text-white transition-all cursor-pointer group">
-          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="material-symbols-outlined text-[16px]">&#xe145;</span>
           <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
             Stealth Venom Bodysuit · ₹3,499
           </span>
@@ -60,7 +61,7 @@
       <!-- Hotspot 3: Oversized Cyber Web Jersey -->
       <div class="absolute top-[33%] left-[54%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
         <button onclick="selectSpiderProduct(2)" class="w-8 h-8 rounded-full bg-rose-600 text-white shadow-lg flex items-center justify-center animate-pulse hover:scale-110 transition-all cursor-pointer group">
-          <span class="material-symbols-outlined text-[16px]">bolt</span>
+          <span class="material-symbols-outlined text-[16px]">&#xea0b;</span>
           <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
             Oversized Cyber Web Jersey · ₹4,299
           </span>
@@ -70,7 +71,7 @@
       <!-- Hotspot 4: Deep Indigo Spider Jersey -->
       <div class="absolute top-[37%] left-[72%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
         <button onclick="selectSpiderProduct(3)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-rose-600 hover:text-white transition-all cursor-pointer group">
-          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="material-symbols-outlined text-[16px]">&#xe145;</span>
           <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
             Deep Indigo Mesh Jersey · ₹3,899
           </span>
@@ -89,15 +90,15 @@
           <h3 class="text-base font-bold text-text-primary mt-0.5" id="spItemTitle">Oversized Cyber Web Jersey</h3>
         </div>
         <button onclick="document.getElementById('spiderDrawer').classList.toggle('hidden')" class="w-7 h-7 rounded-full bg-studio-floor flex items-center justify-center text-text-muted hover:text-text-primary cursor-pointer">
-          <span class="material-symbols-outlined text-[16px]">close</span>
+          <span class="material-symbols-outlined text-[16px]">&#xe5cd;</span>
         </button>
       </div>
 
       <!-- Macro Preview Card -->
       <div class="relative w-full h-44 rounded-2xl overflow-hidden bg-studio-floor mb-3 group">
-        <img 
+        <img loading="lazy" decoding="async" 
           id="spPreviewImg"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzFH_2a70QGTwT58yCsZArrIf4qb9wKcFAXWJC2KgBY5sPYxY5TPIi27F1_LUad_NYhUN23QRlm_U1-sEPIPqFJrOZjtlT3kvQgWHc89g5sHtA5WkS-CBZ-czNwPn6gSKT70a6V8jXYOiiBAOFZLSTODyWF02PKQLMpMHpOQGXhxLnk9z-Yyu6GF1QJKpZfDRGqOdenxmrM9mPNeeb-At7tREuMG9hx787yrWhViPWKS1WmA3vV0w9dA" 
+          src="/showroom/img/13.jpg" 
           alt="Oversized Cyber Web Jersey" 
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
@@ -127,7 +128,7 @@
           Add to Bag
         </button>
         <a 
-          href="/3d-showroom?chamber=mirror" 
+          href="/showroom?chamber=mirror" 
           class="py-2.5 rounded-full bg-studio-floor text-text-primary text-xs font-bold hover:bg-white border border-border-hairline transition-all text-center"
         >
           Virtual Try-On
@@ -176,28 +177,28 @@
       price: "₹3,499", 
       priceNum: 3499, 
       slot: "Slot 01 · Cyber Weave", 
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuATOFY0mvsdlUZdnsyna4VDPDWHtP04WO2F3f0Jp8mFKf9_3QtaMZXaeD8U2qhhVcxbnj1tOZ6VVVGvaQXtnz5SmPFL2iLNEMKUyssPcb_vEBJyI1DF8AqrF3Ir6g3xJ3YRfZpxMiIAcgYH_c9Dtppp5wMutejs9avbxWm4aRfkau_oNTF29Qr7A_fJbVfyknSmCNnMv2-43qJzQRIvriQlg7FkZb4uGWoonUNazOsC0_D15IQLj2TawQ" 
+      img: "/showroom/img/07.jpg" 
     },
     { 
       title: "Stealth Venom Bodysuit", 
       price: "₹3,499", 
       priceNum: 3499, 
       slot: "Slot 02 · Chrome Webbing", 
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAkdP6Ro7IGePpBHshMmJl3OT2w4Wh6RCVj9NfePlFpTpm9-QFwpLvNovCUwdDAx7f5MGm5T7spTZFh2kmLKPlYVk4MRmoh3dFW_-Xz5bHXoHLfgzeHnV-vjfUpCR59jKpACPYicM7jZhWgsLwjzeRKDDtT-lCk4fIM8ng-6ezGNkJno8ra_ckOWJmwMMVgnV1bjlKK2xLzRdaOPfV7s8_NgWEr1EqJJUM-RHzl_CG_G6AuVTQO4iqkiA" 
+      img: "/showroom/img/12.jpg" 
     },
     { 
       title: "Oversized Cyber Web Jersey", 
       price: "₹4,299", 
       priceNum: 4299, 
       slot: "Slot 03 · Pitch Black", 
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAzFH_2a70QGTwT58yCsZArrIf4qb9wKcFAXWJC2KgBY5sPYxY5TPIi27F1_LUad_NYhUN23QRlm_U1-sEPIPqFJrOZjtlT3kvQgWHc89g5sHtA5WkS-CBZ-czNwPn6gSKT70a6V8jXYOiiBAOFZLSTODyWF02PKQLMpMHpOQGXhxLnk9z-Yyu6GF1QJKpZfDRGqOdenxmrM9mPNeeb-At7tREuMG9hx787yrWhViPWKS1WmA3vV0w9dA" 
+      img: "/showroom/img/13.jpg" 
     },
     { 
       title: "Deep Indigo Mesh Jersey", 
       price: "₹3,899", 
       priceNum: 3899, 
       slot: "Slot 04 · Deep Indigo", 
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuATOFY0mvsdlUZdnsyna4VDPDWHtP04WO2F3f0Jp8mFKf9_3QtaMZXaeD8U2qhhVcxbnj1tOZ6VVVGvaQXtnz5SmPFL2iLNEMKUyssPcb_vEBJyI1DF8AqrF3Ir6g3xJ3YRfZpxMiIAcgYH_c9Dtppp5wMutejs9avbxWm4aRfkau_oNTF29Qr7A_fJbVfyknSmCNnMv2-43qJzQRIvriQlg7FkZb4uGWoonUNazOsC0_D15IQLj2TawQ" 
+      img: "/showroom/img/07.jpg" 
     }
   ];
 

@@ -1,0 +1,124 @@
+---
+/**
+ * Overlays.astro — Global interactive layer (rendered on every page).
+ * All markup is static; /js/app.js owns state, rendering and animation.
+ *
+ *   • Cart drawer      — lines, qty steppers, shipping progress, WhatsApp COD
+ *   • Wishlist drawer  — saved pieces, move-to-bag
+ *   • Quick-view modal — deep-linkable product stage (?p=<id>)
+ *   • Search overlay   — live catalog search with instant results
+ *   • Toast stack      — lightweight action feedback
+ */
+---
+
+<!-- ============================ CART DRAWER ============================ -->
+<div id="cartDrawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-label="Shopping bag">
+  <div class="backdrop-lux absolute inset-0 bg-ink/40 opacity-0" data-close-cart></div>
+
+  <aside class="sheet absolute right-0 top-0 h-full w-full sm:w-[440px] bg-cream translate-x-full flex flex-col shadow-drawer">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-stone-200/70">
+      <div>
+        <h2 class="font-serif text-2xl text-ink">Your Bag</h2>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-stone-400 mt-0.5">
+          <span data-cart-count-label>0 pieces</span> · COD available
+        </p>
+      </div>
+      <button data-close-cart class="p-2.5 rounded-full hover:bg-stone-100 text-stone-500 hover:text-ink transition-all" aria-label="Close bag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Free-shipping progress -->
+    <div class="px-6 py-4 border-b border-stone-200/60 bg-white/60" id="shipProgressWrap">
+      <p class="text-xs text-stone-500 mb-2" id="shipProgressLabel">Add ₹499 for complimentary shipping</p>
+      <div class="h-1.5 rounded-full bg-stone-200 overflow-hidden">
+        <div id="shipProgressBar" class="h-full w-0 bg-gradient-to-r from-gold-light to-gold transition-all duration-700 ease-out"></div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+
+    <div class="border-t border-stone-200/70 bg-white/80 backdrop-blur-md px-6 py-5 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-stone-500"><span>You save (vs MRP)</span><span class="text-emerald-600 font-semibold" id="cartSavings">₹0</span></div>
+        <div class="flex justify-between text-ink font-semibold text-base"><span>Subtotal</span><span id="cartSubtotal" class="font-serif text-xl">₹0</span></div>
+      </div>
+      <a href="/checkout" class="w-full py-4 rounded-full bg-gold text-cream text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-gold-dark hover:shadow-glow-gold transition-all duration-300 flex items-center justify-center gap-2">
+        Proceed to Checkout
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <button id="cartCheckoutBtn" class="w-full mt-2.5 py-3.5 rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-gold-dark transition-colors duration-300 flex items-center justify-center gap-2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.09 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.76 9.76 0 0 1-4.98-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.3 4.59zm8.3-18.07A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.59-8.18z"/></svg>
+        Quick COD on WhatsApp
+      </button>
+      <p class="text-center text-[11px] text-stone-400">Each piece also carries its own Meesho buyer link inside.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ========================== WISHLIST DRAWER ========================== -->
+<div id="wishlistDrawer" class="fixed inset-0 z-[90] hidden" role="dialog" aria-modal="true" aria-label="Wishlist">
+  <div class="backdrop-lux absolute inset-0 bg-ink/40 opacity-0" data-close-wishlist></div>
+
+  <aside class="sheet absolute right-0 top-0 h-full w-full sm:w-[440px] bg-cream translate-x-full flex flex-col shadow-drawer">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-stone-200/70">
+      <div>
+        <h2 class="font-serif text-2xl text-ink">Wishlist</h2>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-stone-400 mt-0.5"><span data-wishlist-count-label>0 saved</span> pieces you love</p>
+      </div>
+      <button data-close-wishlist class="p-2.5 rounded-full hover:bg-stone-100 text-stone-500 hover:text-ink transition-all" aria-label="Close wishlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="wishlistItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+  </aside>
+</div>
+
+<!-- ========================= QUICK-VIEW MODAL ========================== -->
+<div id="quickView" class="fixed inset-0 z-[95] hidden" role="dialog" aria-modal="true" aria-label="Product quick view">
+  <div class="backdrop-lux absolute inset-0 bg-ink/50 opacity-0" data-close-qv></div>
+
+  <div class="sheet absolute inset-x-0 bottom-0 top-[4%] sm:inset-[4%] lg:inset-[6%] m-auto max-w-5xl bg-cream rounded-t-3xl sm:rounded-3xl opacity-0 translate-y-8 overflow-hidden shadow-lift flex flex-col">
+    <button data-close-qv class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-stone-200 flex items-center justify-center text-stone-600 hover:text-ink hover:rotate-90 transition-all duration-300" aria-label="Close quick view">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="qvBody" class="flex-1 overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- ========================== SEARCH OVERLAY =========================== -->
+<div id="searchOverlay" class="fixed inset-0 z-[92] hidden" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="backdrop-lux absolute inset-0 bg-ink/45 opacity-0" data-close-search></div>
+
+  <div class="sheet absolute inset-x-0 top-0 bg-cream -translate-y-full shadow-lift max-h-[85vh] flex flex-col">
+    <div class="max-w-3xl w-full mx-auto px-6 pt-10 pb-6">
+      <div class="flex items-center gap-4 border-b-2 border-ink/80 pb-4">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="text-stone-400 shrink-0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search kurtis, dresses, totes…"
+          class="w-full bg-transparent font-serif text-2xl md:text-3xl placeholder:text-stone-300 text-ink focus:outline-none"
+          autocomplete="off"
+        />
+        <button data-close-search class="p-2 rounded-full hover:bg-stone-100 text-stone-500" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4" id="searchChips"></div>
+    </div>
+    <div id="searchResults" class="max-w-3xl w-full mx-auto px-6 pb-10 overflow-y-auto space-y-2"></div>
+  </div>
+</div>
+
+<!-- ============================= TOASTS ================================ -->
+<div id="toastStack" class="fixed z-[120] bottom-6 right-6 flex flex-col gap-3 items-end pointer-events-none" aria-live="polite"></div>
+
+<template id="toastTpl">
+  <div class="pointer-events-auto flex items-center gap-3 bg-ink text-cream pl-4 pr-5 py-3.5 rounded-2xl shadow-lift border border-white/10">
+    <span class="w-7 h-7 rounded-full bg-gold/20 flex items-center justify-center text-gold-light shrink-0">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+    <span class="text-sm font-light tracking-wide" data-toast-msg></span>
+  </div>
+</template>

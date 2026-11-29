@@ -1,0 +1,91 @@
+---
+/**
+ * Hero.astro — WebGL editorial hero.
+ * A real-time Three.js scene (gold particle couture + rotating torus-knot
+ * "fabric sculpture") renders behind the copy, with pointer parallax.
+ * If WebGL or the CDN is unreachable, the layered gradients below remain —
+ * the hero never breaks.
+ */
+---
+
+<script slot="head" type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+
+<section class="relative w-full min-h-[92vh] flex items-center overflow-hidden bg-cream border-b border-stone-200/70 grain">
+  <!-- Soft editorial gradients (base layer, always visible) -->
+  <div class="absolute inset-0 bg-gradient-to-br from-white via-cream to-stone-200/60"></div>
+  <div class="absolute -top-40 -right-40 w-[42rem] h-[42rem] rounded-full bg-gold/15 blur-[130px]"></div>
+  <div class="absolute -bottom-52 -left-40 w-[38rem] h-[38rem] rounded-full bg-gold-light/20 blur-[120px]"></div>
+
+  <!-- Three.js couture sculpture -->
+  <canvas id="hero3d" class="absolute inset-0 w-full h-full z-[2] opacity-0 transition-opacity duration-[1400ms]" aria-hidden="true"></canvas>
+
+  <!-- Readability veil -->
+  <div class="absolute inset-0 z-[3] bg-gradient-to-r from-cream via-cream/80 to-transparent md:via-cream/40 pointer-events-none"></div>
+
+  <!-- Copy -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 w-full">
+    <div class="max-w-2xl">
+      <div class="reveal inline-flex items-center gap-2.5 bg-white/70 backdrop-blur-md border border-gold/30 px-4 py-1.5 rounded-full mb-7 shadow-float">
+        <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-gold inline-block"></span>
+        <span class="text-[10px] uppercase tracking-[0.28em] font-semibold text-gold-dark">Autumn / Winter 2026 — Drop Live</span>
+      </div>
+
+      <h1 class="reveal font-serif text-[13.5vw] sm:text-6xl md:text-[5.2rem] font-normal tracking-tight leading-[1.04] text-ink" style="transition-delay:.08s">
+        Fashion that<br />
+        <em class="text-shimmer not-italic font-medium">floats above</em><br />
+        the ordinary.
+      </h1>
+
+      <p class="reveal text-stone-500 text-sm md:text-base font-light leading-relaxed max-w-md mt-7" style="transition-delay:.16s">
+        The curated resale collective — high-editorial pieces from verified
+        merchants at authentic wholesale prices. Style it, share it, and earn
+        up to <span class="text-gold-dark font-medium">15% commission</span> on every discovery.
+      </p>
+
+      <div class="reveal flex flex-wrap items-center gap-4 mt-10" style="transition-delay:.24s">
+        <a href="#shop"
+           class="group px-8 py-4 rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-gold-dark hover:shadow-glow-gold transition-all duration-300 flex items-center gap-2">
+          Shop the Collection
+          <span class="translate-y-px transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-0">→</span>
+        </a>
+        <a href="/showroom" data-astro-reload
+           class="group px-8 py-4 rounded-full bg-white/70 backdrop-blur-md border border-gold/40 text-gold-dark text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-gold hover:text-white hover:shadow-glow-gold transition-all duration-300 flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" class="transition-transform duration-500 group-hover:rotate-180"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+          Enter 3D Showroom
+        </a>
+        <a href="/affiliate"
+           class="px-8 py-4 rounded-full text-stone-500 text-[11px] uppercase tracking-[0.24em] font-semibold hover:text-gold-dark transition-all duration-300 underline underline-offset-8 decoration-stone-300 hover:decoration-gold">
+          Earn with SHEF
+        </a>
+      </div>
+
+      <!-- Trust strip -->
+      <dl class="reveal flex items-center gap-8 md:gap-12 mt-14 pt-8 border-t border-stone-300/50" style="transition-delay:.32s">
+        <div><dt class="sr-only">Curated drops weekly</dt><dd class="font-serif text-2xl md:text-3xl text-ink">120+</dd><p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 mt-1">Weekly Drops</p></div>
+        <div><dt class="sr-only">Verified lowest prices</dt><dd class="font-serif text-2xl md:text-3xl text-ink">₹189<span class="text-gold">+</span></dd><p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 mt-1">Verified Prices</p></div>
+        <div><dt class="sr-only">Creator commission</dt><dd class="font-serif text-2xl md:text-3xl text-ink">15<span class="text-gold">%</span></dd><p class="text-[10px] uppercase tracking-[0.2em] text-stone-400 mt-1">Creator Payout</p></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-stone-400">
+    <span class="text-[9px] uppercase tracking-[0.32em]">Scroll</span>
+    <span class="w-px h-9 bg-gradient-to-b from-gold to-transparent animate-pulse"></span>
+  </div>
+</section>
+
+<script is:inline type="module">
+  // Boot the WebGL scene; degrade silently if the CDN/GPU is unavailable.
+  // (`is:inline` keeps Astro/Vite from trying to resolve the public asset.)
+  try {
+    const { initHeroScene } = await import('/js/hero3d.js');
+    const canvas = document.getElementById('hero3d');
+    const ok = await initHeroScene(canvas);
+    if (ok) canvas.classList.remove('opacity-0');
+  } catch (err) {
+    console.info('[SHEF] 3D hero skipped:', err?.message || err);
+  }
+</script>

@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL = 'https://qgpfqgtjmusghebcctxf.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_jtk--vXjIiLC-tpgNQ9j9Q_Eu8kkFxo';
+const SUPABASE_URL = 'https://fniiiqowbvzcqaqbyjlb.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_mO6eijXzG97m-I0bSBroPA_EhGXkINZ';
 export const MEESHO_CREATOR_LINK = 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?p_id=542355935&ext_id=8ywkin&utm_source=youtube_long_form';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -16,7 +16,7 @@ export const STATIC_PRODUCTS = [
     discount: '65% OFF',
     rating: 4.8,
     reviewsCount: 342,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB0bA7YuPiacyMaBjShO1y9mLp8qI1UmmwIwW8JOd8VeCes5rRY1jfJhATvlCDb4sPiFj7iEYqIfncMKHcfwr-Fe0MtSdOe3bY3ad1OQRdopwQ_AEc3jROa8gdIYQouQGsjIxuIedx5jsu-UnJqeJK8UT4ZeNLtuv5I5Qgojn-WAYklquACurLEYAWx7boBpIaFRGfjX9Arh7jQ4mPAd4rrqsz6DF9cBXQ2_VuNBohmvXoU1duNbSvY7Q',
+    image: '/images/women/w1-corset-top.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=8ywkin&utmsource=instagramreels',
     meeshoCode: 's-8ywkin',
     isPublished: true,
@@ -30,7 +30,7 @@ export const STATIC_PRODUCTS = [
     discount: '63% OFF',
     rating: 4.9,
     reviewsCount: 521,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDkLjrDN9_5t0NkcsTwvVQD4JUsMAlQ5xQ1N-zVgSUPcDhFPspeIWM35lSyAzA2omBnNPvwRXMZ-I7SNeV1Og5E8NSaIe6Ss6ZovmMaBSQDoE8ucWnSa9dsMqKPxa3Q5rMmKEMX-6-_NTSoZ76YtIzZpzyBx7_0sGd5JF8421Cl_p8X4bRBOV3sfgIqKpQTjVRxnnnGX32JNBBpD90uCDZz-v-LulvQpKdE4IxDnyK0ekSL4dX5oNzs1g',
+    image: '/images/women/w2-linen-dress.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=ae6lv9&utmsource=instagramreels',
     meeshoCode: 's-ae6lv9',
     isPublished: true,
@@ -44,7 +44,7 @@ export const STATIC_PRODUCTS = [
     discount: '62% OFF',
     rating: 4.8,
     reviewsCount: 884,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDx_WdUmuF9Xiu8lc6PKpBy9LYMsieUlTYS5nBMrULS780wKNFyRNYp2GVWzyf42oZoVYpxRdTXvceDVFMSljad27IUPpBizvvNZW534A3Q8NU9bLfbAx2RckNfXdyjw2KOe9t9p0sfbSRvnq2JsEe_Y2JL5-lQztczao695NZJsV1AF8_CyuZI5c522Ny2t4hCQEgDmTjkozB0RGCgubctNbOkGVVqLk9yAVffi2oWkOxQJ5gqOiM46k0hpbvhwUeKZ54',
+    image: '/images/women/w3-kurti.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=hgyjn7&utmsource=instagramreels',
     meeshoCode: 's-hgyjn7',
     isPublished: true,
@@ -58,7 +58,7 @@ export const STATIC_PRODUCTS = [
     discount: '56% OFF',
     rating: 4.7,
     reviewsCount: 412,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCS897yuQDJo5AQTCm6J9vdINeqA8RKDwk51YpIpKZgQqj-bQuIfzAzOjjdaCm5BBVRIdK1G9mCCER84fmpC90_zGUZfEBsvlu1Gg1sj-4h4d3cxHyjZJdTYv6goNpF0y10iz2IQhCqUuzQ9ktm91SriCAnRL4pEY5a-qb8ssdPhJSipgloOdScZJQNiRK9Lw--JY0UBWvDcjkPOEhlAFhr9cC2BmGTXh3W99gsuumBmYcq5shRCUn7WA',
+    image: '/images/women/w4-cardigan.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=hofzfw&utmsource=instagramreels',
     meeshoCode: 's-hofzfw',
     isPublished: true,
@@ -72,7 +72,7 @@ export const STATIC_PRODUCTS = [
     discount: '62% OFF',
     rating: 4.9,
     reviewsCount: 650,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZNzmk8EqyjrGceMNj9nnlmQkJX3Qn-HXMltGCwIRHqOBZUJBcT9BQeWMQHiarSWYBupNxUjwNQf1Gk3pjVUBladcYnOuCfB33XuISfrLpvMLjh-c1W6j6ruYDK9Pv90M_0uSDbiiTaCFHr7OxdboHGNtub3LYvujDDwSNDn2T9Xryn-RaIKhBtt_g4tn9Gb-jKJPCsHl8KLGHNz0oAQyGUwhzs5LjNppfp4DsWvEq1uSHDYCG2tClaw',
+    image: '/images/women/w5-earrings.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=5xcd6h&utmsource=instagramreels',
     meeshoCode: 's-5xcd6h',
     isPublished: true,
@@ -86,7 +86,7 @@ export const STATIC_PRODUCTS = [
     discount: '61% OFF',
     rating: 4.8,
     reviewsCount: 420,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCDqtlwpsMFSWBoOU-40dOBm9gN8lbwLL5s-ltflL1cz06hmDIjkFM_7rH_KJCjqpG-FICDoOQHzbDIVcZ0iErHeDRAhBhvtKES4JhtSW4Gt6rS4DDnoCxDQQtyCdzhKINnr8rIhST4ktQJyj9D0H78yqY2BfZRFzIa6H44zerWg5MXgKf-iNTDfa2e4I_dXh37dkIuSk_uvwqFOBZGGW7CyYMVw7kcVcclaG3ZA-iiY_ezjwmKY51PFQ',
+    image: '/images/women/w6-tote.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=6t8k9b&utmsource=instagramreels',
     meeshoCode: 's-6t8k9b',
     isPublished: true,
@@ -100,7 +100,7 @@ export const STATIC_PRODUCTS = [
     discount: '65% OFF',
     rating: 4.6,
     reviewsCount: 198,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAeEnzOZm7UYSTFQBZQ1Z5fUZ7Cb9PCEjidB2cG3jQM02t1lM2-hpT2sxoKB7ToU3eK6JTJXZo2EYHWxPbsoev3s-SHqV6QFEdPuTeqEnyhqiwuDn_RdfON7YuDTc-I_t1mUMwCeKcS6muTzcods_RNfDe6rQrDqqEOLSApeEmakVAokFezB48NZz6hvJmAk7_AzwOTWFSwaPMUdtN08nblz8PCux_m1cc3vsA2vooi0dVBkFPZc7cNag',
+    image: '/images/women/w7-puffer-vest.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=7ubl63&utmsource=instagramreels',
     meeshoCode: 's-7ubl63',
     isPublished: true,
@@ -114,35 +114,57 @@ export const STATIC_PRODUCTS = [
     discount: '64% OFF',
     rating: 4.9,
     reviewsCount: 310,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBssBVXBHBTKrh2fjTzNhq-7Wo5fblBh1rzCA7EghuIOR7cQSNBQczhB6MMrwn3ZziSEpyuf3wHdsUJkzdWJWNmuf5Bu9MHGoVredAsnWVW6zNuEzKGti4BxwlQ99Zf4qr9z3q9_gNrVJUi746K0-0izo4Qg_9RITWZpojIvqjmYi0SJsPv1do9cPH2v4oiq6IeQpwdsoEdk0RDwYDiMMjBWSCtllFqaYz9qN_vAhAQYMG6igav4B3k-w',
+    image: '/images/women/w8-slip-dress.webp',
     affiliateUrl: 'https://www.meesho.com/afinvite/374453404:youtubelongform:12492338?extid=gpc4vn&utmsource=instagramreels',
     meeshoCode: 's-gpc4vn',
     isPublished: true,
   }
 ];
+/**
+ * MEN_PRODUCTS — curated men's edit (12 pieces).
+ * Placeholder affiliate links — owner swaps in their Meesho affiliate URLs
+ * when ready (search "REPLACE-AFFILIATE" to find them all).
+ * Images are local (public/images/men/*) → zero 404/CORS risk, mirror-safe.
+ */
+export const MEN_PRODUCTS = [
+  { id: 'shf-m1', title: 'Cloud Cotton Pullover Hoodie — Parachute Beige', category: 'Men Streetwear', price: 649, mrp: 1499, discount: '57% OFF', rating: 4.7, reviewsCount: 1198, image: '/images/men/m1-hoodie-beige.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m1', meeshoCode: 's-men001', isPublished: true, gender: 'men' },
+  { id: 'shf-m2', title: 'Vintage Bloom Graphic Street Hoodie', category: 'Men Streetwear', price: 779, mrp: 1799, discount: '57% OFF', rating: 4.6, reviewsCount: 864, image: '/images/men/m2-hoodie-street.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m2', meeshoCode: 's-men002', isPublished: true, gender: 'men' },
+  { id: 'shf-m3', title: 'Y2K Zip-Up Hooded Sweatshirt Jacket — Mocha', category: 'Men Streetwear', price: 849, mrp: 1999, discount: '58% OFF', rating: 4.5, reviewsCount: 512, image: '/images/men/m3-hoodie-zip.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m3', meeshoCode: 's-men003', isPublished: true, gender: 'men' },
+  { id: 'shf-m4', title: 'Gothic Cross Acid-Wash Oversized Zip Hoodie', category: 'Gen Z Aesthetic & Streetwear', price: 929, mrp: 2299, discount: '60% OFF', rating: 4.8, reviewsCount: 236, image: '/images/men/m4-hoodie-goth.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m4', meeshoCode: 's-men004', isPublished: true, gender: 'men' },
+  { id: 'shf-m5', title: 'Wave Rider Minimal White Tee', category: 'Men Essentials', price: 299, mrp: 799, discount: '63% OFF', rating: 4.4, reviewsCount: 2210, image: '/images/men/m5-tee-surf.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m5', meeshoCode: 's-men005', isPublished: true, gender: 'men' },
+  { id: 'shf-m6', title: 'Rush Hour Minimalist Poster Tee — Cream', category: 'Men Essentials', price: 329, mrp: 849, discount: '61% OFF', rating: 4.5, reviewsCount: 1477, image: '/images/men/m6-tee-rush.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m6', meeshoCode: 's-men006', isPublished: true, gender: 'men' },
+  { id: 'shf-m7', title: 'Solar System Mostly-Harmless Tee', category: 'Men Essentials', price: 319, mrp: 799, discount: '60% OFF', rating: 4.6, reviewsCount: 918, image: '/images/men/m7-tee-solar.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m7', meeshoCode: 's-men007', isPublished: true, gender: 'men' },
+  { id: 'shf-m8', title: 'Heartmark Fan-Support Statement Tee', category: 'Men Essentials', price: 289, mrp: 749, discount: '61% OFF', rating: 4.3, reviewsCount: 1204, image: '/images/men/m8-tee-heart.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m8', meeshoCode: 's-men008', isPublished: true, gender: 'men' },
+  { id: 'shf-m9', title: 'Castor Grey Wool-Blend Plaid Shirt Jacket', category: 'Men Shirts & Jackets', price: 1099, mrp: 2799, discount: '61% OFF', rating: 4.7, reviewsCount: 402, image: '/images/men/m9-shacket-grey.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m9', meeshoCode: 's-men009', isPublished: true, gender: 'men' },
+  { id: 'shf-m10', title: 'Fleece-Lined Flannel Hooded Shacket', category: 'Men Shirts & Jackets', price: 899, mrp: 2199, discount: '59% OFF', rating: 4.5, reviewsCount: 318, image: '/images/men/m10-flannel-fleece.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m10', meeshoCode: 's-men010', isPublished: true, gender: 'men' },
+  { id: 'shf-m11', title: 'Quilted-Lined Plaid Winter Shacket — Camel', category: 'Men Shirts & Jackets', price: 949, mrp: 2399, discount: '60% OFF', rating: 4.6, reviewsCount: 265, image: '/images/men/m11-flannel-quilted.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m11', meeshoCode: 's-men011', isPublished: true, gender: 'men' },
+  { id: 'shf-m12', title: 'Western Plaid Hooded Flannel Shirt', category: 'Men Shirts & Jackets', price: 799, mrp: 1899, discount: '58% OFF', rating: 4.4, reviewsCount: 494, image: '/images/men/m12-flannel-western.jpg', affiliateUrl: 'https://www.meesho.com/replace-affiliate-m12', meeshoCode: 's-men012', isPublished: true, gender: 'men' },
+];
 
-let cachedProducts = null;
-let cacheTimestamp = 0;
-const CACHE_TTL_MS = 60 * 1000; // 60 seconds memory cache
 
+let _catalogCache = { at: 0, data: null };
 export async function getAllProducts() {
-  const now = Date.now();
-  if (cachedProducts && (now - cacheTimestamp < CACHE_TTL_MS)) {
-    return cachedProducts;
-  }
-
+  // In-memory catalog cache (120s TTL) — dev/preview SSR re-runs this on every
+  // route hit; without it every click pays a DB roundtrip (3.5s when offline).
+  if (_catalogCache.data && Date.now() - _catalogCache.at < 120_000) return _catalogCache.data;
   try {
     const { data, error } = await supabase
       .from('products')
       .select('*')
       .eq('is_active', true)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      // Hard 3.5s cap — a slow/unreachable DB must never stall page render;
+      // the static atelier + men's rack takes over instantly.
+      .abortSignal(AbortSignal.timeout(1800));
 
     if (error || !data || data.length === 0) {
-      return cachedProducts || STATIC_PRODUCTS;
+      _catalogCache = { at: Date.now(), data: [...STATIC_PRODUCTS, ...MEN_PRODUCTS] };
+      return _catalogCache.data;
     }
 
-    const mapped = data.map((item, idx) => {
+    // Merge the atelier rack with the live catalog so shf-* pieces are fully
+    // shoppable everywhere (PDP routes, cart pricing, search, recently-viewed).
+    const live = data.map((item, idx) => {
       const fallback = STATIC_PRODUCTS[idx % STATIC_PRODUCTS.length];
       const extId = (item.product_url || item.affiliate_link || '').match(/\/p\/([a-zA-Z0-9]+)/)?.[1] || 'find';
 
@@ -150,44 +172,44 @@ export async function getAllProducts() {
         id: String(item.id),
         title: item.title || fallback.title,
         category: item.category || fallback.category,
-        price: Number(item.price || fallback.price),
-        mrp: Number(item.original_price || item.price * 2 || fallback.mrp),
+        // Round to whole rupees — raw catalog math leaves ugly decimals (₹391.3)
+        price: Math.round(Number(item.price || fallback.price)),
+        mrp: Math.round(Number(item.original_price || item.price * 2 || fallback.mrp)),
         discount: item.original_price ? `${Math.round((1 - item.price / item.original_price) * 100)}% OFF` : fallback.discount,
         rating: Number(item.rating || 4.8),
         reviewsCount: Number(item.reviews_count || item.rating_count || fallback.reviewsCount),
-        image: item.main_image || fallback.image,
+        // Only trust absolute http(s) image URLs — local /images/*.webp paths
+        // referenced by some rows don't exist in /public and would 404.
+        image: String(item.main_image || '').startsWith('http') ? item.main_image : fallback.image,
         affiliateUrl: item.affiliate_link || item.affiliate_url || fallback.affiliateUrl,
         meeshoCode: `s-${extId}`,
         isPublished: true,
+        createdAt: item.created_at || null,
       };
     });
 
-    cachedProducts = mapped;
-    cacheTimestamp = now;
-    return mapped;
+    // Dedupe: if an atelier item was pushed into the DB from the admin console,
+    // its live row must not duplicate the local definition (same id).
+    const localIds = new Set([...STATIC_PRODUCTS, ...MEN_PRODUCTS].map((p) => p.id));
+    _catalogCache = { at: Date.now(), data: [...STATIC_PRODUCTS, ...MEN_PRODUCTS, ...live.filter((p) => !localIds.has(p.id))] };
+    return _catalogCache.data;
   } catch {
-    return cachedProducts || STATIC_PRODUCTS;
+    _catalogCache = { at: Date.now(), data: [...STATIC_PRODUCTS, ...MEN_PRODUCTS] };
+    return _catalogCache.data;
   }
 }
 
-let cachedOrders = null;
-let ordersCacheTimestamp = 0;
-
 export async function getLiveOrders() {
-  const now = Date.now();
-  if (cachedOrders && (now - ordersCacheTimestamp < CACHE_TTL_MS)) {
-    return cachedOrders;
-  }
-
   try {
     const { data, error } = await supabase
       .from('orders')
       .select('*')
       .order('created_at', { ascending: false })
-      .limit(10);
+      .limit(10)
+      .abortSignal(AbortSignal.timeout(3000));
 
     if (error || !data || data.length === 0) {
-      return cachedOrders || [
+      return [
         { id: 'SHF-9021', customer: 'Ananya Sharma', city: 'Mumbai', amount: '₹1,249', items: '2 items', status: 'Delivered', date: 'Oct 09, 2026' },
         { id: 'SHF-9022', customer: 'Rohan Verma', city: 'Bengaluru', amount: '₹499', items: '1 item', status: 'Pending', date: 'Oct 09, 2026' },
         { id: 'SHF-9023', customer: 'Priya Patel', city: 'Ahmedabad', amount: '₹1,899', items: '3 items', status: 'Delivered', date: 'Oct 08, 2026' },
@@ -196,7 +218,7 @@ export async function getLiveOrders() {
       ];
     }
 
-    const mapped = data.map((ord) => ({
+    return data.map((ord) => ({
       id: String(ord.id || ord.order_id || 'SHF-ORD'),
       customer: ord.customer_name || ord.name || 'Verified Buyer',
       city: ord.city || ord.address || 'India',
@@ -205,12 +227,8 @@ export async function getLiveOrders() {
       status: ord.status || 'Delivered',
       date: ord.created_at ? new Date(ord.created_at).toLocaleDateString('en-IN', { month: 'short', day: '2-digit', year: 'numeric' }) : 'Today',
     }));
-
-    cachedOrders = mapped;
-    ordersCacheTimestamp = now;
-    return mapped;
   } catch {
-    return cachedOrders || [
+    return [
       { id: 'SHF-9021', customer: 'Ananya Sharma', city: 'Mumbai', amount: '₹1,249', items: '2 items', status: 'Delivered', date: 'Oct 09, 2026' },
       { id: 'SHF-9022', customer: 'Rohan Verma', city: 'Bengaluru', amount: '₹499', items: '1 item', status: 'Pending', date: 'Oct 09, 2026' },
       { id: 'SHF-9023', customer: 'Priya Patel', city: 'Ahmedabad', amount: '₹1,899', items: '3 items', status: 'Delivered', date: 'Oct 08, 2026' },
@@ -219,3 +237,4 @@ export async function getLiveOrders() {
     ];
   }
 }
+

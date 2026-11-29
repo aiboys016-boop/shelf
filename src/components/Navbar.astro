@@ -1,0 +1,133 @@
+---
+/**
+ * Navbar.astro — Announcement marquee + premium glass navigation.
+ * Cart / wishlist counts are live-updated by /js/app.js via [data-cart-count].
+ */
+const { activeNav = '' } = Astro.props;
+
+const LINKS = [
+  { href: '/', label: 'Store', key: 'store' },
+  { href: '/women', label: "Women's", key: 'women' },
+  { href: '/men', label: "Men's", key: 'men' },
+  { href: '/deals', label: 'Deals', key: 'deals' },
+  { href: '/resell', label: 'Resell & Earn', key: 'resell' },
+];
+---
+
+<!-- Announcement marquee -->
+<div class="bg-ink text-cream/90 overflow-hidden h-9 flex items-center relative z-[60]">
+  <div class="flex whitespace-nowrap animate-marquee text-[10px] uppercase tracking-[0.28em] font-medium">
+    {[0, 1].map(() => (
+      <div class="flex shrink-0">
+        {['Complimentary COD shipping over ₹499', 'AW/26 editorial drop — live now', 'Resellers earn up to 15% commission', 'Verified lowest prices, handpicked daily'].map((t) => (
+          <span class="mx-8 flex items-center gap-3">
+            <span class="w-1 h-1 rounded-full bg-gold inline-block"></span>{t}
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<header id="site-nav" class="sticky top-0 z-50 transition-all duration-500 bg-cream/70 backdrop-blur-xl border-b border-stone-200/60">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+      <!-- Mobile menu button -->
+      <button
+        id="navMenuBtn"
+        class="lg:hidden p-2 -ml-2 text-ink/70 hover:text-ink transition-colors"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+
+      <!-- Wordmark -->
+      <a href="/" class="flex items-baseline gap-2 group">
+        <span class="font-serif text-[26px] leading-none tracking-tight font-semibold text-ink">
+          SHEF<span class="text-gold">.</span>
+        </span>
+        <span class="hidden sm:block text-[9px] uppercase tracking-[0.32em] text-stone-400 group-hover:text-gold-dark transition-colors">Curated Couture</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden lg:flex items-center gap-6 xl:gap-9">
+        {LINKS.map((l) => (
+          <a
+            href={l.href}
+            class={`relative text-[11px] uppercase tracking-[0.22em] font-medium transition-colors duration-300 ${
+              activeNav === l.key ? 'text-ink' : 'text-stone-500 hover:text-ink'
+            }`}
+          >
+            {l.label}
+            {activeNav === l.key && (
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold"></span>
+            )}
+          </a>
+        ))}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5">
+        <button
+          data-open-search
+          class="p-2.5 rounded-full text-ink/70 hover:text-ink hover:bg-stone-100 transition-all"
+          aria-label="Search products"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button
+          data-open-wishlist
+          class="relative p-2.5 rounded-full text-ink/70 hover:text-ink hover:bg-stone-100 transition-all"
+          aria-label="Open wishlist"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span data-wishlist-count class="absolute top-0.5 right-0 min-w-[17px] h-[17px] px-1 rounded-full bg-gold text-white text-[9px] font-bold hidden items-center justify-center">0</span>
+        </button>
+
+        <button
+          data-open-cart
+          class="relative p-2.5 rounded-full text-ink/70 hover:text-ink hover:bg-stone-100 transition-all"
+          aria-label="Open shopping bag"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span data-cart-count class="absolute top-0.5 right-0 min-w-[17px] h-[17px] px-1 rounded-full bg-ink text-white text-[9px] font-bold hidden items-center justify-center">0</span>
+        </button>
+
+        <a
+          href="/resell"
+          class="hidden lg:inline-flex ml-3 items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-gold-dark transition-colors duration-300"
+        >
+          Start Earning
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer menu -->
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-stone-200/70 bg-cream/95 backdrop-blur-xl">
+    <div class="px-6 py-4 flex flex-col gap-1">
+      {LINKS.map((l) => (
+        <a href={l.href} class={`py-3 text-sm tracking-wide border-b border-stone-100 last:border-0 ${activeNav === l.key ? 'text-gold-dark font-semibold' : 'text-stone-600'}`}>
+          {l.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  // Mobile menu toggle (inlined — runs before app.js)
+  (() => {
+    const btn = document.getElementById('navMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    // Elevated shadow once scrolled
+    const nav = document.getElementById('site-nav');
+    addEventListener('scroll', () => nav.classList.toggle('shadow-float', scrollY > 24), { passive: true });
+  })();
+</script>

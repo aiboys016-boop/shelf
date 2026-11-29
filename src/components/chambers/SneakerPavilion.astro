@@ -12,7 +12,7 @@
         <span class="font-bold tracking-wide">CHAMBER 04 · SCULPTURAL FOOTWEAR PAVILION</span>
       </div>
       <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
-        <span class="material-symbols-outlined text-[14px] text-accent-blue">orbit</span>
+        <span class="material-symbols-outlined text-[14px] text-accent-blue">&#xf426;</span>
         <span>Ray-Traced Plinths 60FPS</span>
       </div>
     </div>
@@ -38,10 +38,10 @@
   <!-- VIEWPORT 1: Photorealistic Photographic Environment Stage -->
   <div id="sp-photo-viewport" class="relative w-full h-[620px] md:h-[700px] overflow-hidden">
     <!-- Spatial Canvas Photographic Environment -->
-    <img 
-      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg" 
+    <img loading="lazy" decoding="async" 
+      src="/showroom/img/11.jpg" 
       alt="Architectural footwear showroom with classical terracotta arches, curved plinths, and futuristic chunky sneakers"
-      class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]"
+      class="w-full h-full object-cover object-center filter saturate-[0.85] hue-rotate-[165deg] brightness-[0.97] transition-transform duration-1000 scale-[1.01]"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/40 pointer-events-none"></div>
 
@@ -93,7 +93,7 @@
   <div id="sp-webgl-viewport" class="relative w-full h-[620px] md:h-[700px] hidden overflow-hidden bg-[#FCEFED] cursor-grab active:cursor-grabbing">
     <div id="sp-threejs-canvas" class="w-full h-full"></div>
     <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm pointer-events-none text-text-muted text-[11px] font-bold z-20">
-      <span class="material-symbols-outlined text-[15px] text-accent-blue">layers</span>
+      <span class="material-symbols-outlined text-[15px] text-accent-blue">&#xe53b;</span>
       <span>Three.js Physical Glass Portals • Parallax Camera Drift • 60 FPS</span>
     </div>
   </div>
@@ -111,13 +111,13 @@
         </p>
       </div>
       <button onclick="document.getElementById('sneakerSheet').classList.toggle('hidden')" aria-label="close" class="w-8 h-8 rounded-full bg-studio-floor flex items-center justify-center text-text-primary hover:bg-text-primary hover:text-white transition-all cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">close</span>
+        <span class="material-symbols-outlined text-[18px]">&#xe5cd;</span>
       </button>
     </div>
 
     <!-- Preview Image -->
     <div class="relative w-full h-36 rounded-2xl overflow-hidden bg-studio-floor">
-      <img id="sneakerImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg" alt="Sneaker Preview" class="w-full h-full object-cover" />
+      <img loading="lazy" decoding="async" id="sneakerImg" src="/showroom/img/11.jpg" alt="Sneaker Preview" class="w-full h-full object-cover" />
     </div>
 
     <div class="flex items-baseline justify-between py-2 px-4 rounded-2xl bg-studio-floor/60">
@@ -139,11 +139,11 @@
     <!-- Actions -->
     <div class="flex flex-col gap-2 pt-1">
       <button onclick="addSneakerToBag()" class="w-full py-3 rounded-full bg-text-primary text-white font-bold text-xs shadow-md hover:bg-accent-blue transition-all flex items-center justify-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[17px]">shopping_bag</span>
+        <span class="material-symbols-outlined text-[17px]">&#xf1cc;</span>
         <span>Add to Bag — Direct COD</span>
       </button>
-      <a href="/3d-showroom?chamber=mirror" class="w-full py-2.5 rounded-full bg-studio-floor hover:bg-white text-text-primary border border-border-hairline text-xs font-bold flex items-center justify-center gap-2 transition-all text-center">
-        <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
+      <a href="/showroom?chamber=mirror" class="w-full py-2.5 rounded-full bg-studio-floor hover:bg-white text-text-primary border border-border-hairline text-xs font-bold flex items-center justify-center gap-2 transition-all text-center">
+        <span class="material-symbols-outlined text-[16px] text-accent-blue">&#xefc9;</span>
         <span>Try On with Outfits</span>
       </a>
     </div>
@@ -152,7 +152,7 @@
   <!-- Bottom Guidance Pill -->
   <div class="relative z-20 w-full flex items-center justify-center pb-5 pointer-events-none">
     <div class="px-5 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline flex items-center gap-2 text-text-muted">
-      <span class="material-symbols-outlined text-[16px] text-accent-blue">touch_app</span>
+      <span class="material-symbols-outlined text-[16px] text-accent-blue">&#xe913;</span>
       <span class="text-xs font-medium">Click any glowing plinth pin in 3D space to inspect archival silhouettes</span>
     </div>
   </div>
@@ -165,21 +165,21 @@
       price: '₹6,499', 
       numPrice: 6499,
       desc: 'Sculpted EVA midsole · Articulated ripstop upper',
-      img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg'
+      img: '/showroom/img/11.jpg'
     },
     { 
       title: 'Sand Dune YZY Sculpt', 
       price: '₹5,999', 
       numPrice: 5999,
       desc: 'Monolithic foam core · Sand wash organic pigment',
-      img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZNzmk8EqyjrGceMNj9nnlmQkJX3Qn-HXMltGCwIRHqOBZUJBcT9BQeWMQHiarSWYBupNxUjwNQf1Gk3pjVUBladcYnOuCfB33XuISfrLpvMLjh-c1W6j6ruYDK9Pv90M_0uSDbiiTaCFHr7OxdboHGNtub3LYvujDDwSNDn2T9Xryn-RaIKhBtt_g4tn9Gb-jKJPCsHl8KLGHNz0oAQyGUwhzs5LjNppfp4DsWvEq1uSHDYCG2tClaw'
+      img: '/showroom/img/10.jpg'
     },
     { 
       title: 'Archival Retro Trainer', 
       price: '₹4,799', 
       numPrice: 4799,
       desc: 'Gum sole heritage runner · Premium suede & mesh',
-      img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDgkjx5hZUL7c3UUaklsLHgEX2HXuG7yL3n3cecNzOTVw6OwJhabwZ9SxuDddV03Mnagyd4Yj5D2nQhfZyfCqbk1sK8BVSEM8tfq5gQ3WGvi93zhXXZNmUo8K0erj-udngNoi50Z8jFP3-KAAkkToI4jqWdPZvlbzsjY5PficK1qozASSjFZ4rSYKMi5TZLqqEbNHkZjRlnmS7FWL153RbstMYJqeZVZO1yU_v5USk9zou0ymk4dworgw'
+      img: '/showroom/img/32.jpg'
     }
   ];
 

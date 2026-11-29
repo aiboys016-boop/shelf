@@ -1,0 +1,227 @@
+---
+/**
+ * resell.astro — RESELL STUDIO (Meesho-style reselling + dropshipping system)
+ * ---------------------------------------------------------------------------
+ * The second system beside the SHEF store & Deals Vault:
+ *   shoppers buy for themselves on /shop & /deals —
+ *   EARNERS share the same catalog on WhatsApp and keep up to 15% margin.
+ *   SHEF holds stock, packs, COD-collects and door-delivers (dropship),
+ *   reseller sees weekly payout. Zero inventory risk.
+ * Already-onboarded partners land on /affiliate (Studio dashboard).
+ */
+import Layout from '../layouts/Layout.astro';
+import { getAllProducts } from '../services/catalog.js';
+
+const products = await getAllProducts();
+const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
+const MARGIN = 0.12; // base margin 12%, marketing says "up to 15%" for high-yield SKUs
+
+// Resell catalog = highest ticket-margin pieces surface first
+const earnOf = (p) => Math.round(p.price * MARGIN);
+const resellTop = [...products].sort((a, b) => earnOf(b) - earnOf(a)).slice(0, 12);
+const topEarn = resellTop[0] ? earnOf(resellTop[0]) : 0;
+
+const catalogJSON = JSON.stringify(
+  resellTop.map((p) => ({
+    id: p.id, title: p.title, category: p.category, price: p.price, mrp: p.mrp,
+    discount: p.discount, rating: p.rating, reviewsCount: p.reviewsCount,
+    image: p.image, affiliateUrl: p.affiliateUrl, meeshoCode: p.meeshoCode,
+  }))
+).replace(/</g, '\\u003c');
+
+const STEPS = [
+  { n: '01', t: 'Catalog uthao', d: 'Yehi 6-lakh-style pool, par tumhare rate pe. Card ka "Share WA" dabao — link mein tumhara partner tag auto-chipak jaata hai.' },
+  { n: '02', t: 'Group mein daalo', d: 'WhatsApp groups, Insta stories, colony broadcast — jo order kare, seller tum, attribution aur profit tumhara.' },
+  { n: '03', t: 'Margin lock', d: 'SHEF stock rakhta, pack karta, COD collect karta aur door-deliver karta hai. Margin weekly payout mein seedha account/UPI pe.' },
+];
+
+const FAQS = [
+  { q: 'Stock ya packing ka khaarcha?', a: 'Bilkul nahi. Zero inventory model — SHEF ka warehouse, SHEF ka courier, SHEF ki packing. Tum sirf seller ho, dukaandari hum sambhalte hain.' },
+  { q: 'Customer ko pata chalega maine resell kiya?', a: 'Nahi — white-label dispatch. Parcel SHEF branding mein jaata hai, tumhara margin beech mein kahin nahi dikhta. Tum free ho apna price bol do, bas portal pe settle partner rate pe hoga.' },
+  { q: 'Margin kab aur kaise milta hai?', a: 'Delivery complete + 7 din return-window khatam hote hi weekly payout cycle (har Friday) mein UPI/bank pe. Dashboard pe pending vs settled dono dikhte hain.' },
+  { q: 'COD returns pe nuksaan?', a: 'Return/reject hum handle karte hain — tumhare pending margin pe sirf us order ka effect aata hai, pocket se kabhi kuch nahi jaata.' },
+];
+---
+
+<Layout title="Resell Studio — SHEF. | Meesho-Style Reselling + Dropshipping" activeNav="resell"
+  description="Resell SHEF fashion on WhatsApp, keep up to 15% margin. Zero inventory, white-label dropshipping, weekly payouts — the earner-side of the SHEF ecosystem.">
+
+  <!-- ── Dark hero: the income engine ── -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pt-12 pb-10">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ink text-cream px-7 py-12 md:px-14 md:py-16 grain">
+      <div class="absolute -top-32 -right-16 w-[26rem] h-[26rem] rounded-full bg-gold/15 blur-[130px] pointer-events-none"></div>
+      <div class="absolute -bottom-40 -left-16 w-[24rem] h-[24rem] rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none"></div>
+      <div class="relative z-10 grid lg:grid-cols-[1.4fr_1fr] gap-10 items-end">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.32em] text-gold font-semibold">💼 Meesho-Style Reselling × SHEF Dropshipping</span>
+          <h1 class="font-serif text-3xl md:text-5xl mt-3.5 leading-tight">Shopping nahi, <em class="text-gold-light not-italic">income</em>.</h1>
+          <p class="text-stone-400 text-sm font-light mt-4 leading-relaxed max-w-xl">
+            Hamara catalog, tumhara network. Share karo → order padta hai → hum pack karke customer tak bhejte hain,
+            aur margin tumhara. Na godown, na packing-tape, na currier ka chakkar.
+          </p>
+          <div class="flex flex-wrap gap-4 mt-8">
+            <a href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SHEF.%20I%20want%20to%20join%20the%20Resell%20Studio%20as%20a%20partner%20%F0%9F%92%BC"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gold text-ink text-[10px] uppercase tracking-[0.22em] font-bold shadow-glow-gold hover:bg-gold-light transition-colors">
+              Apply as Reseller — 2 min
+            </a>
+            <a href="#resellCatalog" class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-stone-600 text-cream/90 text-[10px] uppercase tracking-[0.22em] font-semibold hover:border-gold hover:text-gold-light transition-colors">
+              See top-margin catalog ↓
+            </a>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          {[
+            { k: '15%', v: 'max margin / sale' },
+            { k: '₹0', v: 'inventory cost' },
+            { k: '7d', v: 'payout cycle' },
+          ].map((s) => (
+            <div class="rounded-2xl bg-white/[0.05] border border-stone-700 px-4 py-5 text-center">
+              <div class="font-serif text-2xl md:text-3xl text-gold-light">{s.k}</div>
+              <div class="text-[8.5px] uppercase tracking-[0.16em] text-stone-400 mt-2 leading-snug">{s.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works: 3 steps ── -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
+    <div class="text-center mb-9">
+      <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Zero-to-seller</span>
+      <h2 class="font-serif text-2xl md:text-4xl font-normal text-ink mt-2">Teen kadam. Bas.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+      {STEPS.map((s) => (
+        <div class="antigravity-card p-7 relative overflow-hidden">
+          <span class="absolute -top-3 -right-1 font-serif text-[64px] leading-none text-gold/20 select-none">{s.n}</span>
+          <span class="text-[9px] uppercase tracking-[0.24em] text-gold-dark font-bold">Step {s.n}</span>
+          <h3 class="font-serif text-xl text-ink mt-2.5">{s.t}</h3>
+          <p class="text-stone-500 text-[13px] font-light mt-3 leading-relaxed">{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── Dropship promise band ── -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
+    <div class="relative overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/60 px-7 py-8 md:px-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+      <span class="text-4xl shrink-0">📦</span>
+      <div class="flex-1">
+        <h3 class="font-serif text-xl md:text-2xl text-ink">Tum share. Hum ship. <span class="text-emerald-700">White-label dropship promise.</span></h3>
+        <p class="text-stone-600 text-[13px] font-light mt-2 leading-relaxed max-w-2xl">
+          Customer ko seedha SHEF-warehouse parcel — tumhara naam kabhi bill pe nahi aata, margin silently settle.
+          COD ho ya prepaid, cash handling hamara sir dard hai.
+        </p>
+      </div>
+      <div class="flex gap-2.5 shrink-0 text-[9px] uppercase tracking-[0.16em] font-bold flex-wrap">
+        <span class="px-4 py-2.5 rounded-full bg-emerald-600 text-white">COD handled</span>
+        <span class="px-4 py-2.5 rounded-full bg-white border border-emerald-300 text-emerald-700">Returns on us</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Top-margin resell catalog ── -->
+  <section id="resellCatalog" class="max-w-7xl mx-auto px-6 lg:px-8 pb-16 scroll-mt-28">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">High-yield listings</span>
+        <h2 class="font-serif text-2xl md:text-3xl font-normal text-ink mt-1.5">Top Margin Catalog</h2>
+      </div>
+      <p class="text-[11px] text-stone-400">Highest per-sale earning first {topEarn > 0 && <>· best today <span class="text-emerald-700 font-semibold">{money(topEarn)}+/sale</span></>}</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      {resellTop.map((p) => (
+        <div class="antigravity-card overflow-hidden flex flex-col justify-between p-3.5 md:p-4 group bg-white" data-resell-card>
+          <a href={`/product/${p.id}`} class="relative block aspect-[4/5] bg-stone-100 rounded-xl overflow-hidden mb-3.5">
+            <img src={p.image} alt={p.title} loading="lazy" referrerpolicy="no-referrer"
+                 onerror="this.onerror=null;this.src=window.__SHELF_FALLBACK__"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">Earn ~{money(earnOf(p))} / sale</span>
+          </a>
+          <div>
+            <div class="flex items-center justify-between text-[10px] text-stone-400 mb-1">
+              <span class="truncate pr-2">{p.category}</span>
+              <span class="font-mono text-gold-dark font-semibold shrink-0">{p.meeshoCode}</span>
+            </div>
+            <h3 class="font-serif text-[13px] font-normal text-ink line-clamp-1">{p.title}</h3>
+            <div class="flex items-baseline gap-2 mt-1.5 mb-3.5">
+              <span class="font-serif text-[15px] font-bold text-ink">{money(p.price)}</span>
+              <span class="text-[11px] text-stone-400 line-through">{money(p.mrp)}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-stone-100">
+            <button type="button" data-copy-link={p.affiliateUrl}
+              class="py-2.5 rounded-full border border-ink text-[9px] uppercase tracking-[0.14em] font-semibold text-ink hover:bg-ink hover:text-cream transition-all duration-300">
+              Copy Link 🔗
+            </button>
+            <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`💼 SHEF Resell Drop — ${p.title} at ${money(p.price)}. Order here: ${p.affiliateUrl}`)}`}
+               target="_blank" rel="noopener noreferrer"
+               class="py-2.5 rounded-full bg-emerald-600 text-[9px] uppercase tracking-[0.14em] font-semibold text-white hover:bg-emerald-700 transition-all duration-300 text-center">
+              Share WA 📱
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="max-w-4xl mx-auto px-6 lg:px-8 pb-16">
+    <div class="text-center mb-8">
+      <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Doubts?</span>
+      <h2 class="font-serif text-2xl md:text-3xl font-normal text-ink mt-2">Jo sab poochte hain</h2>
+    </div>
+    <div class="space-y-3">
+      {FAQS.map((f) => (
+        <details class="group antigravity-card !p-0 overflow-hidden">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 px-6 py-5 text-[14px] font-medium text-ink hover:text-gold-dark transition-colors">
+            {f.q}
+            <span class="shrink-0 w-7 h-7 rounded-full border border-stone-300 flex items-center justify-center text-stone-400 group-open:rotate-45 transition-transform duration-300">+</span>
+          </summary>
+          <p class="px-6 pb-6 text-[13px] font-light text-stone-500 leading-relaxed">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── Footer CTA: partner bridge ── -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ink text-cream px-7 py-10 md:px-12 grain flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h3 class="font-serif text-2xl md:text-3xl">Seedha WhatsApp pe shuru karo — <em class="not-italic text-gold-light">aaj hi.</em></h3>
+        <p class="text-stone-400 text-sm font-light mt-2.5">Partner onboarding 2 minute. Approval ke baad apna Studio dashboard + tracked links unlock.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SHEF.%20Start%20my%20reseller%20onboarding%20please%20%F0%9F%92%BC"
+           target="_blank" rel="noopener noreferrer"
+           class="px-7 py-3.5 rounded-full bg-gold text-ink text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-gold-light transition-colors">
+          WhatsApp Onboarding
+        </a>
+        <a href="/affiliate" class="px-7 py-3.5 rounded-full border border-stone-600 text-cream/90 text-[10px] uppercase tracking-[0.2em] font-semibold hover:border-gold hover:text-gold-light transition-colors">
+          Already partner? Studio →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script id="catalog-data" type="application/json" set:html={catalogJSON}></script>
+
+  <script is:inline>
+    // Copy tracked link (affiliate-url) — delegation, never dead
+    if (!window.__resellBound) document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy-link]');
+      if (!btn) return;
+      const url = btn.dataset.copyLink;
+      try { await navigator.clipboard.writeText(url); }
+      catch { const i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
+      const old = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('!bg-ink', '!text-cream');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('!bg-ink', '!text-cream'); }, 1400);
+    });
+    window.__resellBound = true;
+  </script>
+</Layout>

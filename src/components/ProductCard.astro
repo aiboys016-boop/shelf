@@ -1,0 +1,129 @@
+---
+/**
+ * ProductCard.astro — Premium 3D-tilt product card.
+ * Pointer-driven perspective tilt + specular glare comes from /js/app.js
+ * ([data-tilt] / [data-tilt-card]). Actions are wired via delegation:
+ *   data-action="quick-view" | "add-cart" | "toggle-wish"
+ */
+const { p, index = 0 } = Astro.props;
+const discountPct = parseInt(p.discount, 10) || 0;
+const commission = Math.round(p.price * 0.12);
+
+function money(v) {
+  return `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
+}
+---
+
+<article
+  data-product-card
+  data-tilt
+  data-id={p.id}
+  data-category={p.category}
+  data-price={p.price}
+  data-mrp={p.mrp}
+  data-discount={discountPct}
+  data-rating={p.rating}
+  data-index={index}
+  class="group relative h-full"
+  style={`animation: fadeUp .7s ${Math.min(index * 60, 420)}ms cubic-bezier(.22,1,.36,1) both`}
+>
+  <div data-tilt-card class="tilt-card antigravity-card flex flex-col h-full overflow-hidden p-3 rounded-[1.4rem]">
+    <!-- ---- Image stage (click → full product page) ---- -->
+    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-stone-100">
+      <a href={`/product/${p.id}`} aria-label={`View ${p.title}`} class="absolute inset-0 z-[5] block cursor-pointer">
+        <img
+          src={p.image}
+          alt={p.title}
+          loading={index < 4 ? 'eager' : 'lazy'}
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src=window.__SHELF_FALLBACK__"
+          class="w-full h-full object-cover object-center transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+          draggable="false"
+        />
+      </a>
+      <div class="glare z-[6]"></div>
+      <div class="absolute inset-0 z-[6] bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+      <!-- Discount badge (+ NEW for fresh atelier drops) -->
+      {p.discount && (
+        <span class="absolute top-3 left-3 z-10 bg-ink/85 backdrop-blur-md text-cream text-[10px] font-semibold tracking-[0.16em] px-2.5 py-1 rounded-full uppercase border border-white/10">
+          {p.discount}
+        </span>
+      )}
+      {p.createdAt && (Date.now() - new Date(p.createdAt).getTime() < 30 * 864e5) && (
+        <span class="absolute z-10 bg-gold text-ink text-[9px] font-bold tracking-[0.18em] px-2.5 py-1 rounded-full uppercase shadow-glow-gold"
+              style={p.discount ? 'top: 2.6rem; left: 0.75rem;' : 'top: 0.75rem; left: 0.75rem;'}>
+          ✦ New
+        </span>
+      )}
+
+      <!-- Wishlist heart -->
+      <button
+        type="button"
+        data-action="toggle-wish"
+        data-id={p.id}
+        aria-label={`Save ${p.title} to wishlist`}
+        aria-pressed="false"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-stone-200/70 shadow-sm flex items-center justify-center text-stone-500 hover:text-red-500 hover:scale-110 active:scale-95 transition-all duration-300"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+
+      <!-- Hover action rail -->
+      <div class="absolute inset-x-3 bottom-3 z-10 flex gap-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">
+        <button
+          type="button"
+          data-action="quick-view"
+          data-id={p.id}
+          class="flex-1 py-3 rounded-full bg-white/90 backdrop-blur-md text-ink text-[10px] uppercase tracking-[0.18em] font-semibold hover:bg-white transition-colors shadow-float flex items-center justify-center gap-1.5"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Quick View
+        </button>
+        <button
+          type="button"
+          data-action="add-cart"
+          data-id={p.id}
+          aria-label={`Add ${p.title} to bag`}
+          class="w-11 rounded-full bg-ink text-cream flex items-center justify-center hover:bg-gold-dark transition-colors shadow-float"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ---- Details ---- -->
+    <div class="flex-1 flex flex-col justify-between px-1.5 pt-3.5 pb-1">
+      <div>
+        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-stone-400 mb-1.5">
+          <span>{p.category}</span>
+          <span class="font-mono text-gold-dark/90 normal-case tracking-normal">{p.meeshoCode || 's-find'}</span>
+        </div>
+        <h3 class="font-serif text-[17px] leading-snug text-ink group-hover:text-gold-dark transition-colors line-clamp-1" title={p.title}>
+          <a href={`/product/${p.id}`} class="hover:underline underline-offset-4 decoration-gold">{p.title}</a>
+        </h3>
+        <div class="flex items-center gap-1.5 mt-1.5 text-[11px] text-stone-400">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="#B49B67"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+          <span class="font-semibold text-stone-500">{Number(p.rating).toFixed(1)}</span>
+          <span>({Number(p.reviewsCount).toLocaleString('en-IN')})</span>
+        </div>
+      </div>
+
+      <div class="pt-3 mt-2 border-t border-stone-200/60">
+        <div class="flex items-baseline justify-between">
+          <div class="flex items-baseline gap-2">
+            <span class="font-serif text-lg font-semibold text-ink">{money(p.price)}</span>
+            <span class="text-[11px] text-stone-400 line-through">{money(p.mrp)}</span>
+          </div>
+          <span class="hidden sm:inline text-[10px] font-semibold text-emerald-600 whitespace-nowrap">Verified Low</span>
+        </div>
+        <div class="mt-2 inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-medium text-gold-dark bg-gold/[0.08] border border-gold/20 px-2.5 py-1 rounded-full whitespace-nowrap">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          You earn {money(commission)} per sale
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

@@ -6,9 +6,9 @@
 <div class="relative w-full min-h-[90vh] overflow-hidden select-none flex flex-col justify-between rounded-3xl bg-studio-floor/40 border border-border-hairline shadow-2xl">
   <!-- Scenic Backdrop Render: Warm blush peach architectural cyclorama studio -->
   <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-    <img 
-      src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2HGxDCSYBD5TBi-FG-RK8-mc-4vH9Oa-FRKQ_1KxEbU1kGZhXPnrTaGJjbVjhbjPQg69AKaCf2__VoAgHFoEjxvHk7MhfjM_oBvW-vSfYmhlxlkUFqub1Qb-MOBfKakeZkSxZ5bDB5L18Q-1Gh8QhxCTHfU5gdF_Lf5-_QzxhdxXVmVJf9OaczI6MaGCnb_RtH1Xs12ed-fyxgKvFktra200zAOXcJNPClUGMWS1dwETp0q0irlHMyA" 
-      alt="Cinematic 8k Octane 3D render of a luxury architectural studio interior in soft warm blush-peach"
+    <img loading="lazy" decoding="async" 
+      src="/showroom/img/42.jpg" 
+      alt="Futuristic luxury mirror hall with a blue neon arched reflection mirror and mannequin pedestal"
       class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]"
     />
     <div class="absolute inset-0 bg-gradient-to-b from-stone-900/10 via-transparent to-stone-900/20"></div>
@@ -48,7 +48,7 @@
           <span class="text-[11px] font-bold text-accent-blue tracking-wide uppercase">Native WebGL Raytraced 4K</span>
         </div>
         <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md shadow-xs border border-border-hairline">
-          <span class="material-symbols-outlined text-[15px] text-text-muted">camera</span>
+          <span class="material-symbols-outlined text-[15px] text-text-muted">&#xe3af;</span>
           <span class="text-[11px] font-mono text-text-muted">85mm · f/2.4 Aperture</span>
         </div>
       </div>
@@ -59,9 +59,9 @@
         class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden flex items-center justify-center select-none group cursor-grab active:cursor-grabbing border border-border-hairline/60 bg-studio-floor/40 shadow-inner"
       >
         <!-- Active Garment Render in Mirror Arch -->
-        <img 
+        <img loading="lazy" decoding="async" 
           id="stage-visual"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4rEXJwAcIYoPnEQvIfSvvKbGWIUMM2Gq4m8NZpWvefJqdFQUABr-u0J7DxK-4jld7iYwmm3OsLOcrZHtPfJ7UZDDkqGrUASrZQmzcF9LuAKsono8T7OuYVaEmqfNb6-LztXz9-WmwpJgwcVP2YcJWZZImVPDDuRv2qQmyUr3c-k3-jqcufbaloUyNr71xHfJfAcVM3d0P7twI46wcZ5P0d61E38wRZuPN9e_WOiQfpjKigYn6v20VRw" 
+          src="/showroom/img/15.jpg" 
           alt="Virtual Try-On Mirror Chamber showing dual aspect front and rear reflection"
           class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
         />
@@ -71,13 +71,13 @@
 
         <!-- Dual Surface Reflection Vector Badge (Arch Pin) -->
         <div class="absolute top-4 right-4 pointer-events-none hidden md:flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm border border-border-hairline">
-          <span class="material-symbols-outlined text-[16px] text-accent-blue animate-spin">cached</span>
+          <span class="material-symbols-outlined text-[16px] text-accent-blue animate-spin">&#xe86a;</span>
           <span class="text-xs font-semibold text-text-primary">Dual Optical Parity Sync</span>
         </div>
 
         <!-- Interactive Drag Rotation Guidance Pill -->
         <div class="absolute bottom-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md border border-border-hairline pointer-events-none">
-          <span class="material-symbols-outlined text-[16px] text-accent-blue">sync</span>
+          <span class="material-symbols-outlined text-[16px] text-accent-blue">&#xe627;</span>
           <span class="text-xs font-semibold text-text-primary">Drag horizontally to rotate mannequin (reflection syncs in real-time)</span>
         </div>
       </div>
@@ -86,11 +86,11 @@
       <div class="w-full flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-border-hairline/60 text-text-muted text-xs">
         <div class="flex items-center gap-4">
           <div class="flex items-center gap-1.5 font-medium text-text-primary">
-            <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
+            <span class="material-symbols-outlined text-[16px] text-accent-blue">&#xefc9;</span>
             <span>Volumetric drape match</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-[16px]">balance</span>
+            <span class="material-symbols-outlined text-[16px]">&#xeaf6;</span>
             <span id="loft-spec">True-to-weight loft 700 FP</span>
           </div>
         </div>
@@ -110,7 +110,7 @@
         <!-- Header & Catalog Cycling Row -->
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-border-hairline/60">
           <button onclick="cycleGarment(-1)" class="w-10 h-10 rounded-full flex items-center justify-center bg-studio-floor hover:bg-accent-blue hover:text-white transition-all cursor-pointer shadow-xs" title="Previous garment">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+            <span class="material-symbols-outlined text-[20px]">&#xe5cb;</span>
           </button>
           
           <div class="flex-1 text-center">
@@ -123,7 +123,7 @@
           </div>
 
           <button onclick="cycleGarment(1)" class="w-10 h-10 rounded-full flex items-center justify-center bg-studio-floor hover:bg-accent-blue hover:text-white transition-all cursor-pointer shadow-xs" title="Next garment">
-            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+            <span class="material-symbols-outlined text-[20px]">&#xe5cc;</span>
           </button>
         </div>
 
@@ -186,17 +186,17 @@
         <!-- Primary Action Cluster -->
         <div class="flex flex-col gap-2.5 pt-2">
           <button id="add-to-bag-btn" onclick="addCurrentGarmentToBag()" class="w-full py-3.5 px-6 rounded-full bg-text-primary hover:bg-accent-blue text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer active:scale-[0.99]">
-            <span class="material-symbols-outlined text-[18px]">local_mall</span>
+            <span class="material-symbols-outlined text-[18px]">&#xe54c;</span>
             <span id="bag-btn-text">Add to bag — ₹4,999 Direct COD</span>
           </button>
           
           <div class="flex items-center gap-2">
-            <button onclick="window.location.href='/3d-showroom?chamber=hoodie'" class="flex-1 py-2.5 px-4 rounded-full bg-studio-floor text-text-primary font-medium text-xs flex items-center justify-center gap-1.5 hover:bg-studio-floor/80 transition-colors cursor-pointer">
-              <span class="material-symbols-outlined text-[18px]">view_comfy</span>
+            <button onclick="window.location.href='/showroom?chamber=hoodie'" class="flex-1 py-2.5 px-4 rounded-full bg-studio-floor text-text-primary font-medium text-xs flex items-center justify-center gap-1.5 hover:bg-studio-floor/80 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">&#xe42a;</span>
               <span>All Racks</span>
             </button>
             <button onclick="saveTryOnSnap()" class="flex-1 py-2.5 px-4 rounded-full bg-studio-floor text-text-primary font-medium text-xs flex items-center justify-center gap-1.5 hover:bg-studio-floor/80 transition-colors cursor-pointer">
-              <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+              <span class="material-symbols-outlined text-[18px]">&#xe412;</span>
               <span>Save Snap</span>
             </button>
           </div>
@@ -205,7 +205,7 @@
         <!-- Tailored Fitting Guarantee Stamp -->
         <div class="p-3.5 rounded-2xl bg-studio-floor/60 flex items-center gap-3 border border-border-hairline">
           <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent-blue shadow-xs">
-            <span class="material-symbols-outlined text-[18px]">verified</span>
+            <span class="material-symbols-outlined text-[18px]">&#xef76;</span>
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-xs font-bold text-text-primary truncate">Virtual drape fidelity verified</p>
@@ -218,9 +218,9 @@
       <div class="w-full bg-white/90 backdrop-blur-md rounded-[24px] p-4 shadow-sm border border-border-hairline flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-xl bg-studio-floor overflow-hidden flex-shrink-0 border border-border-hairline">
-            <img 
+            <img loading="lazy" decoding="async" 
               id="micro-swatch-img"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-RohkoEC4xNbDU4BY3PG2Sc0msOrUv-_KMGCe__eyhqwtd2S_4SjNaD8yihOmzYaqZje2pw-wxUAl0rxZFo8wY2h3kXpw7HoQ9-0lP1zBtmbA0t0SgtlxcpD85mUnVhcJyiqcTCC-1AxHFWMTw2jNIqlA4VqkXprujYcV6a_c6oD0rfHjcg4iLgN23AW_kcsI0a6KaBhMYKIYJ9kdgj3V2vPDXdK1FLLYJH6ch8MOKTUxLwyFiqr-Lg" 
+              src="/showroom/img/24.jpg" 
               alt="Macro weave detail"
               class="w-full h-full object-cover"
             />
@@ -248,8 +248,8 @@
       price: 4999,
       formattedPrice: '₹4,999',
       loftSpec: 'True-to-weight loft 700 FP',
-      imgFront: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB4rEXJwAcIYoPnEQvIfSvvKbGWIUMM2Gq4m8NZpWvefJqdFQUABr-u0J7DxK-4jld7iYwmm3OsLOcrZHtPfJ7UZDDkqGrUASrZQmzcF9LuAKsono8T7OuYVaEmqfNb6-LztXz9-WmwpJgwcVP2YcJWZZImVPDDuRv2qQmyUr3c-k3-jqcufbaloUyNr71xHfJfAcVM3d0P7twI46wcZ5P0d61E38wRZuPN9e_WOiQfpjKigYn6v20VRw',
-      swatchImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC-RohkoEC4xNbDU4BY3PG2Sc0msOrUv-_KMGCe__eyhqwtd2S_4SjNaD8yihOmzYaqZje2pw-wxUAl0rxZFo8wY2h3kXpw7HoQ9-0lP1zBtmbA0t0SgtlxcpD85mUnVhcJyiqcTCC-1AxHFWMTw2jNIqlA4VqkXprujYcV6a_c6oD0rfHjcg4iLgN23AW_kcsI0a6KaBhMYKIYJ9kdgj3V2vPDXdK1FLLYJH6ch8MOKTUxLwyFiqr-Lg',
+      imgFront: '/showroom/img/15.jpg',
+      swatchImg: '/showroom/img/24.jpg',
       swatchTitle: 'Micro-ripstop nylon',
       swatchDesc: 'Water-repellent • 800 Fill Goose Down'
     },
@@ -259,8 +259,8 @@
       price: 18499,
       formattedPrice: '₹18,499',
       loftSpec: '48 micro-knife pleats / memory silk',
-      imgFront: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBLD-BDSskV_K-yGHziiDvfFxsBBbkcryoEDoy9wb33rkZki-hr_FNT-w8s6kVMbT2U4l-qKn1BJLqB0XIeidwtCanY3XkBR6tUwpCM_Q3uXydY1hFKgmHxKPG4m5gDJC-fjOqCf7ioSfLLDit5UNjTbj60mBw9UBskKQZDoyqQoo6sn1nPJxwVwqnQyRwghA82I9EIwQUYPblxqkYQk4cw-k6iGmTjZWN5p_LrFqTsnTsSInqqUXXkNg',
-      swatchImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDx_WdUmuF9Xiu8lc6PKpBy9LYMsieUlTYS5nBMrULS780wKNFyRNYp2GVWzyf42oZoVYpxRdTXvceDVFMSljad27IUPpBizvvNZW534A3Q8NU9bLfbAx2RckNfXdyjw2KOe9t9p0sfbSRvnq2JsEe_Y2JL5-lQztczao695NZJsV1AF8_CyuZI5c522Ny2t4hCQEgDmTjkozB0RGCgubctNbOkGVVqLk9yAVffi2oWkOxQJ5gqOiM46k0hpbvhwUeKZ54',
+      imgFront: '/showroom/img/17.jpg',
+      swatchImg: '/showroom/img/35.jpg',
       swatchTitle: 'Zari-woven tissue silk',
       swatchDesc: '1,850g hand-set glass bugle beads'
     },
@@ -270,8 +270,8 @@
       price: 6499,
       formattedPrice: '₹6,499',
       loftSpec: 'Deep knife-pleat parachute nylon',
-      imgFront: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA5XYnDkaC_gQ3WYgOFtJZIlAZ2tKTUq9d_b5BcA99ArvV1nned4ftYV9uarZdQB_URBeisdmDaMMsIkBsybIXE9clsXGdYYh9YJcllaKxWdaP_dZWmx9fm603kvbD7jDlAh0165nEVCOG0K1i7LQ1ParA98_hfCOZLi1Y0ttWcZZVFRPq-GG_w_tozGSzcM2FeHtgLA25xQZXgnD0HNOtqrbjFGrcWW-nApyPC5HEK9TGWT5OEIKw-4g',
-      swatchImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDkLjrDN9_5t0NkcsTwvVQD4JUsMAlQ5xQ1N-zVgSUPcDhFPspeIWM35lSyAzA2omBnNPvwRXMZ-I7SNeV1Og5E8NSaIe6Ss6ZovmMaBSQDoE8ucWnSa9dsMqKPxa3Q5rMmKEMX-6-_NTSoZ76YtIzZpzyBx7_0sGd5JF8421Cl_p8X4bRBOV3sfgIqKpQTjVRxnnnGX32JNBBpD90uCDZz-v-LulvQpKdE4IxDnyK0ekSL4dX5oNzs1g',
+      imgFront: '/showroom/img/02.jpg',
+      swatchImg: '/showroom/img/34.jpg',
       swatchTitle: 'Parachute nylon & rib knit',
       swatchDesc: 'Snap closures • Drawstring hem'
     }

@@ -1,0 +1,91 @@
+---
+/**
+ * Footer.astro — Premium editorial footer with working iconography.
+ */
+---
+
+<footer class="relative bg-ink text-stone-300 mt-28">
+  <div class="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+      <!-- Brand -->
+      <div class="md:col-span-5">
+        <a href="/" class="font-serif text-3xl text-cream">SHEF<span class="text-gold">.</span></a>
+        <p class="text-sm font-light leading-relaxed text-stone-400 mt-4 max-w-sm">
+          The curated resale collective. High-editorial fashion at verified wholesale
+          prices — and a creator suite that pays you up to 15% for every discovery you share.
+        </p>
+        <div class="flex items-center gap-3 mt-6">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"
+             class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:text-gold hover:border-gold/60 transition-all duration-300">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"
+             class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:text-gold hover:border-gold/60 transition-all duration-300">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.92 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#0C0A09"/></svg>
+          </a>
+          <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"
+             class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:text-gold hover:border-gold/60 transition-all duration-300">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.08 2.46 7.58 5.99 9.13-.08-.78-.16-1.98.03-2.83.17-.72 1.1-4.59 1.1-4.59s-.28-.56-.28-1.39c0-1.3.75-2.27 1.69-2.27.8 0 1.18.6 1.18 1.31 0 .8-.51 2-0.77 3.11-.22.93.46 1.68 1.37 1.68 1.65 0 2.92-1.74 2.92-4.25 0-2.22-1.6-3.78-3.88-3.78-2.64 0-4.2 1.98-4.2 4.03 0 .8.31 1.66.69 2.12.08.09.09.17.07.27l-.25 1.04c-.04.17-.14.21-.31.13-1.17-.55-1.9-2.26-1.9-3.63 0-2.95 2.14-5.66 6.18-5.66 3.25 0 5.77 2.31 5.77 5.41 0 3.23-2.03 5.83-4.85 5.83-.95 0-1.84-.49-2.14-1.07l-.58 2.22c-.21.81-.78 1.82-1.16 2.44.87.27 1.8.41 2.76.41 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div class="md:col-span-2">
+        <h4 class="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">Shop</h4>
+        <ul class="space-y-3 text-sm font-light">
+          <li><a href="/deals" class="hover:text-cream transition-colors">⚡ Deals Vault</a></li>
+          <li><a href="/resell" class="hover:text-cream transition-colors">💼 Resell &amp; Earn</a></li>
+          <li><a href="/wardrobe" data-astro-reload class="hover:text-cream transition-colors">🚪 3D Walk-In Wardrobe</a></li>
+          <li><a href="/women" class="hover:text-cream transition-colors">Women's Atelier</a></li>
+          <li><a href="/men" class="hover:text-cream transition-colors">Men's Atelier</a></li>
+          <li><a href="/shop?sort=newest" class="hover:text-cream transition-colors">New Arrivals</a></li>
+          <li><a href="/shop?cat=Kurtis" class="hover:text-cream transition-colors">Kurtis</a></li>
+          <li><a href="/shop?cat=Women%20Dresses" class="hover:text-cream transition-colors">Dresses</a></li>
+          <li><a href="/shop?cat=Accessories" class="hover:text-cream transition-colors">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="md:col-span-2">
+        <h4 class="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">Company</h4>
+        <ul class="space-y-3 text-sm font-light">
+          <li><a href="/affiliate" class="hover:text-cream transition-colors">Affiliate Hub</a></li>
+          <li><a href="/track" class="hover:text-cream transition-colors">Track My Order</a></li>
+          <li><a href="/admin" class="hover:text-cream transition-colors">Studio Admin</a></li>
+          <li><a href="https://wa.me/916486771356" target="_blank" rel="noopener" class="hover:text-cream transition-colors">WhatsApp Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Assurance -->
+      <div class="md:col-span-3">
+        <h4 class="text-[10px] uppercase tracking-[0.3em] text-gold mb-5">The SHEF Promise</h4>
+        <ul class="space-y-3 text-sm font-light">
+          <li class="flex gap-3"><span class="text-gold">✦</span> Verified lowest price on every drop</li>
+          <li class="flex gap-3"><span class="text-gold">✦</span> COD & easy returns via WhatsApp</li>
+          <li class="flex gap-3"><span class="text-gold">✦</span> Quality-checked, handpicked edits</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Trust + payments strip -->
+    <div class="mt-14 pt-7 border-t border-stone-800 flex flex-col lg:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-2.5 flex-wrap justify-center">
+        <span class="text-[9px] uppercase tracking-[0.26em] text-stone-500 mr-2">100% Secure Payments</span>
+        {['UPI', 'Visa', 'Mastercard', 'RuPay', 'Net Banking', 'COD'].map((m) => (
+          <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-stone-300 border border-stone-700 rounded-md px-3 py-1.5 bg-white/[0.03]">{m}</span>
+        ))}
+      </div>
+      <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-stone-500">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B49B67" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/></svg>
+        Buyer protection on every order
+      </div>
+    </div>
+
+    <div class="mt-8 pt-7 border-t border-stone-800 flex items-center justify-center text-[11px] tracking-wider text-stone-500">
+      <span>&copy; <span id="footer-year"></span> SHEF. All rights reserved.</span>
+    </div>
+  </div>
+</footer>

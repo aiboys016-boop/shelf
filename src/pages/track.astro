@@ -1,0 +1,101 @@
+---
+/**
+ * track.astro — Track My Order (real Supabase-backed)
+ * Customer apna 10-digit phone daalta hai → owner-ke-logged COD orders
+ * ka live status pipeline dikhata hai (Confirmed → Packed → Shipped → Delivered).
+ */
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Track My Order — SHEF." activeNav="store" description="Track your SHEF COD order live with your phone number.">
+  <section class="max-w-3xl mx-auto px-6 py-14 md:py-20 min-h-[55vh]">
+    <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Concierge Desk</span>
+    <h1 class="font-serif text-4xl md:text-5xl text-ink mt-3">Track your <em class="text-gold-dark not-italic">order</em></h1>
+    <p class="text-sm text-stone-500 mt-4 font-light max-w-lg">
+      WhatsApp pe confirm hone wala number daalo — hum live atelier pipeline dikhayenge.
+      <span class="block text-[11px] text-stone-400 mt-1.5">(New orders WhatsApp confirm hone ke baad yahin reflect hote hain.)</span>
+    </p>
+
+    <form id="trackForm" class="mt-8 flex flex-col sm:flex-row gap-3" novalidate>
+      <input id="trackPhone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required
+             placeholder="10-digit phone — e.g. 9876543210"
+             class="flex-1 px-5 py-4 rounded-full border border-stone-300 bg-white text-base md:text-sm text-ink placeholder:text-stone-400 tracking-wider focus:outline-none focus:border-gold transition-colors" />
+      <button class="px-9 py-4 rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-gold-dark transition-colors">Track ✦</button>
+    </form>
+
+    <div id="trackOut" class="mt-10 space-y-5"></div>
+
+    <a href="/shop" class="inline-block mt-12 text-[11px] uppercase tracking-[0.22em] font-semibold text-gold-dark hover:text-ink transition-colors">← Continue shopping</a>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const SB_URL = 'https://fniiiqowbvzcqaqbyjlb.supabase.co';
+      const SB_KEY = 'sb_publishable_mO6eijXzG97m-I0bSBroPA_EhGXkINZ';
+      const FLOW = ['Confirmed', 'Packed', 'Shipped', 'Delivered'];
+      const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function stepper(status) {
+        if (status === 'Cancelled') {
+          return '<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-500 text-[10px] uppercase tracking-[0.16em] font-semibold">✕ Cancelled</div>';
+        }
+        const at = FLOW.indexOf(status);
+        return `<div class="flex items-center gap-1.5 flex-wrap">` + FLOW.map((s, i) => `
+          <span class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold ${i <= at ? 'bg-gold text-ink' : 'bg-stone-100 text-stone-400 border border-stone-200'}">${i <= at ? '✓' : i + 1}</span>
+            <span class="text-[10px] uppercase tracking-[0.12em] font-semibold ${i <= at ? 'text-ink' : 'text-stone-400'}">${s}</span>
+          </span>${i < FLOW.length - 1 ? '<span class="w-6 h-px bg-stone-300"></span>' : ''}`).join('') + `</div>`;
+      }
+
+      async function lookup(phone) {
+        const enc = encodeURIComponent(phone);
+        const url = `${SB_URL}/rest/v1/orders?select=id,customer_name,address,product_title,status,created_at&or=(address.ilike.%2A${enc}%2A${''},customer_phone.ilike.%2A${enc}%2A${''})&order=created_at.desc&limit=20`;
+        const r = await fetch(url, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      }
+
+      const out = document.getElementById('trackOut');
+      const run = async (phone) => {
+        out.innerHTML = '<p class="text-stone-400 text-sm animate-pulse">Atelier se puchh rahe hain…</p>';
+        try {
+          const rows = await lookup(phone);
+          if (!rows.length) {
+            out.innerHTML = `<div class="antigravity-card p-8 text-center">
+              <p class="font-serif text-2xl text-ink">Is number pe koi order nahi mila</p>
+              <p class="text-xs text-stone-400 mt-2">WhatsApp confirm hone ke baad hi order yahan reflect hota hai — waise <a class="text-gold-dark underline" href="/shop">kuch naya pick</a> karo?</p></div>`;
+            return;
+          }
+          out.innerHTML = rows.map((o) => `
+            <div class="antigravity-card p-6 md:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="min-w-0">
+                  <p class="text-ink font-semibold text-sm truncate">${esc(o.product_title || 'Order')}</p>
+                  <p class="text-[11px] text-stone-400 mt-1">${new Date(o.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · ${esc(String(o.id).slice(0, 8))}</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-stone-500">${esc(o.customer_name || '')}</span>
+              </div>
+              ${stepper(o.status || 'Confirmed')}
+            </div>`).join('');
+        } catch {
+          out.innerHTML = '<p class="text-red-500 text-sm">Network flaky hai — thodi der baad phir try karo.</p>';
+        }
+      };
+
+      document.getElementById('trackForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = document.getElementById('trackPhone');
+        if (!p.checkValidity()) { p.reportValidity(); return; }
+        run(p.value.trim());
+      });
+
+      // Deep link: /track?phone=9876543210
+      const dl = new URLSearchParams(location.search).get('phone');
+      if (dl && /^[6-9][0-9]{9}$/.test(dl)) {
+        document.getElementById('trackPhone').value = dl;
+        run(dl);
+      }
+      window.__TRACK = { lookup, run };
+    })();
+  </script>
+</Layout>

@@ -1,0 +1,12 @@
+# SHEF. — security headers (Cloudflare Pages)
+# Served with every response. Keeps the storefront hers --- locked down.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: cross-origin
+  # CSP: first-party + jsdelivr CDN (three.js) + Supabase + WhatsApp + product CDNs.
+  # 'unsafe-inline' required for Astro is:inline scripts & generated event-free handlers.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src * data: blob:; connect-src 'self' https://fniiiqowbvzcqaqbyjlb.supabase.co https://cdn.jsdelivr.net; media-src 'self' https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.whatsapp.com; upgrade-insecure-requests

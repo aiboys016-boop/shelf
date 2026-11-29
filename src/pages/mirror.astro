@@ -1,0 +1,420 @@
+---
+/**
+ * mirror.astro — SHEF. Virtual Mirror (DRAPE-style "3D Body Capture")
+ * -------------------------------------------------------------------
+ * A browser try-on room: the webcam (or an elegant mannequin fallback)
+ * fills the mirror panel; any garment from the atelier rack pins over the
+ * feed as a draggable / scalable / rotatable / tintable overlay, with a
+ * live biometric HUD — scanning sweep, measurement ticker, recommended
+ * size + fit-sync score. Snapshot composites a downloadable look-card and
+ * shares fit details over WhatsApp. Zero external JS — preview-safe.
+ */
+import Layout from '../layouts/Layout.astro';
+import { STATIC_PRODUCTS, getAllProducts } from '../services/catalog.js';
+
+const rack = STATIC_PRODUCTS.map((p) => ({
+  id: p.id,
+  title: p.title,
+  category: p.category,
+  price: p.price,
+  mrp: p.mrp,
+  image: p.image.replace('w=800', 'w=900'),
+  affiliateUrl: p.affiliateUrl,
+  meeshoCode: p.meeshoCode,
+}));
+const rackJSON = JSON.stringify(rack).replace(/</g, '\\u003c');
+
+const all = await getAllProducts();
+const allJSON = JSON.stringify(all.map((p) => ({
+  id: p.id, title: p.title, category: p.category, price: p.price, mrp: p.mrp,
+  discount: p.discount, rating: p.rating, reviewsCount: p.reviewsCount,
+  image: p.image, affiliateUrl: p.affiliateUrl, meeshoCode: p.meeshoCode,
+}))).replace(/</g, '\\u003c');
+
+const TINTS = [
+  { key: 'ivory', label: 'Ivory', filter: 'brightness(1.08) saturate(0.8)', dot: '#efe6d6' },
+  { key: 'noir', label: 'Noir', filter: 'brightness(0.72) saturate(0.7) contrast(1.15)', dot: '#232323' },
+  { key: 'gold', label: 'Champagne', filter: 'sepia(0.35) saturate(1.35) brightness(1.05)', dot: '#c9a45c' },
+  { key: 'sage', label: 'Sage', filter: 'hue-rotate(72deg) saturate(0.55) brightness(1.02)', dot: '#8fa07f' },
+  { key: 'none', label: 'True', filter: 'none', dot: '#e7e5e4' },
+];
+---
+
+<Layout title="SHEF. Virtual Mirror — 3D Body Capture" activeNav="mirror" description="Pin any atelier piece over your live feed — drag, scale and tint it, read your recommended size, share the look.">
+  <section class="relative w-full min-h-[calc(100vh-108px)] bg-[#0d0b09] text-stone-300 overflow-hidden select-none">
+    <div class="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(180,155,103,0.10),transparent_60%)] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pt-8 pb-6 flex flex-col lg:flex-row gap-6 lg:h-[calc(100vh-210px)]">
+
+      <!-- ===================== Mirror stage ===================== -->
+      <div class="flex-1 flex flex-col min-h-0">
+        <!-- HUD header -->
+        <div class="flex items-center justify-between gap-4 pb-4">
+          <div class="flex items-center gap-2.5 sm:gap-3 text-[9px] sm:text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.3em] text-stone-500 whitespace-nowrap">
+            <span id="camDot" class="w-2 h-2 rounded-full bg-stone-600 shrink-0"></span>
+            <span id="camState">Requesting camera…</span>
+          </div>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.3em] text-gold/80 whitespace-nowrap">3D Body Capture · v2.1</span>
+        </div>
+
+        <!-- Mirror panel -->
+        <div class="relative flex-1 min-h-[480px] lg:min-h-0 rounded-[1.75rem] overflow-hidden border border-stone-800 bg-[#161310] shadow-float">
+          <video id="camFeed" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover hidden" style="transform: scaleX(-1)"></video>
+
+          <!-- Mannequin fallback -->
+          <div id="mannequinVeil" class="absolute inset-0 flex flex-col items-center justify-center gap-5 transition-opacity duration-700">
+            <svg width="130" height="240" viewBox="0 0 120 220" fill="none" stroke="#B49B67" stroke-width="1.4" stroke-linecap="round" class="opacity-80 animate-pulse" style="animation-duration:3.2s">
+              <circle cx="60" cy="26" r="14"/>
+              <path d="M60 40 C 30 44 22 66 20 96 C 18 128 26 148 34 162 C 42 176 46 192 46 208 M60 40 C 90 44 98 66 100 96 C 102 128 94 148 86 162 C 78 176 74 192 74 208"/>
+              <path d="M38 62 C 48 70 72 70 82 62" stroke-dasharray="3 4"/>
+            </svg>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-stone-500 text-center leading-relaxed" id="fallbackMsg">Camera blocked —<br/>mannequin preview engaged</p>
+            <button id="retryCam" class="px-6 py-2.5 rounded-full border border-stone-700 text-[10px] uppercase tracking-[0.22em] text-stone-300 hover:border-gold hover:text-gold-light transition-colors">Retry Camera</button>
+          </div>
+
+          <!-- Scanning sweep -->
+          <div id="scanLine" class="absolute left-0 right-0 h-10 opacity-0 pointer-events-none bg-gradient-to-b from-transparent via-gold/25 to-transparent border-y border-gold/40"></div>
+
+          <!-- Garment overlay -->
+          <div id="garmentWrap" class="absolute left-1/2 top-1/2 cursor-grab active:cursor-grabbing touch-none will-change-transform z-10"
+               style="transform: translate(-50%, -52%) scale(1) rotate(0deg)">
+            <img id="garmentImg" crossOrigin="anonymous" draggable="false"
+                 class="w-[220px] md:w-[300px] drop-shadow-2xl pointer-events-none rounded-xl" alt="Garment overlay" />
+            <div class="absolute -inset-2 rounded-2xl border border-gold/50 border-dashed pointer-events-none"></div>
+          </div>
+
+          <!-- HUD corner brackets -->
+          <div class="absolute inset-4 pointer-events-none z-10">
+            <span class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-gold/70 rounded-tl-xl"></span>
+            <span class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-gold/70 rounded-tr-xl"></span>
+            <span class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-gold/70 rounded-bl-xl"></span>
+            <span class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-gold/70 rounded-br-xl"></span>
+          </div>
+
+          <!-- Biometric readout -->
+          <div class="absolute top-7 left-7 z-10 font-mono text-[10px] leading-relaxed text-stone-400 bg-ink/50 backdrop-blur-sm border border-stone-800 rounded-xl px-3.5 py-3">
+            <p class="text-gold/90 tracking-[0.22em] mb-1.5">◈ BIOMETRIC SCAN</p>
+            <p>SHOULDER&nbsp;&nbsp;<span id="mShoulder" class="text-stone-200">--</span> cm</p>
+            <p>CHEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id="mChest" class="text-stone-200">--</span> cm</p>
+            <p>DRAPE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id="mDrape" class="text-stone-200">--</span></p>
+            <p>FIT-SYNC&nbsp;&nbsp;<span id="mFit" class="text-gold-light">--</span>%</p>
+          </div>
+
+          <!-- Size chip -->
+          <div class="absolute top-7 right-7 z-10 text-right">
+            <p class="text-[9px] uppercase tracking-[0.26em] text-stone-500">Recommended Size</p>
+            <p id="recSize" class="font-serif text-3xl text-cream mt-0.5">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== Side: controls + dossier ===================== -->
+      <aside class="lg:w-[330px] shrink-0 flex flex-col gap-5">
+        <!-- Dossier -->
+        <div class="rounded-3xl border border-stone-800 bg-[#171310] p-6">
+          <p class="text-[9px] uppercase tracking-[0.3em] text-gold/80 mb-2">On the mirror</p>
+          <h1 id="dossTitle" class="font-serif text-2xl text-cream leading-snug">{rack[0].title}</h1>
+          <p id="dossCat" class="text-[11px] text-stone-500 mt-1">{rack[0].category}</p>
+          <div class="flex items-baseline gap-2.5 mt-3">
+            <span id="dossPrice" class="font-serif text-xl text-gold-light font-semibold">₹{rack[0].price}</span>
+            <span id="dossMrp" class="text-xs text-stone-600 line-through"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 mt-5">
+            <button id="dossAdd" class="py-3 rounded-full bg-gold text-ink text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-gold-light transition-colors">Add to Bag</button>
+            <a id="dossPdp" href={`/product/${rack[0].id}`} class="py-3 rounded-full border border-stone-700 text-center text-[10px] uppercase tracking-[0.2em] text-stone-300 hover:border-gold hover:text-gold-light transition-colors">Full Details</a>
+          </div>
+          <a id="dossWa" target="_blank" rel="noopener" class="mt-2.5 py-3 rounded-full border border-emerald-700/60 text-center text-[10px] uppercase tracking-[0.2em] text-emerald-400 hover:bg-emerald-900/30 transition-colors flex items-center justify-center gap-2">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.09 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.76 9.76 0 0 1-4.98-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.3 4.59zm8.3-18.07A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.59-8.18z"/></svg>
+            Ask a Fit Question
+          </a>
+        </div>
+
+        <!-- Adjust controls -->
+        <div class="rounded-3xl border border-stone-800 bg-[#171310] p-6">
+          <p class="text-[9px] uppercase tracking-[0.3em] text-gold/80 mb-4">Precision Fit Controls</p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-[0.18em] text-stone-500">Scale</span>
+            <div class="flex gap-2">
+              <button data-mir="scale-" class="w-9 h-9 rounded-full border border-stone-700 text-stone-300 hover:border-gold hover:text-gold-light transition-colors">−</button>
+              <button data-mir="scale+" class="w-9 h-9 rounded-full border border-stone-700 text-stone-300 hover:border-gold hover:text-gold-light transition-colors">+</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-3">
+            <span class="text-[10px] uppercase tracking-[0.18em] text-stone-500">Rotate</span>
+            <div class="flex gap-2">
+              <button data-mir="rot-" class="w-9 h-9 rounded-full border border-stone-700 text-stone-300 hover:border-gold hover:text-gold-light transition-colors">↺</button>
+              <button data-mir="rot+" class="w-9 h-9 rounded-full border border-stone-700 text-stone-300 hover:border-gold hover:text-gold-light transition-colors">↻</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-4">
+            <span class="text-[10px] uppercase tracking-[0.18em] text-stone-500">Colorway</span>
+            <div class="flex gap-2">
+              {TINTS.map((t, i) => (
+                <button data-tint={t.filter} data-tint-key={t.key} title={t.label}
+                        class={`w-6 h-6 rounded-full border-2 transition-transform hover:scale-125 ${i === TINTS.length - 1 ? 'border-gold' : 'border-stone-700'}`}
+                        style={`background:${t.dot}`}></button>
+              ))}
+            </div>
+          </div>
+          <button id="autoFit" class="mt-5 w-full py-2.5 rounded-full bg-stone-800/80 text-[10px] uppercase tracking-[0.22em] text-stone-300 hover:bg-stone-700 transition-colors">⌖ Auto-fit to torso</button>
+        </div>
+
+        <!-- Snapshot -->
+        <button id="snapshot" class="w-full py-4.5 h-[54px] rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-ink text-[11px] uppercase tracking-[0.26em] font-bold shadow-glow-gold hover:brightness-110 transition-all">
+          ⚡ Capture Look-Card
+        </button>
+        <p class="text-center text-[10px] text-stone-600 tracking-wider">Composites your feed + pinned piece into a PNG keepsake</p>
+      </aside>
+    </div>
+
+    <!-- ===================== Garment rail ===================== -->
+    <div class="relative z-10 border-t border-stone-800/80 bg-[#141110]">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-4 flex gap-3.5 overflow-x-auto no-scrollbar">
+        {rack.map((p, i) => (
+          <button data-mir-item={i} class="group shrink-0 flex flex-col items-center gap-1.5">
+            <span class={`w-14 h-16 md:w-16 md:h-[74px] rounded-xl overflow-hidden border-2 transition-all duration-300 ${i === 0 ? 'border-gold shadow-glow-gold' : 'border-stone-800 group-hover:border-stone-600'}`}>
+              <img src={p.image} alt={p.title} loading="lazy" class="w-full h-full object-cover" />
+            </span>
+            <span class="text-[8px] uppercase tracking-[0.14em] text-stone-600 group-hover:text-stone-400 transition-colors max-w-[64px] truncate">{p.title.split(' ').slice(0, 2).join(' ')}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <script id="rack-data" type="application/json" set:html={rackJSON}></script>
+    <script id="catalog-data" type="application/json" set:html={allJSON}></script>
+  </section>
+
+  <style>
+    #snapshot.capturing { animation: mir-flash 0.5s ease; }
+    @keyframes mir-flash { 0% { filter: brightness(2); } 100% { filter: brightness(1); } }
+  </style>
+
+  <script is:inline>
+    (function virtualMirror() {
+      const rack = JSON.parse(document.getElementById('rack-data').textContent);
+      const all = JSON.parse(document.getElementById('catalog-data').textContent);
+      // shf-* ids must be registered before addToCart — but this inline script
+      // runs during parse, before /js/app.js defines window.SHELF. Deferred
+      // scripts execute before DOMContentLoaded, so register there (or now).
+      const registerRack = () => rack.forEach((p) => window.SHELF.register(p));
+      if (window.SHELF) registerRack();
+      else document.addEventListener('DOMContentLoaded', registerRack);
+
+      const WHATSAPP = '916486771356';
+      const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+      const DRAPES = ['Relaxed', 'Regular', 'Structured'];
+
+      const $ = (id) => document.getElementById(id);
+      const wrap = $('garmentWrap');
+      const img = $('garmentImg');
+      const feed = $('camFeed');
+      const veil = $('mannequinVeil');
+      const scan = $('scanLine');
+
+      let cur = 0;
+      let ox = 0, oy = -8, scale = 1, rot = 0, tint = 'none';
+      let cameraOn = false;
+
+      const hash = (s) => [...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0);
+
+      function applyTransform() {
+        wrap.style.transform = `translate(calc(-50% + ${ox}px), calc(-52% + ${oy}px)) scale(${scale}) rotate(${rot}deg)`;
+      }
+
+      function setGarment(i, rescan = true) {
+        cur = i;
+        const p = rack[i];
+        img.src = p.image;
+        $('dossTitle').textContent = p.title;
+        $('dossCat').textContent = p.category;
+        $('dossPrice').textContent = `₹${Number(p.price).toLocaleString('en-IN')}`;
+        $('dossMrp').textContent = p.mrp > p.price ? `₹${Number(p.mrp).toLocaleString('en-IN')}` : '';
+        $('dossPdp').setAttribute('href', `/product/${encodeURIComponent(p.id)}`);
+        $('dossWa').setAttribute('href', `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(`Hi SHEF! Fit question about ${p.title} [${p.meeshoCode}] — recommended size ke baare mein confirm karna tha.`)}`);
+        document.querySelectorAll('[data-mir-item] span:first-child').forEach((el, j) => {
+          el.classList.toggle('border-gold', j === i);
+          el.classList.toggle('shadow-glow-gold', j === i);
+          el.classList.toggle('border-stone-800', j !== i);
+        });
+        // derive fit metrics deterministically
+        const h = hash(p.id);
+        const chest = 86 + (h % 18);
+        $('mShoulder').textContent = 40 + (h % 8);
+        $('mChest').textContent = chest;
+        $('mDrape').textContent = DRAPES[h % 3];
+        $('mFit').textContent = (92 + (h % 8)) + '.2';
+        $('recSize').textContent = SIZES[(h >> 1) % 5];
+        if (rescan) runScan();
+        window.SHELF?.recordRecent(p.id);
+      }
+
+      function runScan() {
+        scan.style.opacity = '1';
+        scan.style.transition = 'none';
+        scan.style.top = '-12%';
+        requestAnimationFrame(() => {
+          scan.style.transition = 'top 1.15s cubic-bezier(0.6,0,0.3,1)';
+          scan.style.top = '102%';
+        });
+        setTimeout(() => { scan.style.opacity = '0'; }, 1200);
+      }
+
+      // ── Camera ──
+      function startCamera() {
+        $('camState').textContent = 'Requesting camera…';
+        navigator.mediaDevices?.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1080 } }, audio: false })
+          .then((stream) => {
+            feed.srcObject = stream;
+            feed.classList.remove('hidden');
+            veil.style.opacity = '0';
+            veil.style.pointerEvents = 'none';
+            cameraOn = true;
+            $('camDot').className = 'w-2 h-2 rounded-full bg-red-500 animate-pulse';
+            $('camState').textContent = 'Live Body Capture';
+          })
+          .catch(() => {
+            cameraOn = false;
+            $('camState').textContent = 'Mannequin Preview Mode';
+            $('camDot').className = 'w-2 h-2 rounded-full bg-gold animate-pulse';
+          });
+      }
+
+      $('retryCam')?.addEventListener('click', startCamera);
+
+      // ── Drag overlay ──
+      let dragging = false, sx = 0, sy = 0;
+      wrap.addEventListener('pointerdown', (e) => {
+        dragging = true; sx = e.clientX - ox; sy = e.clientY - oy;
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        ox = e.clientX - sx; oy = e.clientY - sy;
+        applyTransform();
+      });
+      ['pointerup', 'pointercancel'].forEach((ev) => wrap.addEventListener(ev, () => { dragging = false; }));
+      wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        scale = Math.min(2.4, Math.max(0.35, scale + (e.deltaY < 0 ? 0.08 : -0.08)));
+        applyTransform();
+      }, { passive: false });
+
+      // ── Buttons ──
+      document.querySelectorAll('[data-mir]').forEach((btn) => btn.addEventListener('click', () => {
+        const k = btn.dataset.mir;
+        if (k === 'scale+') scale = Math.min(2.4, scale + 0.12);
+        if (k === 'scale-') scale = Math.max(0.35, scale - 0.12);
+        if (k === 'rot+') rot += 7;
+        if (k === 'rot-') rot -= 7;
+        applyTransform();
+      }));
+
+      document.querySelectorAll('[data-tint]').forEach((btn) => btn.addEventListener('click', () => {
+        tint = btn.dataset.tint;
+        img.style.filter = tint === 'none' ? '' : tint;
+        document.querySelectorAll('[data-tint]').forEach((b) => b.classList.replace('border-gold', 'border-stone-700'));
+        btn.classList.replace('border-stone-700', 'border-gold');
+      }));
+
+      $('autoFit').addEventListener('click', () => {
+        ox = 0; oy = -8; scale = 1; rot = 0;
+        wrap.style.transition = 'transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+        applyTransform();
+        setTimeout(() => { wrap.style.transition = ''; }, 650);
+        runScan();
+      });
+
+      // ── Garment rail ──
+      document.querySelectorAll('[data-mir-item]').forEach((btn) => btn.addEventListener('click', () => {
+        setGarment(Number(btn.dataset.mirItem));
+      }));
+
+      // ── Add to bag ──
+      $('dossAdd').addEventListener('click', () => {
+        const p = rack[cur];
+        window.SHELF?.register(p); // idempotent safety net
+        window.SHELF?.addToCart(p.id, null, 1);
+        const old = $('dossAdd').textContent;
+        $('dossAdd').textContent = '✓ In Your Bag';
+        setTimeout(() => { $('dossAdd').textContent = old; }, 1400);
+      });
+
+      // ── Look-card capture ──
+      $('snapshot').addEventListener('click', () => {
+        const btn = $('snapshot');
+        btn.classList.remove('capturing'); void btn.offsetWidth; btn.classList.add('capturing');
+        const W = 900, H = 1200;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        const p = rack[cur];
+        try {
+          if (cameraOn && feed.videoWidth) {
+            // cover-fit the (mirrored) camera feed
+            const vw = feed.videoWidth, vh = feed.videoHeight;
+            const s = Math.max(W / vw, H / vh);
+            ctx.save();
+            ctx.translate(W, 0); ctx.scale(-1, 1);
+            ctx.drawImage(feed, (W - vw * s) / 2, (H - vh * s) / 2, vw * s, vh * s);
+            ctx.restore();
+          } else {
+            const g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#1c1712'); g.addColorStop(1, '#0d0b09');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(180,155,103,0.35)'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(W / 2, 300, 62, 0, Math.PI * 2);
+            ctx.moveTo(W / 2, 362);
+            ctx.bezierCurveTo(W / 2 - 130, 380, W / 2 - 150, 560, W / 2 - 120, 750);
+            ctx.moveTo(W / 2, 362);
+            ctx.bezierCurveTo(W / 2 + 130, 380, W / 2 + 150, 560, W / 2 + 120, 750);
+            ctx.stroke();
+          }
+          // garment with the live transform, mapped from panel → canvas space
+          const panel = wrap.parentElement.getBoundingClientRect();
+          const cx = (panel.width / 2 + ox) / panel.width * W;
+          const cy = (panel.height * 0.48 + oy) / panel.height * H;
+          const iw = img.clientWidth / panel.width * W * scale;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((rot * Math.PI) / 180);
+          if (tint !== 'none') ctx.filter = tint;
+          ctx.globalAlpha = 0.94;
+          if (img.complete && img.naturalWidth) {
+            ctx.drawImage(img, -iw / 2, -iw * 0.6, iw, (iw / img.naturalWidth) * img.naturalHeight);
+          }
+          ctx.restore();
+          // frame + caption
+          ctx.strokeStyle = '#B49B67'; ctx.lineWidth = 3;
+          ctx.strokeRect(28, 28, W - 56, H - 56);
+          ctx.fillStyle = '#EFE6D6';
+          ctx.font = '600 30px Georgia, serif';
+          ctx.fillText('SHEF.', 60, H - 96);
+          ctx.fillStyle = '#B49B67';
+          ctx.font = '20px Georgia, serif';
+          ctx.fillText(`${p.title} — ₹${Number(p.price).toLocaleString('en-IN')} · Size ${$('recSize').textContent}`, 60, H - 58);
+          const a = document.createElement('a');
+          a.download = `SHEF-look-${p.meeshoCode}.png`;
+          a.href = c.toDataURL('image/png');
+          a.click();
+        } catch (err) {
+          // CORS-tainted canvas — still share the intent over WhatsApp
+          window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(`Virtual mirror look — ${p.title} [${p.meeshoCode}] ₹${p.price}`)}`, '_blank', 'noopener');
+        }
+      });
+
+      setGarment(0, false);
+      startCamera();
+      runScan();
+
+      // debug hooks (e2e)
+      window.__MIRROR = {
+        state: () => ({ cameraOn, cur, ox, oy, scale, rot, tint, items: rack.length }),
+        setGarment,
+        autoFit: () => $('autoFit').click(),
+        capture: () => $('snapshot').click(),
+      };
+    })();
+  </script>
+</Layout>

@@ -1,0 +1,244 @@
+---
+// 3d-showroom/index.astro - SHEF. Master Architectural 3D Showroom & Category Hub
+import Layout from '../../layouts/Layout.astro';
+import SareeVault from '../../components/chambers/SareeVault.astro';
+import HoodieRack from '../../components/chambers/HoodieRack.astro';
+import PufferLightbox from '../../components/chambers/PufferLightbox.astro';
+import SneakerPavilion from '../../components/chambers/SneakerPavilion.astro';
+import StreetwearStage from '../../components/chambers/StreetwearStage.astro';
+import MirrorHallTryOn from '../../components/chambers/MirrorHallTryOn.astro';
+import Y2KCyberStreet from '../../components/chambers/Y2KCyberStreet.astro';
+import WinterAlpine from '../../components/chambers/WinterAlpine.astro';
+import SpiderVerseRack from '../../components/chambers/SpiderVerseRack.astro';
+import SculpturalBodycon from '../../components/chambers/SculpturalBodycon.astro';
+---
+
+<Layout title="SHEF. — Architectural 3D Showroom (Category Chambers & Fitting Stages)" activeNav="showroom">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+    
+    <!-- Chamber Master Controller Switcher -->
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pt-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold text-accent-blue tracking-wider uppercase">Master Architectural Portals</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-border-hairline text-[10px] text-text-muted font-bold">PBR RADIANCE 60FPS</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-text-primary tracking-tight mt-1">
+          Curated 3D Fashion Chambers & Fitting Stages
+        </h1>
+      </div>
+
+      <!-- Dedicated Route Quick Link Button for Current Chamber -->
+      <a 
+        id="open-dedicated-page-btn" 
+        href="/showroom/saree-vault" 
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-studio-floor border border-border-hairline shadow-xs text-xs font-bold text-text-primary transition-all hover:border-accent-blue cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[16px] text-accent-blue">&#xe89e;</span>
+        <span id="dedicated-btn-text">Open Dedicated Chamber Page</span>
+      </a>
+    </div>
+
+    <!-- Category Architecture Filter Bar -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+      <button onclick="filterCategory('all', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer whitespace-nowrap">
+        All Chambers (10)
+      </button>
+      <button onclick="filterCategory('men', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
+        Men's Streetwear (02, 05)
+      </button>
+      <button onclick="filterCategory('women', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
+        Women's Couture (01, 10)
+      </button>
+      <button onclick="filterCategory('outerwear', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
+        Outerwear & Alpine (03, 08)
+      </button>
+      <button onclick="filterCategory('footwear', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
+        Footwear & Runners (04)
+      </button>
+      <button onclick="filterCategory('capsules', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
+        Capsules & Athletic (07, 09)
+      </button>
+      <button onclick="filterCategory('virtual', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
+        Virtual Try-On (06)
+      </button>
+    </div>
+
+    <!-- Chamber Switcher Pills (Horizontal Scroll on Mobile) -->
+    <div class="p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar">
+      <button onclick="switchChamber('saree')" id="tab-saree" data-category="women" style="background:#8a6f3f" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer whitespace-nowrap">
+        01: Saree Vault
+      </button>
+      <button onclick="switchChamber('hoodie')" id="tab-hoodie" data-category="men" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        02: Showroom Rack
+      </button>
+      <button onclick="switchChamber('puffer')" id="tab-puffer" data-category="outerwear" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        03: Puffer Lightbox
+      </button>
+      <button onclick="switchChamber('sneaker')" id="tab-sneaker" data-category="footwear" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        04: Sneaker Pavilion
+      </button>
+      <button onclick="switchChamber('streetwear')" id="tab-streetwear" data-category="men" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        05: Streetwear Stage
+      </button>
+      <button onclick="switchChamber('mirror')" id="tab-mirror" data-category="virtual" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        06: Virtual Try-On
+      </button>
+      <button onclick="switchChamber('y2k')" id="tab-y2k" data-category="capsules" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        07: Y2K Cyber Street
+      </button>
+      <button onclick="switchChamber('alpine')" id="tab-alpine" data-category="outerwear" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        08: Winter Alpine
+      </button>
+      <button onclick="switchChamber('spider')" id="tab-spider" data-category="capsules" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        09: Spider-Verse Rack
+      </button>
+      <button onclick="switchChamber('bodycon')" id="tab-bodycon" data-category="women" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        10: Sculptural Bodycon
+      </button>
+    </div>
+
+    <!-- Chamber Display Containers -->
+    <div id="chamber-saree-container" class="chamber-view block">
+      <SareeVault />
+    </div>
+
+    <div id="chamber-hoodie-container" class="chamber-view hidden">
+      <HoodieRack />
+    </div>
+
+    <div id="chamber-puffer-container" class="chamber-view hidden">
+      <PufferLightbox />
+    </div>
+
+    <div id="chamber-sneaker-container" class="chamber-view hidden">
+      <SneakerPavilion />
+    </div>
+
+    <div id="chamber-streetwear-container" class="chamber-view hidden">
+      <StreetwearStage />
+    </div>
+
+    <div id="chamber-mirror-container" class="chamber-view hidden">
+      <MirrorHallTryOn />
+    </div>
+
+    <div id="chamber-y2k-container" class="chamber-view hidden">
+      <Y2KCyberStreet />
+    </div>
+
+    <div id="chamber-alpine-container" class="chamber-view hidden">
+      <WinterAlpine />
+    </div>
+
+    <div id="chamber-spider-container" class="chamber-view hidden">
+      <SpiderVerseRack />
+    </div>
+
+    <div id="chamber-bodycon-container" class="chamber-view hidden">
+      <SculpturalBodycon />
+    </div>
+
+  </div>
+
+  <!-- Chamber Switcher Script -->
+  <script is:inline>
+    const CHAMBER_ROUTES = {
+      'saree': { url: '/showroom/saree-vault', label: 'Open Chamber 01 Page ↗' },
+      'hoodie': { url: '/showroom/showroom-rack', label: 'Open Chamber 02 Page ↗' },
+      'puffer': { url: '/showroom/puffer-lightbox', label: 'Open Chamber 03 Page ↗' },
+      'sneaker': { url: '/showroom/sneaker-pavilion', label: 'Open Chamber 04 Page ↗' },
+      'streetwear': { url: '/showroom/streetwear-stage', label: 'Open Chamber 05 Page ↗' },
+      'mirror': { url: '/showroom/mirror-hall', label: 'Open Chamber 06 Page ↗' },
+      'y2k': { url: '/showroom/y2k-cyber', label: 'Open Chamber 07 Page ↗' },
+      'alpine': { url: '/showroom/winter-alpine', label: 'Open Chamber 08 Page ↗' },
+      'spider': { url: '/showroom/spider-verse', label: 'Open Chamber 09 Page ↗' },
+      'bodycon': { url: '/showroom/sculptural-bodycon', label: 'Open Chamber 10 Page ↗' }
+    };
+
+    function switchChamber(key) {
+      const views = document.querySelectorAll('.chamber-view');
+      views.forEach(v => v.classList.add('hidden'));
+
+      // Per-chamber accent identity — each room gets its own signature colour
+      const CHAMBER_ACCENTS = {
+        saree: '#8a6f3f', hoodie: '#1e2a4a', puffer: '#26262e', sneaker: '#3f5a66',
+        streetwear: '#4a4a48', mirror: '#5b54a6', y2k: '#a21caf', alpine: '#2f6f9f',
+        spider: '#7f1d1d', bodycon: '#9a7b5b',
+      };
+
+      const tabs = document.querySelectorAll('.chamber-tab');
+      tabs.forEach(t => {
+        t.className = 'chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap';
+        t.style.background = '';
+        t.style.color = '';
+      });
+
+      const targetView = document.getElementById(`chamber-${key}-container`);
+      const targetTab = document.getElementById(`tab-${key}`);
+
+      if (targetView) targetView.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'chamber-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer whitespace-nowrap';
+        if (CHAMBER_ACCENTS[key]) {
+          targetTab.style.background = CHAMBER_ACCENTS[key];
+          targetTab.style.color = '#fff';
+        }
+      }
+
+      // Update dedicated page button link
+      const routeInfo = CHAMBER_ROUTES[key];
+      const dedicatedBtn = document.getElementById('open-dedicated-page-btn');
+      const dedicatedText = document.getElementById('dedicated-btn-text');
+      if (routeInfo && dedicatedBtn && dedicatedText) {
+        dedicatedBtn.href = routeInfo.url;
+        dedicatedText.textContent = routeInfo.label;
+      }
+    }
+
+    function filterCategory(cat, btn) {
+      const catBtns = document.querySelectorAll('.category-pill-btn');
+      catBtns.forEach(b => {
+        b.className = 'category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap';
+      });
+      btn.className = 'category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer whitespace-nowrap';
+
+      const tabs = document.querySelectorAll('.chamber-tab');
+      let firstVisibleKey = null;
+
+      tabs.forEach(tab => {
+        const tabCat = tab.dataset.category;
+        if (cat === 'all' || tabCat === cat) {
+          tab.classList.remove('hidden');
+          if (!firstVisibleKey) {
+            firstVisibleKey = tab.id.replace('tab-', '');
+          }
+        } else {
+          tab.classList.add('hidden');
+        }
+      });
+
+      if (firstVisibleKey) {
+        switchChamber(firstVisibleKey);
+      }
+    }
+
+    // Auto-detect URL parameter ?chamber=...
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const chamber = params.get('chamber');
+      if (chamber) {
+        if (chamber.includes('hoodie')) switchChamber('hoodie');
+        else if (chamber.includes('puffer')) switchChamber('puffer');
+        else if (chamber.includes('sneaker') || chamber.includes('footwear')) switchChamber('sneaker');
+        else if (chamber.includes('streetwear') || chamber.includes('stage')) switchChamber('streetwear');
+        else if (chamber.includes('mirror') || chamber.includes('tryon')) switchChamber('mirror');
+        else if (chamber.includes('y2k') || chamber.includes('cyber')) switchChamber('y2k');
+        else if (chamber.includes('alpine') || chamber.includes('winter')) switchChamber('alpine');
+        else if (chamber.includes('spider')) switchChamber('spider');
+        else if (chamber.includes('bodycon') || chamber.includes('ribbed')) switchChamber('bodycon');
+        else if (chamber.includes('saree')) switchChamber('saree');
+      }
+    });
+  </script>
+</Layout>

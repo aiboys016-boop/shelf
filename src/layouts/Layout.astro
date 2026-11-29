@@ -1,13 +1,26 @@
 ---
-// Layout.astro - Unified Design System Layout for SHELF.STORE
-import SpatialCartDrawer from '../components/SpatialCartDrawer.astro';
+/**
+ * Layout.astro — SHEF. Premium Base Layout
+ * ----------------------------------------
+ * Global shell for all customer-facing pages:
+ *   • Design tokens (Antigravity palette, fonts, shadows, keyframes)
+ *   • Global custom CSS (plain CSS — Tailwind CDN does NOT process @apply
+ *     inside <style>, so effects are written as real CSS for reliability)
+ *   • Navbar + Overlays (cart / wishlist / quick-view / search / toasts)
+ *   • Footer
+ * Client behaviour lives in /js/app.js (vanilla JS, no framework overhead).
+ */
+import Navbar from '../components/Navbar.astro';
+import Overlays from '../components/Overlays.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 
-interface Props {
-  title?: string;
-  activeNav?: string;
-}
-
-const { title = 'SHELF STORE — Architectural Fashion & 3D Showroom', activeNav = 'store' } = Astro.props;
+const {
+  title = 'SHEF. — Elevate Your Everyday',
+  description = 'SHEF is a premium fashion reseller & creator affiliate collective. Curated drops, verified lowest prices, COD via WhatsApp.',
+  activeNav = '',
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -16,180 +29,301 @@ const { title = 'SHELF STORE — Architectural Fashion & 3D Showroom', activeNav
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <ClientRouter />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FAFAF9" />
 
-    <!-- Google Fonts: Bricolage Grotesque & Material Symbols Outlined -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
 
-    <!-- Tailwind CSS CDN -->
-    <script is:inline src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <script is:inline>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              'bg-tint': '#FCEFED',
-              'studio-floor': '#F4EAE7',
-              'text-primary': '#111111',
-              'text-muted': '#6B7380',
-              'text-disabled': '#9CA3AF',
-              'accent-blue': '#2F6BFF',
-              'border-hairline': 'rgba(201, 206, 216, 0.45)',
-              'glow-pedestal': '#FF7043',
-              'pedestal-light': '#FF8A65',
-              'surface-dim': '#e4d7d5',
-              'surface-white': '#FFFFFF',
-            },
-            fontFamily: {
-              sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-              display: ['"Bricolage Grotesque"', 'sans-serif'],
-              body: ['Inter', 'sans-serif'],
-            },
-          },
-        },
-      };
-    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Georgia'>S</text></svg>" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SHEF." />
 
+    <!-- Typography: Bodoni Moda (atelier display) + Inter (UI) — SELF-HOSTED variable fonts,
+         zero external dependency (identical rendering online/offline, no FOUT from CDN) -->
+    <link rel="preload" href="/fonts/bodoni-moda-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      @font-face {
+        font-family: 'Bodoni Moda'; font-style: normal; font-weight: 400 700;
+        font-display: swap; src: url('/fonts/bodoni-moda-var.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Bodoni Moda'; font-style: italic; font-weight: 400 700;
+        font-display: swap; src: url('/fonts/bodoni-moda-italic-var.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter'; font-style: normal; font-weight: 300 700;
+        font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2');
+      }
+    </style>
+
+    <!-- Styles: self-hosted Tailwind v4 via src/styles/global.css (imported in frontmatter) -->
+    <slot name="head" />
+
+    <!--
+      Global custom CSS. NOTE: Tailwind's CDN build ignores `@apply` in plain
+      <style> blocks (that was silently breaking the old `.antigravity-card`),
+      so every custom effect below is written as real, dependency-free CSS.
+    -->
     <style is:global>
       :root {
-        --bg-app: #FCEFED;
-        --surface: #FFFFFF;
-        --text: #111111;
-        --accent: #2F6BFF;
-      }
-
-      * {
-        font-family: 'Bricolage Grotesque', sans-serif;
-      }
-
-      .font-mono, [class*="font-mono"] {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+        --gold: #b49b67;
+        --gold-dark: #8a6f3f;
+        --ink: #0c0a09;
+        --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       body {
-        background-color: var(--bg-app);
-        color: var(--text);
-        font-family: 'Bricolage Grotesque', sans-serif;
+        background-color: #fafaf9;
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-variant-numeric: tabular-nums; /* prices & countdown timers never jitter */
+        overflow-x: hidden;
       }
 
-      ::-webkit-scrollbar {
-        display: none;
+      .font-serif, h1, h2, h3 {
+        font-optical-sizing: auto; /* Bodoni's opsz axis — display sizes get true display cut */
+        letter-spacing: -0.012em;
       }
 
-      .luxe-card {
-        background-color: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(201, 206, 216, 0.45);
-        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      ::selection {
+        background: rgba(180, 155, 103, 0.35);
+        color: var(--ink);
       }
-      .luxe-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 20px 40px -10px rgba(47, 107, 255, 0.12), 0 0 0 1px #2F6BFF;
+
+      /* Slim luxe scrollbar */
+      ::-webkit-scrollbar { width: 9px; height: 9px; }
+      ::-webkit-scrollbar-track { background: #f5f5f4; }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(#d8c49a, #b49b67);
+        border-radius: 99px;
+        border: 2px solid #f5f5f4;
+      }
+
+      html.locked { overflow: hidden; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* ---- Antigravity card (fixed: real CSS, actually applies now) ---- */
+      .antigravity-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(231, 229, 228, 0.9);
+        border-radius: 1.25rem;
+        box-shadow: 0 20px 40px -10px rgba(12, 10, 9, 0.06);
+        transition: transform 0.5s var(--ease-lux), box-shadow 0.5s var(--ease-lux);
+      }
+      .antigravity-card:hover {
+        box-shadow: 0 34px 68px -18px rgba(12, 10, 9, 0.14);
+      }
+
+      /* ---- 3D tilt system (pointer-driven, enhanced by app.js) ---- */
+      .tilt-scene { perspective: 1200px; }
+      .tilt-card {
+        transform-style: preserve-3d;
+        transition: transform 0.55s var(--ease-lux);
+        will-change: transform;
+      }
+      .tilt-card.is-live { transition: transform 0.08s linear; }
+      .tilt-layer { transform: translateZ(34px); transform-style: preserve-3d; }
+
+      .glare {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+        background: radial-gradient(
+          420px circle at var(--gx, 50%) var(--gy, 50%),
+          rgba(255, 255, 255, 0.38),
+          rgba(255, 255, 255, 0.06) 42%,
+          transparent 68%
+        );
+        mix-blend-mode: overlay;
+        border-radius: inherit;
+      }
+      .group:hover .glare { opacity: 1; }
+
+      /* ---- Reveal on scroll ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.9s var(--ease-lux), transform 0.9s var(--ease-lux);
+      }
+      .reveal.is-in { opacity: 1; transform: translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; transition: none; }
+      }
+
+      /* ---- Drawers & modal motion ----
+         (include `translate` — Tailwind v4 translate-* utilities map to the
+         native CSS translate property, not to `transform`) */
+      .sheet {
+        transition: transform 0.55s var(--ease-lux), translate 0.55s var(--ease-lux), opacity 0.4s ease;
+      }
+      .backdrop-lux {
+        transition: opacity 0.45s ease;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      /* ---- Silk interaction layer: har click soft & instant lage ---- */
+      @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+        /* buttery press feedback — button/card dabate hi soft compress */
+        :is(a, button, [role="button"]):active { scale: 0.965; transition-duration: 0.1s; transition-timing-function: ease-out; }
+        /* tap flash hataya (mobile pe click harsh lagta tha) */
+        a, button, [role="button"], input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
+        /* images soft fade-in + hover zooms premium easing pe */
+        img { transition-timing-function: var(--ease-lux); }
+        /* links/buttons ke color/background shifts bhi silk curve pe */
+        a, button, summary { transition-property: color, background-color, border-color, box-shadow, scale, transform, opacity, translate; }
+        /* focus rings soft */
+        :focus-visible { outline: 2px solid rgba(180, 155, 103, 0.55); outline-offset: 3px; border-radius: 4px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        img.img-loading { opacity: 1 !important; }
+      }
+
+      /* ---- soft media reveal: images fade in as they finish loading ---- */
+      @media (prefers-reduced-motion: no-preference) {
+        img.img-loading { opacity: 0; }
+        img.is-loaded { opacity: 1; transition: opacity 0.55s var(--ease-lux); }
+      }
+
+      /* Gold shimmer text */
+      .text-shimmer {
+        background: linear-gradient(100deg, #8a6f3f 20%, #d8c49a 40%, #b49b67 60%, #8a6f3f 80%);
+        background-size: 400px 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 4.5s linear infinite;
+      }
+
+      /* Film-grain overlay for editorial depth */
+      .grain::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* Floating badge pulse dot */
+      .pulse-dot { position: relative; }
+      .pulse-dot::before {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 999px;
+        background: rgba(180, 155, 103, 0.45);
+        animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      @keyframes ping {
+        75%, 100% { transform: scale(2.1); opacity: 0; }
+      }
+
+      /* Image skeleton while loading */
+      .img-shell { background: linear-gradient(110deg, #f0eeea 8%, #faf9f6 18%, #f0eeea 33%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+
+      button { -webkit-tap-highlight-color: transparent; }
+      :focus-visible {
+        outline: 2px solid rgba(180, 155, 103, 0.85);
+        outline-offset: 3px;
+        border-radius: 6px;
       }
     </style>
   </head>
 
-  <body class="bg-bg-tint text-text-primary antialiased min-h-screen flex flex-col selection:bg-accent-blue selection:text-white">
-    <!-- Navbar -->
-    <header class="bg-white/80 backdrop-blur-xl border-b border-border-hairline sticky top-0 z-40 transition-all">
-      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-18 py-3">
-          <!-- Left: Brand & Telemetry -->
-          <div class="flex items-center gap-3">
-            <a href="/" class="flex items-center gap-2 group">
-              <span class="text-2xl font-bold tracking-tight text-text-primary group-hover:opacity-85 transition-opacity">
-                SHELF<span class="text-accent-blue font-normal">.STORE</span>
-              </span>
-            </a>
-            <span class="text-text-disabled font-mono hidden sm:inline">/</span>
-            <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-studio-floor/70 border border-border-hairline text-xs font-semibold text-text-primary">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Architectural Collective</span>
-            </div>
-          </div>
+  <body class="min-h-screen flex flex-col bg-cream text-ink font-sans">
+    <!-- route progress bar: gold line across the top on every soft navigation -->
+    <div id="routeBar" aria-hidden="true" class="fixed top-0 left-0 h-[2.5px] z-[999] w-0 opacity-0 pointer-events-none" style="background: linear-gradient(90deg, #b49b67, #e3d3a8, #b49b67); transition: width 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease;"></div>
+    <Navbar activeNav={activeNav} />
 
-          <!-- Center: Unified Navigation Links -->
-          <div class="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-studio-floor/50 border border-border-hairline">
-            <a 
-              href="/" 
-              class={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${activeNav === 'store' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}
-            >
-              Storefront
-            </a>
-            <a 
-              href="/3d-showroom" 
-              class={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${activeNav === 'showroom' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}
-            >
-              3D Showroom (5 Chambers)
-            </a>
-            <a 
-              href="/affiliate" 
-              class={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${activeNav === 'affiliate' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}
-            >
-              Affiliate Hub
-            </a>
-            <a 
-              href="/admin" 
-              class={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${activeNav === 'admin' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}
-            >
-              Admin Studio
-            </a>
-          </div>
-
-          <!-- Right: Cart & Actions -->
-          <div class="flex items-center gap-3">
-            <a href="/3d-showroom?chamber=mirror" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-border-hairline text-xs font-semibold text-text-primary hover:border-accent-blue transition-all">
-              <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
-              <span>Virtual Try-On</span>
-            </a>
-            <button 
-              onclick="openSpatialCart()" 
-              class="flex items-center gap-2 px-4 py-2 rounded-full bg-text-primary text-white text-xs font-bold hover:bg-accent-blue transition-all shadow-md cursor-pointer"
-            >
-              <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
-              <span>Bag (1)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Mobile Pill Navigation Sub-Bar -->
-        <div class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar border-t border-border-hairline/60 pt-2">
-          <a href="/" class={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap font-semibold transition-all ${activeNav === 'store' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}>Storefront</a>
-          <a href="/3d-showroom" class={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap font-semibold transition-all ${activeNav === 'showroom' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}>3D Showroom (5 Chambers)</a>
-          <a href="/affiliate" class={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap font-semibold transition-all ${activeNav === 'affiliate' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}>Affiliate Hub</a>
-          <a href="/admin" class={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap font-semibold transition-all ${activeNav === 'admin' ? 'bg-text-primary text-white shadow-xs' : 'text-text-muted hover:text-text-primary'}`}>Admin Studio</a>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Main Content -->
     <main class="flex-1 w-full">
       <slot />
     </main>
 
-    <!-- Spatial Cart Modal Component -->
-    <SpatialCartDrawer />
+    <Footer />
 
-    <!-- Unified Footer -->
-    <footer class="bg-studio-floor/80 border-t border-border-hairline py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex flex-col gap-1 text-center md:text-left">
-            <span class="text-lg font-bold text-text-primary">SHELF.STORE</span>
-            <p class="text-xs text-text-muted">High-Editorial Architectural Fashion Collective · Connected to Supabase Cloud</p>
-          </div>
-          <div class="flex items-center gap-6 text-xs text-text-muted font-medium">
-            <a href="/" class="hover:text-text-primary transition-colors">Storefront</a>
-            <a href="/3d-showroom" class="hover:text-text-primary transition-colors">3D Showroom</a>
-            <a href="/affiliate" class="hover:text-text-primary transition-colors">Affiliate Studio</a>
-            <a href="/admin" class="hover:text-text-primary transition-colors">Master Command</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </body>
+    <!-- Floating studio hotline (WhatsApp) + back-to-top -->
+    <div class="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-2.5">
+      <button id="backToTop" aria-label="Back to top"
+              class="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-stone-200 text-stone-500 shadow-lift flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-300 hover:text-gold-dark hover:border-gold">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <a href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SHEF!%20%F0%9F%91%8B%20Need%20some%20styling%20help"
+         target="_blank" rel="noopener" aria-label="Chat with SHEF on WhatsApp"
+         class="group relative w-13 h-13 flex items-center justify-center rounded-full bg-ink text-cream shadow-lift hover:bg-gold-dark transition-colors" style="width: 52px; height: 52px;">
+        <span class="absolute inset-0 rounded-full border-2 border-gold/60 animate-ping opacity-30 group-hover:opacity-0"></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.2.2-.4.1a6.7 6.7 0 0 1-3.4-3c-.3-.4-.2-.6 0-.8l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.4a11.6 11.6 0 0 0 4.6 4.1c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>
+      </a>
+    </div>
+
+    <!-- Global interactive layer: cart, wishlist, quick view, search, toasts -->
+    <Overlays />
+
+    <!-- Client behaviour (vanilla JS, framework-free) -->
+    <script src="/js/app.js" defer></script>
+
+    <script is:inline>
+      document.getElementById('footer-year')?.append(new Date().getFullYear());
+      // Back-to-top + ⌘K search
+      (function () {
+        const b = document.getElementById('backToTop');
+        if (b) {
+          addEventListener('scroll', () => {
+            const on = scrollY > 600;
+            b.classList.toggle('opacity-0', !on);
+            b.classList.toggle('pointer-events-none', !on);
+            b.classList.toggle('translate-y-2', !on);
+          }, { passive: true });
+          b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+        addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            document.querySelector('[data-open-search]')?.click();
+          }
+        });
+      })();
+    </script>
+  
+<script is:inline>
+  (() => {
+    if (window.__routeBarBound) return;
+    window.__routeBarBound = true;
+    let t1;
+    document.addEventListener('astro:before-preparation', () => {
+      const b = document.getElementById('routeBar');
+      if (!b) return;
+      clearTimeout(t1);
+      b.style.opacity = '1'; b.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = '72%'; }));
+    });
+    document.addEventListener('astro:page-load', () => {
+      const b = document.getElementById('routeBar');
+      if (!b) return;
+      b.style.width = '100%';
+      t1 = setTimeout(() => { b.style.opacity = '0'; b.style.width = '0'; }, 380);
+    });
+  })();
+</script>
+</body>
 </html>

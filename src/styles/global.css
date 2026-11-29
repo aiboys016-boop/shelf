@@ -1,0 +1,109 @@
+/* ============================================================
+ * SHEF. — Design tokens (Tailwind v4, CSS-first config)
+ * Self-hosted: no CDN dependency, no runtime config script.
+ * ========================================================== */
+@import "tailwindcss";
+
+@theme {
+  /* Antigravity palette */
+  --color-cream: #fafaf9;
+  --color-ink: #0c0a09;
+  --color-gold: #b49b67;
+  --color-gold-light: #d8c49a;
+  --color-gold-dark: #8a6f3f;
+
+  /* 3D Showroom chamber tokens (ported from master spec, brand-adjusted to SHEF gold) */
+  --color-bg-tint: #faf7f0;
+  --color-studio-floor: #f3ede3;
+  --color-text-primary: #111111;
+  --color-text-muted: #6b7280;
+  --color-text-disabled: #9ca3af;
+  --color-primary: #111111;
+  --color-accent-blue: #8a6f3f; /* blueprint's accent-blue → SHEF gold-dark */
+  --color-border-hairline: rgb(190 182 168 / 0.45);
+  --color-glow-pedestal: #b49b67;
+  --color-pedestal-light: #d8c49a;
+  --color-surface-dim: #e9e2d5;
+  --color-surface-white: #ffffff;
+
+  /* Material-style semantic tokens used by chamber UIs (were dead classes in the source repo — defined here so buttons/badges render properly) */
+  --color-secondary: #b49b67;
+  --color-secondary-fixed: #f0e8d6;
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary-fixed-variant: #8a6f3f;
+  --color-surface: #ffffff;
+  --color-on-surface: #111111;
+  --color-on-surface-variant: #6b7280;
+  --color-surface-container-low: #faf7f0;
+  --color-surface-container: #f6f1e7;
+  --color-surface-container-high: #efe8da;
+  --color-surface-container-highest: #e9e2d5;
+  --color-dunes-slate: #78716c;
+
+  /* Typography — Bodoni Moda for atelier-grade display (DRAPE aesthetic) */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Elevations */
+  --shadow-float: 0 20px 40px -10px rgb(12 10 9 / 0.08);
+  --shadow-lift: 0 30px 60px -15px rgb(12 10 9 / 0.15);
+  --shadow-glow-gold: 0 10px 40px -8px rgb(180 155 103 / 0.45);
+  --shadow-drawer: -30px 0 80px -20px rgb(12 10 9 / 0.25);
+
+  /* Motion */
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-floaty: floaty 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+}
+
+/* Keyframes also referenced from inline JS-driven styles */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3D Showroom chamber utilities */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.bg-radial-gradient { background-image: radial-gradient(var(--tw-gradient-stops)); }
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* Material Symbols Outlined — self-hosted 34KB subset (39 PUA codepoints used by chamber UI).
+   Icons are written as &#xXXXX; entities in markup; ligature rendering is NOT used. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url('/fonts/material-symbols-subset.woff2') format('woff2');
+}
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  -webkit-font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

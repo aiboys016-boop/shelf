@@ -5,9 +5,9 @@
 <div class="relative w-full min-h-[85vh] overflow-hidden select-none flex flex-col justify-between rounded-3xl bg-studio-floor/40 border border-border-hairline shadow-2xl">
   <!-- Viewport Background Canvas -->
   <div class="absolute inset-0 z-0">
-    <img 
+    <img loading="lazy" decoding="async" 
       id="sareeStageCanvas"
-      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFpbUe7jafTVMYwuuygmCEZVBEF42e4438L5jAS3MCb-75-IVLq16wR9s7C-9M5RUw-D5hHp6QfKUMroGlASYlxycirLwM5vlIY0kZZBFrEeTn2d1Lfx1kyBrFGRb4EvbsDxs_yl1_Iwnnsmo7nR_CGBMznCetjlKNCQ6KrFnctd0S3WiEsXfegCyrxLKm4DlZt1mzvEWfs_1gA71i1iYFPdm9J1-2ueGhQDEvKti2cappjSKFKWr_Ng"
+      src="/showroom/img/31.jpg"
       alt="Architectural suspended circular halo rail displaying couture draped sarees"
       class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]"
     />
@@ -35,7 +35,7 @@
       <!-- Live Ambience Pill -->
       <div class="pointer-events-auto flex items-center gap-2">
         <button id="sareeAudioBtn" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline text-text-primary hover:text-accent-blue transition-all cursor-pointer">
-          <span class="material-symbols-outlined text-[16px] text-accent-blue">graphic_eq</span>
+          <span class="material-symbols-outlined text-[16px] text-accent-blue">&#xe1b8;</span>
           <span class="text-xs font-medium">Binaural Temple Resonance</span>
           <span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>
         </button>
@@ -111,7 +111,7 @@
         </p>
       </div>
       <button onclick="toggleSareeDrawer()" aria-label="close inspection drawer" class="w-7 h-7 rounded-full bg-surface-dim flex items-center justify-center text-text-primary hover:bg-text-primary hover:text-white transition-all cursor-pointer">
-        <span class="material-symbols-outlined text-[16px]">close</span>
+        <span class="material-symbols-outlined text-[16px]">&#xe5cd;</span>
       </button>
     </div>
 
@@ -143,12 +143,12 @@
 
     <!-- Actions -->
     <div class="flex flex-col gap-2 pt-2">
-      <button onclick="window.location.href='/3d-showroom?chamber=mirror-hall'" class="w-full py-3 px-4 rounded-full bg-text-primary hover:bg-accent-blue text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+      <button onclick="window.location.href='/showroom?chamber=mirror-hall'" class="w-full py-3 px-4 rounded-full bg-text-primary hover:bg-accent-blue text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
         <span>Try on Mannequin in Mirror Hall</span>
-        <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+        <span class="material-symbols-outlined text-[16px]">&#xf8ce;</span>
       </button>
-      <button onclick="openSpatialCart('Champagne Crystal Mermaid Saree', 18499, 'https://lh3.googleusercontent.com/aida-public/AB6AXuDx_WdUmuF9Xiu8lc6PKpBy9LYMsieUlTYS5nBMrULS780wKNFyRNYp2GVWzyf42oZoVYpxRdTXvceDVFMSljad27IUPpBizvvNZW534A3Q8NU9bLfbAx2RckNfXdyjw2KOe9t9p0sfbSRvnq2JsEe_Y2JL5-lQztczao695NZJsV1AF8_CyuZI5c522Ny2t4hCQEgDmTjkozB0RGCgubctNbOkGVVqLk9yAVffi2oWkOxQJ5gqOiM46k0hpbvhwUeKZ54')" class="w-full py-3 px-4 rounded-full bg-white hover:bg-studio-floor text-text-primary border border-border-hairline font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+      <button onclick="openSpatialCart('Champagne Crystal Mermaid Saree', 18499, '/showroom/img/35.jpg')" class="w-full py-3 px-4 rounded-full bg-white hover:bg-studio-floor text-text-primary border border-border-hairline font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">&#xf1cc;</span>
         <span>Add to Bag — Direct COD</span>
       </button>
     </div>

@@ -1,0 +1,28 @@
+---
+/**
+ * 404.astro — Branded dead-end. A real store never shows a naked error.
+ */
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found — SHEF." activeNav="" description="This corner of the atelier doesn't exist — walk back to the collections.">
+  <main class="flex-1 flex items-center justify-center px-6 py-24 relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-[26rem] h-[26rem] rounded-full bg-gold/10 blur-[120px] pointer-events-none"></div>
+    <div class="absolute -bottom-28 -left-20 w-[22rem] h-[22rem] rounded-full bg-gold/10 blur-[110px] pointer-events-none"></div>
+
+    <div class="relative z-10 text-center max-w-lg">
+      <span class="text-[10px] uppercase tracking-[0.34em] text-gold-dark font-semibold">Lost in the atelier</span>
+      <h1 class="font-serif text-[88px] md:text-[128px] leading-none mt-4 text-ink">4<span class="text-gold">0</span>4</h1>
+      <p class="font-serif text-xl md:text-2xl text-stone-600 mt-2">Ye page vault mein nahi mila.</p>
+      <p class="text-stone-500 text-sm font-light mt-3 leading-relaxed">
+        Link purana ho sakta hai ya piece sold-out ho gaya. Collections abhi bhi bhari padi hain —
+        wapas chalo, kuch accha milega.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <a href="/" class="px-7 py-3.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark transition-colors shadow-float">Back to Store</a>
+        <a href="/deals" class="px-7 py-3.5 rounded-full border border-stone-300 text-[10px] uppercase tracking-[0.22em] font-semibold text-ink hover:border-gold hover:text-gold-dark transition-colors">⚡ Deals Vault</a>
+        <a href="/resell" class="px-7 py-3.5 rounded-full border border-stone-300 text-[10px] uppercase tracking-[0.22em] font-semibold text-ink hover:border-gold hover:text-gold-dark transition-colors">💼 Resell Studio</a>
+      </div>
+    </div>
+  </main>
+</Layout>

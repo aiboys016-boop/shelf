@@ -1,0 +1,471 @@
+---
+/**
+ * /checkout — Real checkout flow (address → review → WhatsApp COD).
+ * Reads the shared localStorage cart, renders the order summary client-side,
+ * validates the address form, then hands a pre-filled order message to
+ * WhatsApp and shows an animated success state. No backend needed.
+ */
+import Layout from '../layouts/Layout.astro';
+import { getAllProducts } from '../services/catalog.js';
+
+const products = await getAllProducts();
+const catalogJSON = JSON.stringify(
+  products.map((q) => ({
+    id: q.id, title: q.title, category: q.category, price: q.price, mrp: q.mrp,
+    discount: q.discount, rating: q.rating, reviewsCount: q.reviewsCount,
+    image: q.image, affiliateUrl: q.affiliateUrl, meeshoCode: q.meeshoCode,
+  }))
+).replace(/</g, '\\u003c');
+
+const STATES = ['Andhra Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Gujarat','Haryana','Himachal Pradesh','Jammu & Kashmir','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Odisha','Punjab','Rajasthan','Tamil Nadu','Telangana','Uttar Pradesh','Uttarakhand','West Bengal'];
+---
+
+<Layout title="Checkout — SHEF." activeNav="store" description="Secure COD checkout — SHEF curated couture.">
+  <section id="checkoutRoot" class="max-w-6xl mx-auto px-6 lg:px-8 py-10">
+    <!-- Steps -->
+    <ol class="flex items-center justify-center gap-3 sm:gap-6 mb-12 text-[10px] uppercase tracking-[0.22em] font-semibold">
+      <li class="flex items-center gap-2 text-stone-400"><span class="w-6 h-6 rounded-full bg-stone-200 text-stone-500 flex items-center justify-center text-[10px]">1</span> Bag</li>
+      <li class="w-8 sm:w-14 h-px bg-stone-300"></li>
+      <li class="flex items-center gap-2 text-ink"><span class="w-6 h-6 rounded-full bg-ink text-cream flex items-center justify-center text-[10px]">2</span> Address</li>
+      <li class="w-8 sm:w-14 h-px bg-stone-300"></li>
+      <li class="flex items-center gap-2 text-stone-400"><span class="w-6 h-6 rounded-full bg-stone-200 text-stone-500 flex items-center justify-center text-[10px]">3</span> Confirm</li>
+    </ol>
+
+    <!-- Empty bag state -->
+    <div id="coEmpty" class="hidden text-center py-20">
+      <p class="font-serif text-3xl text-ink">Your bag is empty</p>
+      <p class="text-sm text-stone-400 mt-3">Add pieces from the edit before checking out.</p>
+      <a href="/#shop" class="inline-block mt-7 px-8 py-4 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark transition-colors">Back to the Edit</a>
+    </div>
+
+    <div id="coMain" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- ================= Address form ================= -->
+      <form id="coForm" class="lg:col-span-7 antigravity-card p-7 md:p-9 space-y-5" novalidate>
+        <h1 class="font-serif text-2xl md:text-3xl text-ink">Delivery Address</h1>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Full Name *</span>
+            <input name="name" required minlength="3" placeholder="Aarav Sharma"
+                   class="mt-1.5 w-full px-4 py-3.5 rounded-xl border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors" />
+          </label>
+          <label class="block">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Phone (WhatsApp) *</span>
+            <input name="phone" required pattern="[6-9]\d{9}" inputmode="numeric" maxlength="10" placeholder="9876543210"
+                   class="mt-1.5 w-full px-4 py-3.5 rounded-xl border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors" />
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Full Address *</span>
+          <textarea name="address" required minlength="10" rows="2" placeholder="House no, street, area, landmark"
+                    class="mt-1.5 w-full px-4 py-3.5 rounded-xl border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+        </label>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <label class="block">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">City *</span>
+            <input name="city" required placeholder="Saharanpur"
+                   class="mt-1.5 w-full px-4 py-3.5 rounded-xl border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors" />
+          </label>
+          <label class="block">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">State *</span>
+            <select name="state" required class="mt-1.5 w-full px-3.5 py-3.5 rounded-xl border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors">
+              {STATES.map((s) => <option value={s} selected={s === 'Uttar Pradesh'}>{s}</option>)}
+            </select>
+          </label>
+          <label class="block col-span-2 sm:col-span-1">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Pincode *</span>
+            <input name="pincode" required pattern="\d{6}" inputmode="numeric" maxlength="6" placeholder="247001"
+                   class="mt-1.5 w-full px-4 py-3.5 rounded-xl border border-stone-300 bg-white text-base md:text-sm focus:outline-none focus:border-gold transition-colors" />
+          </label>
+        </div>
+
+        <!-- Payment: COD only -->
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold mb-2.5">Payment Method</p>
+          <div class="flex items-center gap-3 rounded-xl border-2 border-emerald-500/60 bg-emerald-50/60 px-4 py-3.5">
+            <span class="w-4 h-4 rounded-full border-[5px] border-emerald-600 bg-white"></span>
+            <div>
+              <p class="text-sm font-semibold text-ink">Cash on Delivery</p>
+              <p class="text-[11px] text-stone-500">Pay when your order arrives · UPI accepted at doorstep</p>
+            </div>
+            <span class="ml-auto text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Most loved</span>
+          </div>
+        </div>
+
+        <!-- Delivery concierge — Bespoke transit options -->
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold mb-2.5">Delivery Concierge</p>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 rounded-xl border border-stone-300 px-4 py-3.5 cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition-colors">
+              <input type="radio" name="delivery" value="standard" checked class="accent-gold w-4 h-4" />
+              <div class="flex-1">
+                <p class="text-sm font-semibold text-ink">Standard Atelier Courier</p>
+                <p class="text-[11px] text-stone-500">5–7 days · tracked door delivery</p>
+              </div>
+              <span id="stdPrice" class="text-sm font-semibold text-ink">—</span>
+            </label>
+            <label class="flex items-center gap-3 rounded-xl border border-stone-300 px-4 py-3.5 cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5 transition-colors">
+              <input type="radio" name="delivery" value="express" class="accent-gold w-4 h-4" />
+              <div class="flex-1">
+                <p class="text-sm font-semibold text-ink">Express Atelier Jet ✨</p>
+                <p class="text-[11px] text-stone-500">2–3 days · arrives wrinkle-free, priority dispatch</p>
+              </div>
+              <span class="text-sm font-semibold text-gold-dark">+ ₹99</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="coError" class="hidden text-xs text-red-500 font-medium"></p>
+
+        <button type="submit" class="w-full py-4.5 h-[54px] rounded-full bg-ink text-cream text-[11px] uppercase tracking-[0.24em] font-semibold hover:bg-gold-dark hover:shadow-glow-gold transition-all duration-300 flex items-center justify-center gap-2">
+          Review & Place COD Order
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <p class="text-center text-[11px] text-stone-400">You'll confirm once on WhatsApp — takes 10 seconds.</p>
+      </form>
+
+      <!-- ================= Order summary ================= -->
+      <aside class="lg:col-span-5">
+        <div class="antigravity-card p-7 sticky top-32">
+          <h2 class="font-serif text-xl text-ink mb-5">Order Summary</h2>
+          <div id="coItems" class="space-y-4 max-h-[300px] overflow-y-auto no-scrollbar pr-1"></div>
+
+          <!-- Coupons -->
+          <div class="mt-5">
+            <div class="flex gap-2">
+              <input id="coCoupon" placeholder="Coupon — try SHEF10"
+                     class="flex-1 min-w-0 px-4 py-3 rounded-full border border-stone-300 bg-white text-base md:text-sm text-ink placeholder:text-stone-400 uppercase tracking-wider focus:outline-none focus:border-gold transition-colors" />
+              <button type="button" id="coCouponBtn"
+                      class="shrink-0 px-6 py-3 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-gold-dark transition-colors">Apply</button>
+            </div>
+            <p id="coCouponMsg" class="hidden text-[11px] mt-2 px-1"></p>
+          </div>
+
+          <div class="border-t border-stone-200 mt-5 pt-4 space-y-2 text-sm">
+            <div id="coDiscRow" class="hidden justify-between text-stone-500"><span id="coDiscLabel">Coupon</span><span id="coDisc" class="text-emerald-600 font-semibold"></span></div>
+            <div class="flex justify-between text-stone-500"><span>Subtotal</span><span id="coSub" class="text-ink font-medium"></span></div>
+            <div class="flex justify-between text-stone-500"><span>You save vs MRP</span><span id="coSave" class="text-emerald-600 font-semibold"></span></div>
+            <div class="flex justify-between text-stone-500"><span>Shipping</span><span id="coShip" class="text-ink font-medium"></span></div>
+            <div class="flex justify-between items-baseline pt-2 border-t border-stone-200">
+              <span class="text-ink font-semibold">Total</span>
+              <span id="coTotal" class="font-serif text-2xl font-semibold text-ink"></span>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center gap-2.5 text-[11px] text-stone-500 bg-stone-50 border border-stone-200/70 rounded-xl px-4 py-3">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B49B67" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/></svg>
+            100% purchase protection · 7-day easy exchange
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ================= Success state ================= -->
+    <div id="coSuccess" class="hidden text-center py-16 max-w-lg mx-auto">
+      <div class="w-20 h-20 mx-auto rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 class="font-serif text-3xl md:text-4xl text-ink mt-6">Order placed, <em class="text-gold-dark not-italic">shukriya!</em></h2>
+      <p class="text-sm text-stone-500 mt-3 leading-relaxed">
+        Your order <b id="coOrderId" class="text-ink font-mono"></b> is confirmed via WhatsApp.
+        Our stylist pings you within 30 minutes to confirm dispatch.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="certBtn" class="px-8 py-4 rounded-full bg-gold text-ink text-[10px] uppercase tracking-[0.22em] font-bold hover:bg-gold-light hover:shadow-glow-gold transition-all flex items-center justify-center gap-2">
+          <span class="text-sm">✦</span> Certificate of Authenticity
+        </button>
+        <a id="coTrackLink" href="/track" class="px-8 py-4 rounded-full border border-gold text-gold-dark text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold/10 transition-colors">📦 Track Order</a>
+        <a href="/#shop" class="px-8 py-4 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark transition-colors">Continue Shopping</a>
+        <a href="/" class="px-8 py-4 rounded-full border border-stone-300 text-ink text-[10px] uppercase tracking-[0.22em] font-semibold hover:border-gold transition-colors">Back Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Certificate of Authenticity modal ================= -->
+  <div id="certModal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4">
+    <div class="absolute inset-0 bg-ink/70 backdrop-blur-sm" data-cert-close></div>
+    <div class="relative bg-[#faf6ee] text-ink max-w-lg w-full rounded-2xl shadow-lift max-h-[90vh] overflow-y-auto">
+      <div class="m-2.5 border border-gold/50 rounded-xl px-7 py-9 relative">
+        <div class="absolute top-4 left-4 w-6 h-6 border-t border-l border-gold/60"></div>
+        <div class="absolute top-4 right-4 w-6 h-6 border-t border-r border-gold/60"></div>
+        <div class="absolute bottom-4 left-4 w-6 h-6 border-b border-l border-gold/60"></div>
+        <div class="absolute bottom-4 right-4 w-6 h-6 border-b border-r border-gold/60"></div>
+
+        <div class="text-center">
+          <p class="font-serif text-xl tracking-[0.3em]">SHEF<span class="text-gold">.</span></p>
+          <p class="text-[8px] uppercase tracking-[0.4em] text-stone-500 mt-1">Atelier &amp; Provenance</p>
+          <div class="w-14 h-px bg-gold/60 mx-auto my-5"></div>
+          <h3 class="font-serif text-2xl md:text-[27px] text-ink leading-tight">Certificate of<br/>Authenticity</h3>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-stone-500 mt-3">This certifies that the pieces below are genuine<br/>SHEF-verified drops at the season's lowest price</p>
+        </div>
+
+        <div id="certItems" class="mt-7 space-y-2.5 text-sm"></div>
+
+        <div class="mt-7 pt-5 border-t border-gold/30 grid grid-cols-2 gap-3 text-[11px] text-stone-600">
+          <div><span class="uppercase tracking-[0.18em] text-[9px] text-stone-400 block">Order Serial</span><span id="certSerial" class="font-mono text-ink text-[12px]"></span></div>
+          <div class="text-right"><span class="uppercase tracking-[0.18em] text-[9px] text-stone-400 block">Issued</span><span id="certDate" class="text-ink text-[12px]"></span></div>
+        </div>
+
+        <div class="mt-7 flex items-end justify-between">
+          <div>
+            <p class="font-serif italic text-lg text-gold-dark">The SHEF Atelier</p>
+            <p class="text-[9px] uppercase tracking-[0.2em] text-stone-400 mt-1">Quality-checked · 7-day exchange assured</p>
+          </div>
+          <div class="w-16 h-16 rounded-full border-2 border-gold/70 flex items-center justify-center relative">
+            <span class="absolute inset-1 rounded-full border border-gold/40"></span>
+            <span class="text-gold text-2xl">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 px-7 pb-7">
+        <button id="certPrint" class="flex-1 py-3.5 rounded-full bg-ink text-cream text-[10px] uppercase tracking-[0.22em] font-semibold hover:bg-gold-dark transition-colors">Download / Print</button>
+        <button data-cert-close class="px-6 py-3.5 rounded-full border border-stone-300 text-[10px] uppercase tracking-[0.22em] font-semibold text-ink hover:border-gold transition-colors">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="catalog-data" type="application/json" set:html={catalogJSON}></script>
+  <script is:inline>
+    window.__SHELF_PRODUCTS__ = JSON.parse(document.getElementById('catalog-data').textContent);
+
+    (function checkout() {
+      const WHATSAPP = '916486771356';
+      const SB_URL = 'https://fniiiqowbvzcqaqbyjlb.supabase.co';
+      const SB_KEY = 'sb_publishable_mO6eijXzG97m-I0bSBroPA_EhGXkINZ';
+
+      // ── Certificate modal ──
+      const certModal = document.getElementById('certModal');
+      document.getElementById('certBtn')?.addEventListener('click', () => {
+        document.getElementById('certItems').innerHTML = certLines.map((l) =>
+          `<div class="flex justify-between items-baseline gap-3">
+            <span class="text-stone-700">${l.title}${l.size ? ` <span class="text-stone-400">· ${l.size}</span>` : ''} <span class="text-stone-400">× ${l.qty}</span></span>
+            <span class="text-ink font-medium whitespace-nowrap">₹${Math.round(l.total).toLocaleString('en-IN')}</span>
+          </div>
+          <div class="text-[10px] text-stone-400 -mt-1.5">Atelier code ${l.code}</div>`
+        ).join('');
+        certModal.classList.remove('hidden');
+        certModal.classList.add('flex');
+      });
+      certModal?.querySelectorAll('[data-cert-close]').forEach((el) =>
+        el.addEventListener('click', () => { certModal.classList.add('hidden'); certModal.classList.remove('flex'); })
+      );
+      document.getElementById('certPrint')?.addEventListener('click', () => {
+        const serial = document.getElementById('certSerial').textContent;
+        const date = document.getElementById('certDate').textContent;
+        const rows = certLines.map((l) =>
+          `<tr><td style="padding:8px 0;border-bottom:1px solid #e6dcc4;color:#3f3a33">${l.title}${l.size ? ` · ${l.size}` : ''} × ${l.qty}<div style="font-size:11px;color:#9a938a">Atelier code ${l.code}</div></td>
+           <td style="padding:8px 0;border-bottom:1px solid #e6dcc4;text-align:right;font-weight:600">₹${Math.round(l.total).toLocaleString('en-IN')}</td></tr>`).join('');
+        const w = window.open('', '_blank', 'width=720,height=960');
+        w.document.write(`<!doctype html><html><head><title>SHEF. Certificate — ${serial}</title></head>
+          <body style="margin:0;background:#faf6ee;font-family:Georgia,serif;display:flex;justify-content:center;padding:48px 24px">
+          <div style="max-width:560px;width:100%;border:2px solid #b49b67;padding:52px 44px;position:relative;background:#fffdf8">
+            <div style="text-align:center">
+              <p style="font-size:22px;letter-spacing:8px;margin:0">SHEF<span style="color:#b49b67">.</span></p>
+              <p style="font-size:9px;letter-spacing:5px;color:#8a8175;text-transform:uppercase;margin:6px 0 0">Atelier &amp; Provenance</p>
+              <div style="width:56px;height:1px;background:#b49b67;margin:22px auto"></div>
+              <h1 style="font-size:30px;font-weight:400;margin:0;line-height:1.3">Certificate of<br/>Authenticity</h1>
+              <p style="font-size:10px;letter-spacing:3px;color:#8a8175;text-transform:uppercase;margin-top:14px;line-height:1.8">This certifies that the pieces below are genuine<br/>SHEF-verified drops at the season's lowest price</p>
+            </div>
+            <table style="width:100%;border-collapse:collapse;margin-top:30px;font-size:14px">${rows}</table>
+            <div style="display:flex;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:1px solid #e6dcc4;font-size:12px;color:#6f675c">
+              <div><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#9a938a;display:block">Order Serial</span><span style="font-family:monospace">${serial}</span></div>
+              <div style="text-align:right"><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#9a938a;display:block">Issued</span>${date}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px">
+              <div><p style="font-style:italic;font-size:19px;color:#8a6f3c;margin:0">The SHEF Atelier</p>
+                <p style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#9a938a;margin:6px 0 0">Quality-checked · 7-day exchange assured</p></div>
+              <div style="width:64px;height:64px;border-radius:50%;border:2px solid #b49b67;display:flex;align-items:center;justify-content:center;font-size:24px;color:#b49b67">✦</div>
+            </div>
+          </div></body></html>`);
+        w.document.close();
+        w.focus();
+        w.print();
+      });
+
+      const FREE_ABOVE = 499, SHIP_FEE = 49;
+      const byId = new Map(window.__SHELF_PRODUCTS__.map((p) => [String(p.id), p]));
+      const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
+      const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      let certLines = [];
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem('shef_cart_v1') || '[]'); } catch {}
+      // Drop lines whose product is no longer in the registry (defensive)
+      cart = cart.filter((l) => byId.has(String(l.id)));
+
+      const main = document.getElementById('coMain');
+      const empty = document.getElementById('coEmpty');
+
+      if (!cart.length) {
+        main.style.display = 'none';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      // Summary
+      let sub = 0, mrp = 0;
+      document.getElementById('coItems').innerHTML = cart.map((l) => {
+        const p = byId.get(String(l.id));
+        if (!p) return '';
+        sub += p.price * l.qty;
+        mrp += (p.mrp || p.price) * l.qty;
+        return `<div class="flex gap-3.5">
+          <div class="w-14 h-16 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200/60">
+            <img src="${esc(p.image)}" alt="" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=window.__SHELF_FALLBACK__" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[13px] font-medium text-ink truncate">${esc(p.title)}</p>
+            <p class="text-[11px] text-stone-400">${l.size ? `Size ${l.size} · ` : ''}Qty ${l.qty}</p>
+          </div>
+          <span class="text-[13px] font-semibold text-ink">${money(p.price * l.qty)}</span>
+        </div>`;
+      }).join('');
+
+      const ship = sub >= FREE_ABOVE ? 0 : SHIP_FEE;
+      const SHIP_MODES = {
+        standard: { label: 'Standard Atelier Courier (5–7 days)', extra: 0 },
+        express: { label: 'Express Atelier Jet (2–3 days)', extra: 99 },
+      };
+      let mode = 'standard';
+
+      // ── Coupons ──
+      const COUPONS = {
+        SHEF10: { kind: 'pct', value: 10, cap: 200, min: 0, label: '10% off (up to ₹200)' },
+        SHEF20: { kind: 'pct', value: 20, cap: 400, min: 1499, label: '20% off (up to ₹400), min ₹1499' },
+        WELCOME50: { kind: 'flat', value: 50, min: 499, label: '₹50 off, min ₹499' },
+      };
+      let appliedCoupon = null;
+      let discountRs = 0;
+
+      const shipTotal = () => ship + SHIP_MODES[mode].extra;
+      const grandTotal = () => Math.max(0, sub - discountRs) + shipTotal();
+      const paintTotals = () => {
+        document.getElementById('coShip').textContent = shipTotal() === 0 ? 'FREE' : money(shipTotal());
+        document.getElementById('coTotal').textContent = money(grandTotal());
+        const row = document.getElementById('coDiscRow');
+        row.classList.toggle('hidden', !appliedCoupon);
+        row.classList.toggle('flex', !!appliedCoupon);
+        if (appliedCoupon) {
+          document.getElementById('coDiscLabel').textContent = `Coupon ${appliedCoupon}`;
+          document.getElementById('coDisc').textContent = `− ${money(discountRs)}`;
+        }
+      };
+
+      document.getElementById('coCouponBtn').addEventListener('click', () => {
+        const code = document.getElementById('coCoupon').value.trim().toUpperCase();
+        const msg = document.getElementById('coCouponMsg');
+        msg.classList.remove('hidden');
+        const c = COUPONS[code];
+        if (!c) {
+          appliedCoupon = null; discountRs = 0; paintTotals();
+          msg.textContent = 'Invalid coupon — try SHEF10 ✨';
+          msg.className = 'text-[11px] mt-2 px-1 text-red-500 font-medium';
+          return;
+        }
+        if (sub < c.min) {
+          appliedCoupon = null; discountRs = 0; paintTotals();
+          msg.textContent = `${code} needs minimum order ${money(c.min)}.`;
+          msg.className = 'text-[11px] mt-2 px-1 text-red-500 font-medium';
+          return;
+        }
+        appliedCoupon = code;
+        discountRs = c.kind === 'pct' ? Math.min(Math.round(sub * c.value / 100), c.cap) : Math.min(c.value, sub);
+        paintTotals();
+        msg.textContent = `✓ ${code} applied — ${c.label}. You save extra ${money(discountRs)}!`;
+        msg.className = 'text-[11px] mt-2 px-1 text-emerald-600 font-medium';
+      });
+
+      document.getElementById('coSub').textContent = money(sub);
+      document.getElementById('coSave').textContent = `− ${money(Math.max(mrp - sub, 0))}`;
+      document.getElementById('stdPrice').textContent = ship === 0 ? 'FREE' : money(ship);
+      paintTotals();
+      document.querySelectorAll('input[name="delivery"]').forEach((r) =>
+        r.addEventListener('change', () => { mode = r.value; paintTotals(); })
+      );
+
+      // Submit → WhatsApp order + success
+      document.getElementById('coForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const err = document.getElementById('coError');
+        if (!f.checkValidity()) {
+          err.textContent = 'Please fill all fields correctly (10-digit phone, 6-digit pincode).';
+          err.classList.remove('hidden');
+          f.reportValidity();
+          return;
+        }
+        err.classList.add('hidden');
+        const d = Object.fromEntries(new FormData(f).entries());
+        const orderId = 'SHF-' + Date.now().toString(36).toUpperCase().slice(-8);
+
+        // ── AUTO-LOG: push order lines to Supabase (best-effort, never blocks COD) ──
+        (async () => {
+          try {
+            const rows = cart.map((l, i) => {
+              const p = byId.get(String(l.id));
+              return {
+                id: `${orderId}-${String(i + 1).padStart(2, '0')}`,
+                product_id: String(l.id),
+                product_title: `${p ? p.title : l.id}${l.size ? ` (Size ${l.size})` : ''} ×${l.qty}`,
+                customer_name: d.name,
+                customer_phone: d.phone,
+                address: `${d.address}, ${d.city}, ${d.state} — ${d.pincode}`,
+                status: 'placed',
+              };
+            });
+            await Promise.race([
+              fetch(`${SB_URL}/rest/v1/orders`, {
+                method: 'POST',
+                headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+                body: JSON.stringify(rows),
+                keepalive: true,
+              }),
+              new Promise((_, rej) => setTimeout(rej, 1400)),
+            ]);
+            window.__CO_ORDER_LOGGED = orderId;
+          } catch { /* WA copy of the order always goes out anyway */ }
+        })();
+
+        const lines = cart.map((l, i) => {
+          const p = byId.get(String(l.id));
+          return `${i + 1}. ${p.title}${l.size ? ` (Size ${l.size})` : ''} × ${l.qty} — ${money(p.price * l.qty)} [${p.meeshoCode}]`;
+        });
+        const msg = [
+          `Hi SHEF! ✨ New COD order — ${orderId}`, '',
+          ...lines, '',
+          `Subtotal: ${money(sub)}`,
+          ...(appliedCoupon ? [`Coupon ${appliedCoupon}: − ${money(discountRs)}`] : []),
+          `Delivery: ${SHIP_MODES[mode].label} — ${shipTotal() === 0 ? 'FREE' : money(shipTotal())}`,
+          `Total: ${money(grandTotal())}`, '',
+          `Name: ${d.name}`,
+          `Phone: ${d.phone}`,
+          `Address: ${d.address}, ${d.city}, ${d.state} — ${d.pincode}`,
+        ].join('\n');
+
+        window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+
+        // Keep a copy for the certificate before clearing
+        certLines = cart.map((l) => {
+          const p = byId.get(String(l.id));
+          return p ? { title: p.title, size: l.size, qty: l.qty, total: p.price * l.qty, code: p.meeshoCode } : null;
+        }).filter(Boolean);
+
+        // Success state
+        window.SHELF?.clearCart();
+        document.getElementById('coOrderId').textContent = orderId;
+        const tl = document.getElementById('coTrackLink');
+        if (tl) tl.href = `/track?phone=${encodeURIComponent(d.phone)}`;
+        main.style.display = 'none';
+        document.querySelector('#checkoutRoot ol').style.display = 'none';
+        document.getElementById('coSuccess').classList.remove('hidden');
+        scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Pre-fill certificate atoms
+        document.getElementById('certSerial').textContent = orderId;
+        document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      });
+    })();
+  </script>
+</Layout>

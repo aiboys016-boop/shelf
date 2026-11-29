@@ -1,63 +1,61 @@
 ---
-// affiliate.astro - SHELF.STORE Creator & Affiliate Revenue Suite
 import Layout from '../layouts/Layout.astro';
 import { getAllProducts } from '../services/catalog.js';
 
 const products = await getAllProducts();
 
 function money(v) {
-  return `₹${Number(v || 0).toLocaleString('en-IN')}`;
+  return `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
 }
 
-const PLATFORMS = ['All Drops', 'Meesho Wholesale', 'Wishlink Direct', '3D Showrooms', 'Exclusive Reels'];
 ---
 
-<Layout title="Earn With SHELF.STORE — Creator Affiliate & Wishlink Hub" activeNav="affiliate">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- Creator Earnings Banner -->
-    <section class="luxe-card p-8 md:p-12 mb-12 rounded-3xl bg-white/95">
+<Layout title="Earn With SHEF. — Creator Affiliate & Wishlink Hub" activeNav="affiliate">
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <!-- Creator Earnings Banner (Fluffy Glassmorphic Dashboard Card) -->
+    <section class="antigravity-card p-8 md:p-12 mb-12 bg-gradient-to-br from-white/90 via-stone-50/80 to-white/95">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div>
-          <div class="inline-flex items-center gap-2 bg-accent-blue/10 border border-accent-blue/30 px-3.5 py-1 rounded-full mb-3">
-            <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
-            <span class="text-[11px] uppercase tracking-widest font-bold text-accent-blue">
+          <div class="inline-flex items-center gap-2 bg-gold/10 border border-gold/30 px-3 py-1 rounded-full mb-3">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-gold-dark">
               CREATOR REVENUE SUITE
             </span>
           </div>
-          <h1 class="text-3xl md:text-5xl font-bold text-text-primary leading-tight">
-            Earn with <span class="text-accent-blue">SHELF.STORE</span>
+          <h1 class="font-serif text-3xl md:text-5xl font-normal text-stone-950 leading-tight">
+            Earn with <span class="italic font-serif text-gold-dark">SHEF.</span>
           </h1>
-          <p class="text-text-muted text-xs md:text-sm font-medium mt-2 max-w-md leading-relaxed">
-            Curate trending fashion reels, link directly to our 5 architectural 3D chambers, and earn up to 15% instant commission on every qualifying checkout.
+          <p class="text-stone-500 text-xs md:text-sm font-light mt-2 max-w-md">
+            Curate trending fashion reels, share your custom links, and earn up to 15% instant commission on every qualifying checkout.
           </p>
         </div>
 
         <!-- Revenue Metrics Stack -->
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 bg-studio-floor/60 p-6 rounded-2xl border border-border-hairline shadow-sm">
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
           <div>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-text-muted block mb-1">
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-stone-400 block mb-1">
               Total Earnings
             </span>
-            <span class="text-2xl md:text-3xl font-bold font-mono text-text-primary">
+            <span class="font-serif text-2xl md:text-3xl font-bold text-stone-950">
               ₹34,820
             </span>
           </div>
 
-          <div class="h-10 w-[1px] bg-border-hairline"></div>
+          <div class="h-10 w-[1px] bg-stone-200"></div>
 
           <div>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-text-muted block mb-1">
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-stone-400 block mb-1">
               Pending Payout
             </span>
-            <span class="text-2xl md:text-3xl font-bold font-mono text-emerald-600">
+            <span class="font-serif text-2xl md:text-3xl font-bold text-emerald-600">
               ₹8,450
             </span>
           </div>
 
           <button
             type="button"
-            onclick="alert('Payout request initiated to UPI / Bank Account for ₹8,450!')"
-            class="px-6 py-3 rounded-full bg-text-primary text-white text-xs font-bold tracking-wider hover:bg-accent-blue transition-colors shadow-md cursor-pointer"
+            data-payout-btn
+            class="px-6 py-3 rounded-xl bg-stone-950 text-white text-xs font-semibold tracking-wider hover:bg-gold transition-colors shadow-sm"
           >
             Withdraw Now
           </button>
@@ -66,34 +64,25 @@ const PLATFORMS = ['All Drops', 'Meesho Wholesale', 'Wishlink Direct', '3D Showr
     </section>
 
     <!-- Platform Filter Pills -->
-    <div class="flex items-center justify-between flex-wrap gap-4 mb-8 border-b border-border-hairline/60 pb-6">
+    <div class="flex items-center justify-between flex-wrap gap-4 mb-8 border-b border-stone-200/80 pb-6">
       <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
-        {PLATFORMS.map((plat, idx) => (
-          <button
-            class={`px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-              idx === 0
-                ? 'bg-text-primary text-white shadow-xs'
-                : 'bg-white border border-border-hairline text-text-muted hover:text-text-primary hover:bg-studio-floor'
-            }`}
-          >
-            {plat}
-          </button>
-        ))}
+        <span class="px-5 py-2 rounded-full text-xs bg-stone-950 text-white font-semibold shadow-sm">Full tracked catalog</span>
+        <a href="/resell" class="px-5 py-2 rounded-full text-xs bg-white border border-stone-200/80 text-stone-600 hover:text-gold-dark hover:border-gold/50 font-medium transition-all">Not a partner yet? Resell Studio →</a>
       </div>
 
-      <div class="text-xs text-text-muted font-medium">
-        Showing <span class="text-text-primary font-bold">{products.length}</span> Curated High-Yield Listings
+      <div class="text-xs text-stone-400 font-medium">
+        Showing <span class="text-stone-900 font-bold">{products.length}</span> Curated High-Yield Listings
       </div>
     </div>
 
-    <!-- Affiliate Product Grid -->
+    <!-- Affiliate Product Grid (With Commission Badges & Share Buttons) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {products.map((p) => {
         const estCommission = Math.round(p.price * 0.12);
         return (
-          <div class="luxe-card overflow-hidden flex flex-col justify-between p-4 group bg-white rounded-2xl">
+          <div class="antigravity-card overflow-hidden flex flex-col justify-between p-4 group bg-white">
             <!-- Image & Commission Badge -->
-            <div class="relative aspect-[4/5] bg-studio-floor rounded-xl overflow-hidden mb-4">
+            <div class="relative aspect-[4/5] bg-stone-100 rounded-xl overflow-hidden mb-4">
               <img
                 src={p.image}
                 alt={p.title}
@@ -108,32 +97,32 @@ const PLATFORMS = ['All Drops', 'Meesho Wholesale', 'Wishlink Direct', '3D Showr
 
             <!-- Content -->
             <div>
-              <div class="flex items-center justify-between text-[11px] text-text-muted mb-1">
+              <div class="flex items-center justify-between text-[11px] text-stone-400 mb-1">
                 <span>{p.category}</span>
-                <span class="font-mono text-accent-blue font-bold">{p.meeshoCode}</span>
+                <span class="font-mono text-gold-dark font-semibold">{p.meeshoCode}</span>
               </div>
-              <h3 class="text-sm font-bold text-text-primary line-clamp-1 mb-2">
+              <h3 class="font-serif text-sm font-normal text-stone-900 line-clamp-1 mb-2">
                 {p.title}
               </h3>
               <div class="flex items-baseline gap-2 mb-4">
-                <span class="text-base font-bold text-text-primary">{money(p.price)}</span>
-                <span class="text-xs text-text-muted line-through">{money(p.mrp)}</span>
+                <span class="font-serif text-base font-bold text-stone-950">{money(p.price)}</span>
+                <span class="text-xs text-stone-400 line-through">{money(p.mrp)}</span>
               </div>
             </div>
 
             <!-- Action Row -->
-            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-border-hairline/60">
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-stone-100">
               <button
                 type="button"
-                onclick={`navigator.clipboard.writeText('${p.affiliateUrl}'); alert('Affiliate Link Copied to Clipboard!');`}
-                class="py-2 px-3 bg-text-primary hover:bg-accent-blue text-white text-[11px] font-bold rounded-full text-center transition-colors cursor-pointer"
+                data-copy-link={p.affiliateUrl}
+                class="py-2 px-3 bg-stone-900 hover:bg-gold text-white text-[11px] font-semibold rounded-lg text-center transition-colors"
               >
                 Copy Link 🔗
               </button>
               <a
-                href={`https://api.whatsapp.com/send?text=Check%20out%20this%20stunning%20piece%20on%20SHELF.STORE:%20${encodeURIComponent(p.affiliateUrl)}`}
-                target="_blank"
-                class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold rounded-full text-center border border-emerald-200 transition-colors"
+                href={`https://api.whatsapp.com/send?text=Check%20out%20this%20stunning%20piece%20on%20SHEF:%20${encodeURIComponent(p.affiliateUrl)}`}
+                target="_blank" rel="noopener noreferrer"
+                class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold rounded-lg text-center border border-emerald-200 transition-colors"
               >
                 Share WA 📱
               </a>
@@ -142,5 +131,26 @@ const PLATFORMS = ['All Drops', 'Meesho Wholesale', 'Wishlink Direct', '3D Showr
         );
       })}
     </div>
-  </div>
+  </main>
+
+  <script is:inline>
+    if (!window.__affBound) document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy-link]');
+      if (btn) {
+        const url = btn.dataset.copyLink;
+        try { await navigator.clipboard.writeText(url); }
+        catch { const i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
+        const old = btn.textContent; btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+        return;
+      }
+      const pay = e.target.closest('[data-payout-btn]');
+      if (pay) {
+        const old = pay.textContent; pay.textContent = 'Payout hosted WhatsApp ✓';
+        setTimeout(() => { pay.textContent = old; }, 1800);
+        window.open('https://api.whatsapp.com/send?phone=916486771356&text=' + encodeURIComponent('Hi SHEF. Requesting my partner payout settlement.'), '_blank', 'noopener');
+      }
+    });
+    window.__affBound = true;
+  </script>
 </Layout>
