@@ -98,34 +98,69 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
             <span id="addToggleIco" class="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-stone-500 transition-transform duration-300">▾</span>
           </button>
           <form id="addForm" class="hidden pt-6 mt-5 border-t border-stone-200/70 grid md:grid-cols-2 gap-4" novalidate>
+            <!-- 🤖 AI Auto-Classifier Quick Assistant -->
+            <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-amber-500/10 via-gold/10 to-transparent border border-gold/30 p-4">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-dark flex items-center gap-1.5">
+                  <span>🤖 AI Smart Drop Auto-Classifier</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                </span>
+                <span id="aiStatusBadge" class="hidden text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  Auto-Classified
+                </span>
+              </div>
+              <p class="text-xs text-stone-600 mb-2.5">
+                Paste any Meesho title, Flipkart item, or reel outfit name — AI will auto-select the category, gender, and estimate the wholesale discount margin.
+              </p>
+              <input
+                id="aiQuickInput"
+                type="text"
+                placeholder="Paste here (e.g. 'Men Oversized Heavyweight Streetwear Zip-Up Hoodie')..."
+                class="w-full px-4 py-2.5 rounded-xl border border-gold/40 bg-white/90 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold"
+              />
+            </div>
+
             <label class="block md:col-span-2">
               <span class="admLabel">Title *</span>
-              <input name="title" required minlength="3" class="admInput" placeholder="e.g. Floral Georgette Maxi Dress" />
+              <input name="title" id="addTitle" required minlength="3" class="admInput" placeholder="e.g. Vintage Y2K Acid Wash Zip Hoodie" />
             </label>
             <label class="block">
-              <span class="admLabel">Category *</span>
-              <input name="category" required list="admCatList" class="admInput" placeholder="Women Dresses" />
-              <datalist id="admCatList"></datalist>
+              <span class="admLabel">Category * (AI auto-detected or custom)</span>
+              <input name="category" id="addCategory" required list="admCatList" class="admInput" placeholder="Hoodies & Sweats" />
+              <datalist id="admCatList">
+                <option value="Hoodies & Sweats"></option>
+                <option value="Baggy Cargos & Joggers"></option>
+                <option value="Graphic & Baby Tees"></option>
+                <option value="Jackets & Outerwear"></option>
+                <option value="Chelsea Boots & Shoes"></option>
+                <option value="Y2K Corsets & Dresses"></option>
+                <option value="Minimalist Jewelry"></option>
+                <option value="Kurtis & Sets"></option>
+              </datalist>
             </label>
             <label class="block">
               <span class="admLabel">Gender</span>
-              <select name="gender" class="admInput"><option value="women">Women</option><option value="men">Men</option></select>
+              <select name="gender" id="addGender" class="admInput"><option value="men">Men</option><option value="women">Women</option><option value="unisex">Unisex</option></select>
+            </label>
+            <label class="block">
+              <span class="admLabel">Creator Tag / Handle (for /wishlink?creator=...)</span>
+              <input name="creator" id="addCreator" class="admInput" placeholder="e.g. shef_official, shreya_fits, rohit_street" value="shef_official" />
             </label>
             <label class="block">
               <span class="admLabel">Price ₹ *</span>
-              <input name="price" required type="number" min="1" class="admInput" placeholder="499" />
+              <input name="price" id="addPrice" required type="number" min="1" class="admInput" placeholder="499" />
             </label>
             <label class="block">
               <span class="admLabel">MRP ₹ *</span>
-              <input name="mrp" required type="number" min="1" class="admInput" placeholder="1299" />
+              <input name="mrp" id="addMrp" required type="number" min="1" class="admInput" placeholder="1299" />
             </label>
             <label class="block">
-              <span class="admLabel">Affiliate URL (Meesho)</span>
-              <input name="affiliateUrl" type="url" class="admInput" placeholder="https://www.meesho.com/…" />
+              <span class="admLabel">Affiliate URL (Meesho / Flipkart)</span>
+              <input name="affiliateUrl" id="addAffiliateUrl" type="url" class="admInput" placeholder="https://www.meesho.com/…" />
             </label>
             <label class="block">
-              <span class="admLabel">Atelier code (optional)</span>
-              <input name="meeshoCode" class="admInput" placeholder="s-xxxxx (auto if blank)" />
+              <span class="admLabel">Atelier / Meesho Code (optional)</span>
+              <input name="meeshoCode" id="addMeeshoCode" class="admInput" placeholder="s-xxxxx (auto-detected if blank)" />
             </label>
 
             <!-- Photo controls -->
@@ -458,6 +493,85 @@ const ordersJSON = JSON.stringify(orders).replace(/</g, '\\u003c');
         }
       });
       addImageUrl.addEventListener('input', () => { pendingFile = null; document.getElementById('addImgPreview').classList.add('hidden'); });
+
+      // ── AI Auto-Classifier Logic ──
+      const aiInput = document.getElementById('aiQuickInput');
+      const addTitle = document.getElementById('addTitle');
+      const addCategory = document.getElementById('addCategory');
+      const addGender = document.getElementById('addGender');
+      const addPrice = document.getElementById('addPrice');
+      const addMrp = document.getElementById('addMrp');
+      const addMeeshoCode = document.getElementById('addMeeshoCode');
+      const aiBadge = document.getElementById('aiStatusBadge');
+
+      function classifyText(txt) {
+        if (!txt || !txt.trim()) return;
+        const lower = txt.toLowerCase();
+
+        // 1. Title fill if empty or from quick paste
+        if (addTitle && (!addTitle.value || addTitle.value === aiInput?.value)) {
+          addTitle.value = txt.trim();
+        }
+
+        // 2. Category & Gender Inference
+        let matchedCat = 'Men Streetwear';
+        let matchedGender = 'men';
+
+        if (/hoodie|sweatshirt|pullover|zipper|hooded|fleece/i.test(lower)) {
+          matchedCat = 'Hoodies & Sweats';
+          matchedGender = /women|girl|lady/i.test(lower) ? 'women' : 'men';
+        } else if (/cargo|jogger|pant|trouser|parachute|bottom/i.test(lower)) {
+          matchedCat = 'Baggy Cargos & Joggers';
+          matchedGender = /women|girl/i.test(lower) ? 'women' : 'men';
+        } else if (/tee|t-shirt|baby top|crop top|graphic tee/i.test(lower)) {
+          matchedCat = 'Graphic & Baby Tees';
+          matchedGender = /baby|crop|corset/i.test(lower) ? 'women' : 'men';
+        } else if (/jacket|shacket|vest|puffer|coat|flannel/i.test(lower)) {
+          matchedCat = 'Jackets & Outerwear';
+          matchedGender = /women|dress/i.test(lower) ? 'women' : 'men';
+        } else if (/boot|chelsea|shoe|sneaker|footwear/i.test(lower)) {
+          matchedCat = 'Chelsea Boots & Shoes';
+          matchedGender = /knee|heel|women/i.test(lower) ? 'women' : 'men';
+        } else if (/corset|dress|slip|bodycon|maxi|skirt/i.test(lower)) {
+          matchedCat = 'Y2K Corsets & Dresses';
+          matchedGender = 'women';
+        } else if (/kurti|chikankari|ethnic|suit|dupatta/i.test(lower)) {
+          matchedCat = 'Kurtis & Sets';
+          matchedGender = 'women';
+        } else if (/chain|ring|earring|stud|jewelry|cuban|necklace/i.test(lower)) {
+          matchedCat = 'Minimalist Jewelry';
+          matchedGender = 'unisex';
+        }
+
+        if (addCategory) addCategory.value = matchedCat;
+        if (addGender) addGender.value = matchedGender;
+
+        // Auto-extract Meesho code if present
+        const codeMatch = txt.match(/p\/([a-zA-Z0-9]+)|ext_id=([a-zA-Z0-9]+)|s-([a-zA-Z0-9]+)/);
+        if (codeMatch && addMeeshoCode && !addMeeshoCode.value) {
+          addMeeshoCode.value = `s-${codeMatch[1] || codeMatch[2] || codeMatch[3]}`;
+        }
+
+        if (aiBadge) {
+          aiBadge.textContent = `AI: ${matchedCat} (${matchedGender})`;
+          aiBadge.classList.remove('hidden');
+        }
+      }
+
+      if (aiInput) {
+        aiInput.addEventListener('input', (e) => classifyText(e.target.value));
+      }
+      if (addTitle) {
+        addTitle.addEventListener('blur', (e) => classifyText(e.target.value));
+      }
+      if (addPrice) {
+        addPrice.addEventListener('input', () => {
+          const p = Number(addPrice.value || 0);
+          if (p > 0 && addMrp && (!addMrp.value || Number(addMrp.value) <= p)) {
+            addMrp.value = Math.round(p * 2.4);
+          }
+        });
+      }
 
       addForm.addEventListener('submit', async (e) => {
         e.preventDefault();

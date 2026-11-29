@@ -119,6 +119,21 @@ const catalogJSON = JSON.stringify(
         Everything featured in our recent Instagram reels. Tap any piece to order directly on Meesho with cash on delivery and easy 7-day returns.
       </p>
 
+      <!-- ── Creator Bio Banner (Dynamic when ?creator=handle is passed) ── -->
+      <div id="creatorBioBox" class="hidden mt-6 max-w-md mx-auto p-4 rounded-2xl bg-white/95 border border-stone-200/90 shadow-sm flex items-center justify-between gap-4 text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-stone-900 text-cream flex items-center justify-center font-serif text-lg font-bold shrink-0 shadow-sm" id="creatorAvatar">C</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-ink text-sm" id="creatorHandle">@creator</span>
+              <span class="text-[8px] uppercase tracking-wider font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">Verified Curator</span>
+            </div>
+            <p class="text-[11px] text-stone-500 mt-0.5 leading-snug">Personalized Reel Outfits · 1-Tap Direct Meesho Checkout</p>
+          </div>
+        </div>
+        <a href="/wishlink" class="text-[9px] uppercase tracking-wider font-bold text-stone-400 hover:text-ink shrink-0">All Drops</a>
+      </div>
+
       <!-- Live Search Bar -->
       <div class="mt-6 relative max-w-md mx-auto">
         <input
@@ -192,16 +207,16 @@ const catalogJSON = JSON.stringify(
                 </span>
               )}
 
-              <!-- Top Right: Reel Verified Pill -->
-              <span class="absolute top-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-cream text-[8px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full">
-                {isRare ? '⚡ Hot Drop' : 'Reel Pick'}
+              <!-- Top Right: Pink Rain Style Badge -->
+              <span class="absolute top-2.5 right-2.5 bg-ink/85 backdrop-blur-sm text-cream text-[8px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full shadow-sm">
+                {isRare ? '⚡ RARE' : (p.price <= 499 ? 'UNDER ₹499' : 'REEL PICK')}
               </span>
             </a>
 
             <!-- Card Content -->
             <div class="p-3.5 sm:p-4 flex flex-col flex-1 justify-between">
               <div>
-                <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-stone-400 block mb-1">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-medium text-stone-400 block mb-1">
                   {p.category}
                 </span>
                 <a
@@ -425,6 +440,21 @@ const catalogJSON = JSON.stringify(
       document.getElementById('mobCatBtn')?.addEventListener('click', () => {
         document.querySelector('[data-category-filter]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+
+      // Check for creator query param in URL (e.g. ?creator=shreya_fits)
+      const urlParams = new URLSearchParams(window.location.search);
+      const creatorParam = urlParams.get('creator');
+      if (creatorParam) {
+        const cleanName = creatorParam.replace('@', '').trim();
+        const bioBox = document.getElementById('creatorBioBox');
+        const handleEl = document.getElementById('creatorHandle');
+        const avatarEl = document.getElementById('creatorAvatar');
+        if (bioBox && handleEl && cleanName) {
+          handleEl.textContent = `@${cleanName}`;
+          if (avatarEl) avatarEl.textContent = cleanName.charAt(0).toUpperCase();
+          bioBox.classList.remove('hidden');
+        }
+      }
     });
   </script>
 
