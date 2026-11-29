@@ -99,7 +99,7 @@ function money(v) {
       <div>
         <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-stone-400 mb-1.5">
           <span>{p.category}</span>
-          <span class="font-mono text-gold-dark/90 normal-case tracking-normal">{p.meeshoCode || 's-find'}</span>
+          <span class="text-stone-400 normal-case tracking-normal text-[10px]">In Stock</span>
         </div>
         <h3 class="font-serif text-[17px] leading-snug text-ink group-hover:text-gold-dark transition-colors line-clamp-1" title={p.title}>
           <a href={`/product/${p.id}`} class="hover:underline underline-offset-4 decoration-gold">{p.title}</a>
@@ -119,9 +119,9 @@ function money(v) {
           </div>
           <span class="hidden sm:inline text-[10px] font-semibold text-emerald-600 whitespace-nowrap">Verified Low</span>
         </div>
-        <div class="mt-2 inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-medium text-gold-dark bg-gold/[0.08] border border-gold/20 px-2.5 py-1 rounded-full whitespace-nowrap">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          You earn {money(commission)} per sale
+        <div class="mt-2 inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+          Free Cash on Delivery
         </div>
       </div>
     </div>
