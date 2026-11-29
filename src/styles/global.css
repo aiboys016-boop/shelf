@@ -1,5 +1,5 @@
 /* ============================================================
- * SELF. — Design tokens (Tailwind v4, CSS-first config)
+ * SHELF. — Design tokens (Tailwind v4, CSS-first config)
  * Self-hosted: no CDN dependency, no runtime config script.
  * ========================================================== */
 @import "tailwindcss";
@@ -12,14 +12,14 @@
   --color-gold-light: #d8c49a;
   --color-gold-dark: #8a6f3f;
 
-  /* 3D Showroom chamber tokens (ported from master spec, brand-adjusted to SELF gold) */
+  /* 3D Showroom chamber tokens (ported from master spec, brand-adjusted to SHELF gold) */
   --color-bg-tint: #faf7f0;
   --color-studio-floor: #f3ede3;
   --color-text-primary: #111111;
   --color-text-muted: #6b7280;
   --color-text-disabled: #9ca3af;
   --color-primary: #111111;
-  --color-accent-blue: #8a6f3f; /* blueprint's accent-blue → SELF gold-dark */
+  --color-accent-blue: #8a6f3f; /* blueprint's accent-blue → SHELF gold-dark */
   --color-border-hairline: rgb(190 182 168 / 0.45);
   --color-glow-pedestal: #b49b67;
   --color-pedestal-light: #d8c49a;

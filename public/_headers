@@ -1,4 +1,4 @@
-# SELF. — security headers (Cloudflare Pages)
+# SHELF. — security headers (Cloudflare Pages)
 # Served with every response. Keeps the storefront locked down.
 /*
   X-Content-Type-Options: nosniff

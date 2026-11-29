@@ -36,7 +36,7 @@ const rowsJSON = JSON.stringify(products.map((p) => ({
 }))).replace(/</g, '\\u003c');
 ---
 
-<Layout title="Drops Studio — SELF. Wishlink Manager" activeNav="admin" hideNavbar={true} hideFooter={true}
+<Layout title="Drops Studio — SHELF. Wishlink Manager" activeNav="admin" hideNavbar={true} hideFooter={true}
   description="Manage curated fashion drops, publish affiliate pieces, and auto-classify reel outfits.">
 
   <div class="min-h-screen bg-stone-50/60 pb-20 text-stone-900">
@@ -48,7 +48,7 @@ const rowsJSON = JSON.stringify(products.map((p) => ({
           <!-- Wordmark -->
           <div class="flex items-baseline gap-2.5">
             <a href="/admin" class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink">
-              SELF<span class="text-gold">.</span>
+              SHELF<span class="text-gold">.</span>
             </a>
             <span class="text-[9px] uppercase tracking-[0.24em] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
               Drops Studio
@@ -379,39 +379,48 @@ const rowsJSON = JSON.stringify(products.map((p) => ({
 
           return `
             <tr class="hover:bg-stone-50/70 transition-colors">
-              <td class="px-5 py-3.5">
-                <div class="flex items-center gap-3">
-                  <img src="${esc(r.image)}" alt="" class="w-11 h-14 rounded-lg object-cover bg-stone-100 shrink-0" loading="lazy" />
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3.5">
+                  <img src="${esc(r.image)}" alt="" class="w-14 h-18 rounded-xl object-cover bg-stone-100 shrink-0 border border-stone-200 shadow-2xs" loading="lazy" />
                   <div class="min-w-0">
                     <span class="text-[9px] uppercase tracking-wider text-stone-400 font-semibold block mb-0.5">${esc(r.category)}</span>
                     <a href="${esc(r.affiliateUrl || '#')}" target="_blank" class="font-medium text-ink hover:text-rose-600 transition-colors line-clamp-1">
                       ${esc(r.title)}
                     </a>
-                    <span class="text-[10px] text-stone-400">@${esc(r.creator || 'shreya_fits')}</span>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="text-[10px] text-stone-500 font-medium">Curator: @${esc(r.creator || 'shreya_fits')}</span>
+                      <span class="text-stone-300">·</span>
+                      <a href="/wishlink?creator=${encodeURIComponent(r.creator || 'shreya_fits')}" target="_blank" class="text-[10px] text-rose-600 hover:underline font-semibold">
+                        Storefront ↗
+                      </a>
+                    </div>
                   </div>
                 </div>
               </td>
-              <td class="px-3 py-3.5 font-bold text-ink whitespace-nowrap">
-                <input data-edit-price="${esc(r.id)}" type="number" value="${r.price}" class="w-20 px-2 py-1 rounded border border-stone-200 text-xs text-ink focus:border-rose-500 focus:outline-none" />
+              <td class="px-3 py-4 whitespace-nowrap">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-bold text-ink text-sm">${money(r.price)}</span>
+                  <span class="text-[11px] text-stone-400 line-through">${money(r.mrp)}</span>
+                </div>
               </td>
-              <td class="px-3 py-3.5 text-stone-400 line-through text-xs hidden md:table-cell whitespace-nowrap">
+              <td class="px-3 py-4 text-stone-400 line-through text-xs hidden md:table-cell whitespace-nowrap">
                 ${money(r.mrp)}
               </td>
-              <td class="px-3 py-3.5 whitespace-nowrap">
+              <td class="px-3 py-4 whitespace-nowrap">
                 <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                   -${disc}%
                 </span>
               </td>
-              <td class="px-3 py-3.5 hidden sm:table-cell whitespace-nowrap">
-                <a href="${esc(r.affiliateUrl || '#')}" target="_blank" class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-stone-600 hover:text-ink">
+              <td class="px-3 py-4 hidden sm:table-cell whitespace-nowrap">
+                <a href="${esc(r.affiliateUrl || '#')}" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-bold text-stone-700 hover:text-ink">
                   <span class="${platformColor} text-white px-2 py-0.5 rounded-full text-[8px]">${platform}</span>
                   <span>Verify ↗</span>
                 </a>
               </td>
-              <td class="px-3 py-3.5 whitespace-nowrap">
+              <td class="px-3 py-4 whitespace-nowrap">
                 <input type="checkbox" class="tgl" data-toggle-live="${esc(r.id)}" ${isLive ? 'checked' : ''} />
               </td>
-              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+              <td class="px-4 py-4 text-right whitespace-nowrap">
                 <button data-delete="${esc(r.id)}" class="p-1.5 text-stone-400 hover:text-red-600 transition-colors" title="Delete piece">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -423,15 +432,6 @@ const rowsJSON = JSON.stringify(products.map((p) => ({
         }).join('');
 
         // Attach listeners
-        document.querySelectorAll('[data-edit-price]').forEach((inp) => {
-          inp.addEventListener('change', (e) => {
-            const id = inp.getAttribute('data-edit-price');
-            const val = Number(e.target.value) || 499;
-            overrides[id] = Object.assign({}, overrides[id] || {}, { price: val });
-            saveOverrides();
-            renderTable();
-          });
-        });
 
         document.querySelectorAll('[data-toggle-live]').forEach((chk) => {
           chk.addEventListener('change', (e) => {
