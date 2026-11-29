@@ -189,6 +189,7 @@ const catalogJSON = JSON.stringify(
             data-price={p.price}
             data-disc={disc}
             data-title={p.title.toLowerCase()}
+            data-creator={(p.creator || 'shef_official').toLowerCase()}
           >
             <!-- Image Frame with Direct Meesho Link -->
             <a
@@ -372,6 +373,7 @@ const catalogJSON = JSON.stringify(
 
       let currentCategory = 'all';
       let currentQuery = '';
+      let activeCreator = '';
 
       function applyFilters() {
         let visibleCount = 0;
@@ -381,6 +383,7 @@ const catalogJSON = JSON.stringify(
           const title = card.getAttribute('data-title') || '';
           const price = Number(card.getAttribute('data-price') || 0);
           const disc = Number(card.getAttribute('data-disc') || 0);
+          const creator = (card.getAttribute('data-creator') || 'shef_official').toLowerCase();
 
           let matchesCat = false;
           if (currentCategory === 'all') matchesCat = true;
@@ -396,8 +399,9 @@ const catalogJSON = JSON.stringify(
           else if (currentCategory === 'rare') matchesCat = disc >= 60;
 
           const matchesQuery = !currentQuery || title.includes(currentQuery) || category.includes(currentQuery);
+          const matchesCreator = !activeCreator || creator === activeCreator || creator === 'shef_official';
 
-          if (matchesCat && matchesQuery) {
+          if (matchesCat && matchesQuery && matchesCreator) {
             card.classList.remove('hidden');
             visibleCount++;
           } else {
@@ -452,7 +456,7 @@ const catalogJSON = JSON.stringify(
       const urlParams = new URLSearchParams(window.location.search);
       const creatorParam = urlParams.get('creator');
       if (creatorParam) {
-        const cleanName = creatorParam.replace('@', '').trim();
+        const cleanName = creatorParam.replace('@', '').trim().toLowerCase();
         const bioBox = document.getElementById('creatorBioBox');
         const handleEl = document.getElementById('creatorHandle');
         const avatarEl = document.getElementById('creatorAvatar');
@@ -460,6 +464,13 @@ const catalogJSON = JSON.stringify(
           handleEl.textContent = `@${cleanName}`;
           if (avatarEl) avatarEl.textContent = cleanName.charAt(0).toUpperCase();
           bioBox.classList.remove('hidden');
+
+          // Check if any cards match this specific creator
+          const hasCreatorDrops = Array.from(cards).some((c) => (c.getAttribute('data-creator') || '').toLowerCase() === cleanName);
+          if (hasCreatorDrops) {
+            activeCreator = cleanName;
+            applyFilters();
+          }
         }
       }
     });
