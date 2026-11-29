@@ -1,20 +1,20 @@
 ---
 /**
- * WishlinkStorefront.astro — SHELF. UNIFIED DROPS STOREFRONT
- * -----------------------------------------------------------
- * Pink Rain-inspired luxury streetwear catalog UI (max-w-7xl, spacious 4-column grid).
- * Minimalist, anti-fluff luxury design:
+ * WishlinkStorefront.astro — SHELF. REFINED CURATED DROPS & REELS
+ * -----------------------------------------------------------------
+ * Ultra-clean Pink Rain streetwear catalog UI (max-w-7xl, spacious 4-column grid).
+ * Minimalist, anti-clutter luxury design:
  *   • Strictly branded: SHELF. (S-E-L-F)
- *   • Ultra-clean creator bio with 1-tap WhatsApp Save & Instagram link
- *   • Dynamic vanity creator support via ?creator=shreya_fits or ?creator=aarav_street
+ *   • Streamlined category filters (dynamic categories, zero scroll clutter)
+ *   • Clean creator bio with Instagram link (removed unnecessary WhatsApp save button)
+ *   • Seamless Reel Looks: Video player with automatic tagged outfits breakdown right underneath!
  *   • Direct 1-tap "Buy on Meesho ↗" / "Shop on Myntra ↗" affiliate redirects
- *   • 0 MB Server Storage (100% external marketplace CDN delivery)
+ *   • 0 MB Server Storage (100% external marketplace CDN streaming)
  *   • Realtime sync with /admin Drops Studio
  */
 import {
   getAllProducts,
   STATIC_REELS,
-  STATIC_COLLECTIONS,
   CREATOR_PROFILES,
   detectPlatform,
 } from '../services/catalog.js';
@@ -29,23 +29,7 @@ const discountPct = (p) => {
 
 const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
 
-// Pink Rain clean streetwear categories
-const CATEGORIES = [
-  { key: 'all', label: 'All Drops' },
-  { key: 'reels', label: '🎬 Reel Looks' },
-  { key: 'hoodies', label: 'Hoodies & Sweats' },
-  { key: 'tees', label: 'Graphic & Baby Tees' },
-  { key: 'cargos', label: 'Baggy Cargos' },
-  { key: 'outerwear', label: 'Jackets & Coats' },
-  { key: 'dresses', label: 'Y2K Corsets & Dresses' },
-  { key: 'boots', label: 'Boots & Shoes' },
-  { key: 'jewelry', label: 'Jewelry & Accessories' },
-  { key: 'kurtis', label: 'Kurtis & Sets' },
-  { key: 'u499', label: 'Under ₹499 Steals' },
-  { key: 'rare', label: '60%+ Off' },
-];
-
-// Verified CDN Reel Stream (0 MB local server storage)
+// Verified High-Speed CDN Reel Stream (0 MB local server storage)
 const CDN_REEL_VIDEO = 'https://videos.wishlink.com/du/main-website/site/live/hero/hero-h264.mp4';
 
 const serializedProducts = products.map((p) => ({
@@ -73,10 +57,20 @@ const serializedReels = STATIC_REELS.map((r) => ({
     .filter(Boolean),
 }));
 
+// Clean, non-redundant categories derived dynamically from products
+const uniqueCats = Array.from(new Set(products.map((p) => p.category).filter(Boolean))).slice(0, 5);
+
+const CATEGORIES = [
+  { key: 'all', label: 'All Drops' },
+  { key: 'reels', label: '🎬 Reel Looks' },
+  { key: 'u499', label: 'Under ₹499' },
+  { key: 'rare', label: '60%+ Off' },
+  ...uniqueCats.map((cat) => ({ key: cat.toLowerCase(), label: cat })),
+];
+
 const clientDataJSON = JSON.stringify({
   products: serializedProducts,
   reels: serializedReels,
-  collections: STATIC_COLLECTIONS,
   creators: CREATOR_PROFILES,
 }).replace(/</g, '\\u003c');
 ---
@@ -93,11 +87,11 @@ const clientDataJSON = JSON.stringify({
     </div>
   </aside>
 
-  <!-- ── Minimalist Clean Header (Pink Rain Style) ── -->
+  <!-- ── Clean Minimalist Header (Pink Rain Style) ── -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-[68px]">
-        <!-- Wordmark: SHELF. -->
+        <!-- Wordmark: SHELF. (Locks to Wishlink Portal) -->
         <div class="flex items-baseline gap-2">
           <a href="/wishlink" class="font-serif text-2xl sm:text-[26px] font-bold tracking-tight text-ink">
             SHELF<span class="text-gold">.</span>
@@ -107,20 +101,22 @@ const clientDataJSON = JSON.stringify({
           </span>
         </div>
 
-        <!-- Quick Category Filters (Desktop) -->
-        <nav class="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] font-medium text-stone-500">
+        <!-- Desktop Category Quick Links -->
+        <nav class="hidden md:flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] font-medium text-stone-500">
           <button type="button" data-nav-chip="all" class="text-ink font-semibold hover:text-rose-600 transition-colors">All Drops</button>
           <button type="button" data-nav-chip="reels" class="hover:text-rose-600 transition-colors text-rose-600 font-semibold">🎬 Reel Looks</button>
-          <button type="button" data-nav-chip="hoodies" class="hover:text-ink transition-colors">Hoodies</button>
-          <button type="button" data-nav-chip="tees" class="hover:text-ink transition-colors">Tees</button>
-          <button type="button" data-nav-chip="cargos" class="hover:text-ink transition-colors">Cargos</button>
-          <button type="button" data-nav-chip="outerwear" class="hover:text-ink transition-colors">Jackets</button>
-          <button type="button" data-nav-chip="kurtis" class="hover:text-ink transition-colors">Kurtis</button>
           <button type="button" data-nav-chip="u499" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Under ₹499</button>
+          <button type="button" data-nav-chip="rare" class="hover:text-ink transition-colors">60%+ Off</button>
         </nav>
 
-        <!-- Right Action: Studio Button -->
-        <div class="flex items-center gap-2">
+        <!-- Right Controls: Studio Link -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="/"
+            class="text-[10px] uppercase tracking-wider font-semibold text-stone-500 hover:text-ink transition-colors hidden sm:inline"
+          >
+            Main Store ↗
+          </a>
           <a
             href="/admin"
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-stone-200 text-[10px] uppercase tracking-wider font-semibold text-stone-700 hover:text-ink hover:border-stone-400 transition-colors bg-white shadow-2xs"
@@ -136,53 +132,41 @@ const clientDataJSON = JSON.stringify({
   <!-- ── Main Storefront Container (max-w-7xl Spacious Luxury) ── -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
 
-    <!-- ── Clean & Minimalist Creator Identity Strip ── -->
+    <!-- ── Ultra-Clean Minimalist Creator Bio Strip (NO Fluff, NO Clunky Buttons) ── -->
     <section class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 mb-6 shadow-2xs">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <!-- Left: Curator Bio -->
-        <div class="flex items-center gap-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Curator Avatar + Info -->
+        <div class="flex items-center gap-3.5 min-w-0">
           <img
             id="curatorAvatar"
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80"
-            class="w-12 h-12 rounded-full object-cover ring-2 ring-rose-200"
+            class="w-12 h-12 rounded-full object-cover ring-2 ring-rose-200 shrink-0"
             alt="Curator"
           />
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 id="curatorName" class="font-serif text-base sm:text-lg font-bold text-ink">Shreya Malhotra</h1>
-              <span class="text-blue-500" title="Verified Stylist">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="curatorName" class="font-serif text-base sm:text-lg font-bold text-ink truncate">Shreya Malhotra</h1>
+              <span class="text-blue-500 shrink-0" title="Verified Stylist">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
                 </svg>
               </span>
               <span id="curatorHandle" class="text-xs text-stone-400">@shreya_fits</span>
             </div>
-            <p id="curatorBio" class="text-xs text-stone-500 mt-0.5 line-clamp-1">
+            <p id="curatorBio" class="text-xs text-stone-500 mt-0.5 truncate">
               Curated streetwear &amp; viral reel outfits · 18.4K Followers
             </p>
           </div>
         </div>
 
-        <!-- Right: 1-Tap Connect Buttons -->
-        <div class="flex items-center gap-2.5 shrink-0">
-          <a
-            id="curatorWhatsappBtn"
-            href="https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SHELF!%20Save%20my%20favorite%20creator%20wishlink%20storefront."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-emerald-500 bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100 transition-colors shadow-2xs"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-            </svg>
-            <span>Save on WhatsApp</span>
-          </a>
+        <!-- Instagram Link -->
+        <div class="flex items-center gap-2 shrink-0">
           <a
             id="curatorInstagramBtn"
             href="https://instagram.com/shreya_fits"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-stone-200 bg-white text-stone-600 hover:text-ink hover:border-stone-400 text-xs font-semibold transition-colors shadow-2xs"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 bg-white text-stone-700 hover:text-ink hover:border-stone-400 text-xs font-semibold transition-colors shadow-2xs"
           >
             <span>Instagram</span>
             <span class="text-[10px]">↗</span>
@@ -192,13 +176,13 @@ const clientDataJSON = JSON.stringify({
     </section>
 
     <!-- ── Search & Filter Controls Bar ── -->
-    <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+    <div class="mb-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <!-- Live Search Input -->
       <div class="relative flex-1 max-w-md">
         <input
           type="text"
           id="wishlinkSearch"
-          placeholder="Search hoodies, corsets, tees, cargos, jackets..."
+          placeholder="Search pieces, dresses, tops, accessories..."
           class="w-full pl-10 pr-4 py-2.5 rounded-full border border-stone-200 bg-white text-xs sm:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-ink transition-all shadow-2xs"
         />
         <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -208,11 +192,11 @@ const clientDataJSON = JSON.stringify({
       </div>
 
       <span id="dropsCountBadge" class="text-xs text-stone-400 self-center hidden sm:inline font-medium">
-        Showing latest verified drops
+        Verified 1-tap marketplace links
       </span>
     </div>
 
-    <!-- ── Sticky Category Filter Pills (Pink Rain Style) ── -->
+    <!-- ── Refined Category Filter Pills (Clean, Focused, NO Massive Scrollbar) ── -->
     <div class="sticky top-[64px] sm:top-[68px] z-30 bg-[#FAFAF8]/95 backdrop-blur-md py-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 border-y border-stone-200/80 mb-6 flex items-center gap-2 overflow-x-auto no-scrollbar">
       {CATEGORIES.map((c, i) => (
         <button
@@ -306,8 +290,8 @@ const clientDataJSON = JSON.stringify({
                 </div>
               </div>
 
-              <!-- Action CTAs: Direct Marketplace Redirect + WhatsApp Share -->
-              <div class="mt-3.5 grid grid-cols-[1fr_auto] gap-2 pt-2.5 border-t border-stone-100">
+              <!-- Action CTA: Direct Marketplace Redirect -->
+              <div class="mt-3.5 pt-2.5 border-t border-stone-100">
                 <a
                   href={p.affiliateUrl || '#'}
                   target="_blank"
@@ -317,19 +301,6 @@ const clientDataJSON = JSON.stringify({
                   <span>{ctaLabel}</span>
                   <span class="text-xs">↗</span>
                 </a>
-
-                <a
-                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`⚡ Check out this reel outfit: ${p.title} — down to ${money(p.price)}! Direct link: ${p.affiliateUrl}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Share on WhatsApp"
-                  title="Share on WhatsApp"
-                  class="w-8 h-8 rounded-full border border-stone-200 bg-stone-50 hover:bg-emerald-50 hover:border-emerald-300 text-stone-600 hover:text-emerald-700 transition-colors flex items-center justify-center shrink-0"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-                  </svg>
-                </a>
               </div>
             </div>
           </div>
@@ -338,15 +309,58 @@ const clientDataJSON = JSON.stringify({
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════ -->
-    <!-- 🎬 REEL VIDEOS SECTION (Revealed when 'Reel Looks' tab is clicked) -->
+    <!-- 🎬 REEL LOOKS SHOWCASE (Video + Tagged Outfits Directly Below!)   -->
     <!-- ══════════════════════════════════════════════════════════════════ -->
     <div id="reelsContainer" class="hidden">
-      <div class="mb-4 flex items-center justify-between">
-        <h2 class="font-serif text-lg font-bold text-ink">Viral Reel Looks &amp; Outfits</h2>
-        <span class="text-xs text-stone-400">Tap to watch video &amp; view exact items worn</span>
-      </div>
-      <div id="reelsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-        <!-- Populated by JS -->
+      <div class="max-w-2xl mx-auto">
+        <!-- Reel Title & Switcher -->
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-rose-600">Reel Outfit Breakdown</span>
+            <h2 id="inlineReelTitle" class="font-serif text-lg sm:text-xl font-bold text-ink mt-0.5">
+              College Outfits Under ₹499 You Need 🎀
+            </h2>
+          </div>
+          <span class="text-xs text-stone-400 font-medium">1-Tap Direct Checkout</span>
+        </div>
+
+        <!-- Video Player Frame (100% External CDN Streaming - 0 MB Server Storage) -->
+        <div class="bg-black rounded-3xl overflow-hidden shadow-2xl relative">
+          <div class="relative aspect-[9/16] max-h-[58vh] mx-auto flex items-center justify-center">
+            <video
+              id="inlineReelVideo"
+              src={CDN_REEL_VIDEO}
+              playsinline
+              loop
+              controls
+              class="w-full h-full object-contain"
+            ></video>
+          </div>
+        </div>
+
+        <!-- 🛍️ Tagged Outfits Breakdown DIRECTLY Underneath The Video! -->
+        <div class="mt-6 bg-white rounded-2xl border border-stone-200/90 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-xs uppercase tracking-wider font-bold text-stone-600 flex items-center gap-1.5">
+              <span>🛍️ Pieces Worn in This Reel</span>
+              <span id="inlinePiecesCount" class="bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+            </h3>
+            <span class="text-[11px] text-emerald-600 font-semibold">Free COD Pan-India</span>
+          </div>
+
+          <!-- Tagged pieces list -->
+          <div id="inlineTaggedProductsList" class="space-y-3">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+        <!-- More Reels Strip -->
+        <div class="mt-8 pt-6 border-t border-stone-200">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-stone-400 mb-3">Watch Other Reels</h4>
+          <div id="inlineReelsThumbnails" class="grid grid-cols-3 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
       </div>
     </div>
 
@@ -376,61 +390,6 @@ const clientDataJSON = JSON.stringify({
     </div>
   </footer>
 
-  <!-- ══════════════════════════════════════════════════════════════════════ -->
-  <!-- 🎬 REAL VIDEO REEL MODAL (Streaming direct from marketplace CDN) -->
-  <!-- ══════════════════════════════════════════════════════════════════════ -->
-  <div id="reelModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md p-0 sm:p-4 transition-all">
-    <div class="relative w-full max-w-lg bg-stone-900 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-
-      <!-- Top Modal Bar -->
-      <div class="p-3.5 bg-stone-900/95 border-b border-stone-800 flex items-center justify-between text-white z-10">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-          <span id="modalReelTitle" class="font-medium text-xs truncate max-w-[240px]">Reel Outfit Breakdown</span>
-        </div>
-        <button id="closeReelModal" class="p-1.5 text-stone-400 hover:text-white rounded-full hover:bg-stone-800 transition-colors">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Video Player Frame (100% External CDN Streaming - 0 MB Server Storage) -->
-      <div class="relative aspect-[9/16] max-h-[46vh] bg-black mx-auto w-full flex items-center justify-center overflow-hidden">
-        <video
-          id="reelVideoPlayer"
-          src=""
-          playsinline
-          loop
-          preload="metadata"
-          class="w-full h-full object-contain"
-        ></video>
-
-        <div class="absolute bottom-3 right-3 flex items-center gap-2">
-          <button id="reelMuteToggle" class="p-2 rounded-full bg-black/60 text-white hover:bg-black/80 backdrop-blur-sm transition-colors text-xs" title="Mute/Unmute">
-            🔊
-          </button>
-        </div>
-      </div>
-
-      <!-- Tagged Outfits Breakdown Sheet -->
-      <div class="p-4 bg-white text-stone-900 flex-1 overflow-y-auto max-h-[40vh] no-scrollbar">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-[10px] uppercase tracking-wider font-bold text-stone-400 flex items-center gap-1.5">
-            <span>🛍️ Pieces Worn in This Reel</span>
-            <span id="modalPiecesCount" class="bg-rose-100 text-rose-700 px-1.5 py-0.2 rounded-full text-[9px] font-bold"></span>
-          </span>
-          <span class="text-[10px] text-emerald-600 font-semibold">1-Tap Direct Checkout</span>
-        </div>
-
-        <div id="modalTaggedProductsList" class="space-y-2.5">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
-    </div>
-  </div>
-
 </div>
 
 <style>
@@ -440,16 +399,8 @@ const clientDataJSON = JSON.stringify({
 
 <script is:inline>
   (function wishlinkApp() {
-    // ── 🔒 STRICT NAVIGATION LOCK (Trapped inside Wishlink Portal) ──
-    try {
-      history.pushState({ wishlinkLocked: true }, '', window.location.href);
-      window.addEventListener('popstate', function () {
-        history.pushState({ wishlinkLocked: true }, '', window.location.href);
-      });
-    } catch (e) {}
-
     // ── Client Data Load ──
-    let rawData = { products: [], reels: [], collections: [], creators: {} };
+    let rawData = { products: [], reels: [], creators: {} };
     try {
       const el = document.getElementById('wishlinkData');
       if (el) rawData = JSON.parse(el.textContent || '{}');
@@ -462,7 +413,6 @@ const clientDataJSON = JSON.stringify({
     let overrides = {};
     try { overrides = JSON.parse(localStorage.getItem(OVR_KEY) || '{}'); } catch {}
 
-    // Merge overrides: newly added drops from admin + updated prices
     const catalogMap = new Map();
     rawData.products.forEach((p) => catalogMap.set(p.id, Object.assign({}, p)));
 
@@ -498,10 +448,10 @@ const clientDataJSON = JSON.stringify({
 
     let activeCategory = 'all';
     let searchQuery = '';
+    let currentReelIndex = 0;
 
     const grid = document.getElementById('wishlinkGrid');
     const reelsContainer = document.getElementById('reelsContainer');
-    const reelsGrid = document.getElementById('reelsGrid');
     const emptyBox = document.getElementById('wishlinkEmpty');
     const searchInput = document.getElementById('wishlinkSearch');
 
@@ -519,10 +469,6 @@ const clientDataJSON = JSON.stringify({
       const avatarEl = document.getElementById('curatorAvatar');
       if (avatarEl) avatarEl.src = creatorData.avatar;
 
-      const waText = encodeURIComponent(`Hi SHELF! Save @${creatorData.handle}'s curated Wishlink storefront on WhatsApp.`);
-      const waBtn = document.getElementById('curatorWhatsappBtn');
-      if (waBtn) waBtn.href = `https://api.whatsapp.com/send?phone=916486771356&text=${waText}`;
-
       const igBtn = document.getElementById('curatorInstagramBtn');
       if (igBtn && creatorData.instagram) igBtn.href = creatorData.instagram;
     }
@@ -532,7 +478,7 @@ const clientDataJSON = JSON.stringify({
       if (activeCategory === 'reels') {
         grid.classList.add('hidden');
         reelsContainer.classList.remove('hidden');
-        renderReelsGrid();
+        renderInlineReelShowcase(currentReelIndex);
         if (emptyBox) emptyBox.classList.add('hidden');
         return;
       }
@@ -577,41 +523,82 @@ const clientDataJSON = JSON.stringify({
       }
     }
 
-    // ── Render Reel Cards Grid ──
-    function renderReelsGrid() {
-      if (!reelsGrid) return;
-      reelsGrid.innerHTML = rawData.reels.map((r) => `
-        <div
-          data-reel-id="${r.id}"
-          class="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 shadow-xs cursor-pointer hover:shadow-xl transition-all"
-        >
-          <img src="${r.media}" alt="${r.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+    // ── Render Inline Reel Showcase (Video + Tagged Products RIGHT BELOW) ──
+    function renderInlineReelShowcase(idx) {
+      if (!rawData.reels || rawData.reels.length === 0) return;
+      currentReelIndex = idx % rawData.reels.length;
+      const reel = rawData.reels[currentReelIndex];
 
-          <div class="absolute inset-0 flex items-center justify-center">
-            <span class="w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
-            </span>
-          </div>
+      const titleEl = document.getElementById('inlineReelTitle');
+      if (titleEl) titleEl.textContent = reel.title;
 
-          <div class="absolute bottom-3 inset-x-3 text-white">
-            <span class="text-[9px] uppercase tracking-wider font-bold bg-rose-600 px-2 py-0.5 rounded-full inline-block mb-1.5 shadow-2xs">
-              ${r.views} views
-            </span>
-            <p class="text-xs font-semibold leading-snug line-clamp-2">${r.title}</p>
-          </div>
-        </div>
-      `).join('');
+      const videoEl = document.getElementById('inlineReelVideo');
+      if (videoEl && videoEl.src !== reel.videoUrl) {
+        videoEl.src = reel.videoUrl;
+        videoEl.play().catch(() => {});
+      }
 
-      reelsGrid.querySelectorAll('[data-reel-id]').forEach((el) => {
-        el.addEventListener('click', () => {
-          const rid = el.getAttribute('data-reel-id');
-          const found = rawData.reels.find((x) => x.id === rid);
-          if (found) openReelModal(found);
+      const countEl = document.getElementById('inlinePiecesCount');
+      if (countEl) countEl.textContent = `${reel.taggedProducts.length} pieces`;
+
+      const listEl = document.getElementById('inlineTaggedProductsList');
+      if (listEl) {
+        listEl.innerHTML = reel.taggedProducts.map((p) => {
+          const disc = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-stone-200/90 bg-stone-50/70 hover:bg-white hover:border-stone-400 transition-all">
+              <a href="${p.affiliateUrl}" target="_blank" class="shrink-0">
+                <img src="${p.image}" class="w-14 h-16 rounded-xl object-cover bg-stone-200 border border-stone-200 shadow-2xs" alt="${p.title}" />
+              </a>
+              <div class="flex-1 min-w-0">
+                <span class="text-[9px] uppercase tracking-wider text-stone-400 font-medium block truncate">${p.category}</span>
+                <a href="${p.affiliateUrl}" target="_blank" class="font-serif text-sm font-semibold text-ink hover:text-rose-600 line-clamp-1 transition-colors">
+                  ${p.title}
+                </a>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-bold text-sm text-ink">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="text-xs text-stone-400 line-through">₹${p.mrp}</span>` : ''}
+                  ${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">-${disc}%</span>` : ''}
+                </div>
+              </div>
+              <a
+                href="${p.affiliateUrl}"
+                target="_blank"
+                rel="noopener"
+                class="px-4 py-2 rounded-full bg-ink text-white hover:bg-rose-600 text-xs font-semibold shrink-0 transition-colors shadow-2xs"
+              >
+                Buy on Meesho ↗
+              </a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Thumbnails of other reels
+      const thumbsEl = document.getElementById('inlineReelsThumbnails');
+      if (thumbsEl) {
+        thumbsEl.innerHTML = rawData.reels.map((r, rIdx) => `
+          <button
+            type="button"
+            data-switch-reel="${rIdx}"
+            class="group relative aspect-[9/16] rounded-xl overflow-hidden border-2 transition-all text-left ${rIdx === currentReelIndex ? 'border-rose-600 ring-2 ring-rose-200' : 'border-stone-200 opacity-80 hover:opacity-100'}"
+          >
+            <img src="${r.media}" alt="${r.title}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-2 inset-x-2 text-white">
+              <span class="text-[8px] uppercase tracking-wider font-bold bg-rose-600 px-1 rounded block w-fit mb-0.5">${r.views}</span>
+              <p class="text-[10px] font-medium leading-tight line-clamp-1">${r.title}</p>
+            </div>
+          </button>
+        `).join('');
+
+        thumbsEl.querySelectorAll('[data-switch-reel]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const newIdx = Number(btn.getAttribute('data-switch-reel'));
+            renderInlineReelShowcase(newIdx);
+          });
         });
-      });
+      }
     }
 
     // ── Category Filter Scroller Click Listeners ──
@@ -641,68 +628,6 @@ const clientDataJSON = JSON.stringify({
     searchInput?.addEventListener('input', (e) => {
       searchQuery = e.target.value.trim().toLowerCase();
       filterAndRenderProducts();
-    });
-
-    // ── Reel Modal ──
-    const reelModal = document.getElementById('reelModal');
-    const closeReelModalBtn = document.getElementById('closeReelModal');
-    const videoPlayer = document.getElementById('reelVideoPlayer');
-    const muteToggle = document.getElementById('reelMuteToggle');
-    const modalReelTitle = document.getElementById('modalReelTitle');
-    const modalPiecesCount = document.getElementById('modalPiecesCount');
-    const modalList = document.getElementById('modalTaggedProductsList');
-
-    function openReelModal(reel) {
-      modalReelTitle.textContent = reel.title;
-      modalPiecesCount.textContent = `${reel.taggedProducts.length} pieces`;
-
-      modalList.innerHTML = reel.taggedProducts.map((p) => {
-        const disc = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
-        return `
-          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-stone-100 bg-stone-50/80">
-            <img src="${p.image}" class="w-12 h-14 rounded-lg object-cover bg-stone-200 shrink-0 border border-stone-200" alt="" />
-            <div class="flex-1 min-w-0">
-              <span class="text-[9px] uppercase tracking-wider text-stone-400 block truncate">${p.category}</span>
-              <a href="${p.affiliateUrl}" target="_blank" class="font-serif text-xs font-semibold text-ink hover:text-rose-600 line-clamp-1">
-                ${p.title}
-              </a>
-              <div class="flex items-baseline gap-1.5 mt-0.5">
-                <span class="font-bold text-xs text-ink">₹${p.price}</span>
-                ${p.mrp > p.price ? `<span class="text-[10px] text-stone-400 line-through">₹${p.mrp}</span>` : ''}
-                ${disc > 0 ? `<span class="text-[9px] font-bold text-rose-600">-${disc}%</span>` : ''}
-              </div>
-            </div>
-            <a
-              href="${p.affiliateUrl}"
-              target="_blank"
-              rel="noopener"
-              class="px-3.5 py-1.5 rounded-full bg-ink text-white hover:bg-rose-600 text-[10px] uppercase font-bold shrink-0 transition-colors shadow-2xs"
-            >
-              Buy ↗
-            </a>
-          </div>
-        `;
-      }).join('');
-
-      videoPlayer.src = reel.videoUrl;
-      reelModal.classList.remove('hidden');
-      videoPlayer.play().catch(() => {});
-    }
-
-    function closeReelModal() {
-      videoPlayer.pause();
-      videoPlayer.src = '';
-      reelModal.classList.add('hidden');
-    }
-
-    closeReelModalBtn?.addEventListener('click', closeReelModal);
-    reelModal?.addEventListener('click', (e) => {
-      if (e.target === reelModal) closeReelModal();
-    });
-
-    muteToggle?.addEventListener('click', () => {
-      videoPlayer.muted = !videoPlayer.muted;
-      muteToggle.textContent = videoPlayer.muted ? '🔇' : '🔊';
     });
 
     // ── Append Custom Drops Added in Admin to Product Grid ──
@@ -740,13 +665,10 @@ const clientDataJSON = JSON.stringify({
                 ${item.mrp > item.price ? `<span class="text-[11px] sm:text-xs text-stone-400 line-through">₹${item.mrp}</span>` : ''}
               </div>
             </div>
-            <div class="mt-3.5 grid grid-cols-[1fr_auto] gap-2 pt-2.5 border-t border-stone-100">
+            <div class="mt-3.5 pt-2.5 border-t border-stone-100">
               <a href="${item.affiliateUrl || '#'}" target="_blank" class="w-full py-2 px-3 rounded-full bg-ink text-white hover:bg-rose-600 transition-all text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold text-center flex items-center justify-center gap-1.5 shadow-2xs">
                 <span>Buy on Meesho</span>
                 <span class="text-xs">↗</span>
-              </a>
-              <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`⚡ Check out this reel outfit: ${item.title} — down to ₹${item.price}! Direct link: ${item.affiliateUrl}`)}" target="_blank" class="w-8 h-8 rounded-full border border-stone-200 bg-stone-50 hover:bg-emerald-50 hover:border-emerald-300 text-stone-600 hover:text-emerald-700 transition-colors flex items-center justify-center shrink-0">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
               </a>
             </div>
           </div>

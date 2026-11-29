@@ -1,20 +1,463 @@
 ---
 /**
- * index.astro — SHELF. OFFICIAL STOREFRONT
- * -----------------------------------------
- * Directly renders the unified Curated Streetwear Drops Storefront.
- * Guaranteed 100% Navigation Lock: Root URL `/` and `/wishlink` are unified!
+ * index.astro — SHEF. Premium Storefront
+ * --------------------------------------
+ * Server-renders the catalog (Supabase with static fallback), then hands
+ * a safe JSON registry to /js/app.js for cart / wishlist / quick-view /
+ * filtering — zero client framework, instant first paint.
  */
 import Layout from '../layouts/Layout.astro';
-import WishlinkStorefront from '../components/WishlinkStorefront.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getAllProducts } from '../services/catalog.js';
+
+const products = await getAllProducts();
+
+// Slim client-side registry (XSS-hardened: escape `<` before embedding)
+const clientCatalog = products.map((p) => ({
+  id: p.id,
+  title: p.title,
+  category: p.category,
+  price: p.price,
+  mrp: p.mrp,
+  discount: p.discount,
+  rating: p.rating,
+  reviewsCount: p.reviewsCount,
+  image: p.image,
+  affiliateUrl: p.affiliateUrl,
+  meeshoCode: p.meeshoCode,
+}));
+const catalogJSON = JSON.stringify(clientCatalog).replace(/</g, '\\u003c');
+
+const CATEGORIES = [
+  {
+    title: 'Women Haute Edit',
+    subtitle: 'Silks, slip dresses & sculpted evening silhouettes',
+    image: '/images/cat/c1-haute.webp',
+    tag: 'Explore Women',
+    filter: 'Women Dresses',
+  },
+  {
+    title: 'Y2K Tops & Baby Tees',
+    subtitle: 'Ruched crops, ribbed baby tees & Gen-Z statement prints',
+    image: '/images/cat/c2-tops.webp',
+    tag: 'Explore Tops',
+    filter: 'Tops & Baby Tees',
+  },
+  {
+    title: 'Winter Atelier',
+    subtitle: 'Cropped puffers, quilted vests & plush cold-weather layers',
+    image: '/images/women/w7-puffer-vest.webp',
+    tag: 'Explore Winter',
+    filter: 'Winter Outerwear',
+  },
+];
+
+const MARQUEE = ['Liquid Silks', 'Ruched Corsets', 'Heritage Kurtis', 'Canvas Totes', 'Gold Accents', 'Winter Layers', 'Cocktail Slips', 'Ribbed Knits'];
+
+const pills = ['All Picks', ...new Set(products.map((p) => p.category))];
+
+// ── Commerce rails ─────────────────────────────────────────────
+// Category quick-shop circles: first product image per category
+const catCircles = [];
+{
+  const seen = new Set();
+  for (const p of products) {
+    if (!seen.has(p.category)) {
+      seen.add(p.category);
+      const g = p.gender || 'women';
+      catCircles.push({ category: p.category, image: p.image, href: `${g === 'men' ? '/men' : '/women'}?cat=${encodeURIComponent(p.category)}` });
+    }
+  }
+}
+
+const discountPct = (p) => {
+  const d = Number(String(p.discount ?? '').replace('%', ''));
+  if (!Number.isNaN(d) && d > 0) return d;
+  return p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+};
+const deals = [...products].sort((a, b) => discountPct(b) - discountPct(a)).slice(0, 10);
+const newArrivals = products.slice(0, 8);
+
+const TESTIMONIALS = [
+  {
+    quote: 'Order Sunday raat ko kiya, Wednesday ko delivery. Fabric quality photo se bhi better nikli — full Myntra vibes but curated.',
+    name: 'Pragya S.',
+    city: 'Delhi',
+    piece: 'Ruched Satin Corset',
+  },
+  {
+    quote: 'WhatsApp pe COD order karna is literally genius. No app, no OTP drama. Size exchange bhi door-to-door ho gaya.',
+    name: 'Simran K.',
+    city: 'Ludhiana',
+    piece: 'Heritage Chikankari Kurti',
+  },
+  {
+    quote: 'Wedding season ke liye silk drape order kiya tha — fabric and zari finish were top-notch. Delivery on time aur COD hassle-free.',
+    name: 'Ananya M.',
+    city: 'Mumbai',
+    piece: 'Silk Atelier',
+  },
+];
+
+const PERKS = [
+  {
+    title: 'Verified Lowest Prices',
+    copy: 'Every drop is price-checked across marketplaces before it earns the SHELF tag.',
+    icon: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  },
+  {
+    title: 'WhatsApp COD Concierge',
+    copy: 'Order in one tap on WhatsApp. Pay cash on delivery, anywhere in India.',
+    icon: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  },
+  {
+    title: '7-Day Easy Exchange',
+    copy: 'Fit not right? Our concierge arranges a doorstep exchange, zero questions.',
+    icon: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+  },
+  {
+    title: '100% Quality Inspected',
+    copy: 'Every piece is hand-inspected for fabric quality, stitching, and finishing before doorstep dispatch.',
+    icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  },
+];
 ---
 
-<Layout
-  title="SHELF. — Curated Fashion Drops & Reel Outfits"
-  activeNav="wishlink"
-  hideNavbar={true}
-  hideFooter={true}
-  description="Curated streetwear & viral Instagram reel outfits from Meesho, Myntra & Amazon. Verified wholesale pricing with 1-tap direct checkout & Free COD."
->
-  <WishlinkStorefront />
+<Layout title="SHELF. — Curated Couture & Creator Drops" activeNav="store">
+  <Hero />
+
+  <!-- Fabric marquee -->
+  <div class="border-y border-stone-200/70 bg-white/60 backdrop-blur-sm overflow-hidden py-4">
+    <div class="flex whitespace-nowrap animate-marquee">
+      {[0, 1].map(() => (
+        <div class="flex shrink-0 items-center">
+          {MARQUEE.map((w) => (
+            <span class="mx-7 flex items-center gap-7 font-serif text-lg md:text-xl text-stone-400 italic">
+              {w} <span class="text-gold not-italic text-sm">✦</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Category quick-shop circles -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-2">
+    <div class="flex items-end justify-between mb-7 reveal">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Quick Shop</span>
+        <h2 class="font-serif text-2xl md:text-3xl font-normal text-ink mt-1.5">Shop by Category</h2>
+      </div>
+      <a href="/shop" class="text-[10px] uppercase tracking-[0.22em] font-semibold text-stone-500 hover:text-gold-dark transition-colors hidden sm:block">View All →</a>
+    </div>
+    <div class="flex gap-5 md:gap-8 overflow-x-auto no-scrollbar pb-4 snap-x reveal">
+      {catCircles.map((c) => (
+        <a
+          href={c.href}
+          class="group shrink-0 snap-start flex flex-col items-center gap-3 w-[86px] md:w-[110px]"
+        >
+          <span class="w-[76px] h-[76px] md:w-[100px] md:h-[100px] rounded-full overflow-hidden border-2 border-stone-200 group-hover:border-gold transition-all duration-300 shadow-float group-hover:shadow-glow-gold group-hover:scale-105 block">
+            <img src={c.image} alt={c.category} loading="lazy" class="w-full h-full object-cover" />
+          </span>
+          <span class="text-[9px] md:text-[10px] uppercase tracking-[0.12em] font-semibold text-stone-600 group-hover:text-ink transition-colors text-center leading-tight">
+            {c.category}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+
+  <!-- Deals of the Day -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Steal Them First</span>
+        <h2 class="font-serif text-2xl md:text-4xl font-normal text-ink mt-1.5">Deals of the Day</h2>
+        <a href="/deals" class="inline-block mt-2.5 text-[10px] uppercase tracking-[0.22em] font-semibold text-gold-dark hover:text-ink transition-colors">View the full Deals Vault →</a>
+      </div>
+      <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-stone-500">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        Ends in
+        <span id="dealTimer" class="font-mono text-ink bg-stone-100 border border-stone-200 rounded-lg px-2.5 py-1.5 tracking-normal">--:--:--</span>
+      </div>
+    </div>
+    <div class="grid grid-flow-col auto-cols-[72%] sm:auto-cols-[38%] lg:auto-cols-[22.5%] gap-4 md:gap-6 overflow-x-auto no-scrollbar snap-x pb-2 reveal">
+      {deals.map((p) => (
+        <div class="snap-start antigravity-card overflow-hidden group flex flex-col">
+          <a href={`/product/${p.id}`} class="relative block aspect-[3/4] overflow-hidden bg-stone-100">
+            <img src={p.image} alt={p.title} loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108" />
+            <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg">
+              −{discountPct(p)}%
+            </span>
+          </a>
+          <div class="p-4 flex flex-col flex-1">
+            <a href={`/product/${p.id}`} class="text-[13px] font-medium text-ink line-clamp-1 hover:text-gold-dark transition-colors">{p.title}</a>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span class="text-[15px] font-bold text-ink">₹{p.price.toLocaleString('en-IN')}</span>
+              {p.mrp > p.price && <span class="text-[11px] text-stone-400 line-through">₹{p.mrp.toLocaleString('en-IN')}</span>}
+            </div>
+            <button
+              type="button"
+              data-deal-add={p.id}
+              data-action="add-cart"
+              data-id={p.id}
+              class="mt-3 w-full py-2.5 rounded-full border border-ink text-[10px] uppercase tracking-[0.18em] font-semibold text-ink hover:bg-ink hover:text-cream transition-all duration-300"
+            >
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Curated spaces -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Curated Spaces</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-normal text-ink mt-2">Explore by Category</h2>
+      </div>
+      <p class="text-stone-500 text-xs md:text-sm font-light mt-3 md:mt-0 max-w-xs leading-relaxed">
+        Handpicked seasonal edits, structured for effortless wardrobe building.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      {CATEGORIES.map((cat, i) => (
+        <a
+          href={`/shop?cat=${encodeURIComponent(cat.filter)}`}
+          class={`group relative block aspect-[3/4] rounded-[1.6rem] overflow-hidden shadow-float hover:shadow-lift transition-all duration-700 hover:-translate-y-2 text-left reveal ${i === 1 ? 'md:-translate-y-6' : ''}`}
+          style={`transition-delay:${i * 90}ms`}
+        >
+          <img
+            src={cat.image}
+            alt={cat.title}
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent group-hover:via-ink/15 transition-all duration-700"></div>
+          <div class="absolute inset-0 p-8 flex flex-col justify-end text-left">
+            <span class="text-[10px] uppercase tracking-[0.3em] font-semibold text-gold-light mb-2.5">{cat.tag}</span>
+            <h3 class="font-serif text-2xl md:text-[27px] text-cream leading-tight mb-2">{cat.title}</h3>
+            <p class="text-xs text-stone-300 font-light line-clamp-2 mb-5 leading-relaxed max-w-[240px]">{cat.subtitle}</p>
+            <span class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-cream group-hover:text-gold-light transition-colors">
+              Shop the Edit
+              <span class="w-7 h-7 rounded-full border border-cream/40 flex items-center justify-center transition-all duration-300 group-hover:bg-gold group-hover:border-gold group-hover:translate-x-1.5">→</span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+
+  <!-- The Edit: filters, sort & product grid -->
+  <section id="shop" class="max-w-7xl mx-auto px-6 lg:px-8 pb-8 scroll-mt-28">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">The Edit</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-normal text-ink mt-2">
+          Trending Verified Drops
+          <span id="gridCount" class="font-sans text-xs uppercase tracking-[0.2em] text-stone-400 ml-3 align-middle">{products.length} pieces</span>
+        </h2>
+      </div>
+
+      <label class="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-stone-500 font-semibold">
+        Sort
+        <div class="relative">
+          <select id="sortSelect" class="appearance-none bg-white border border-stone-200 rounded-full pl-5 pr-10 py-2.5 text-stone-700 text-[11px] uppercase tracking-[0.14em] font-semibold focus:outline-none focus:border-gold cursor-pointer transition-colors">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="discount">Biggest Discount</option>
+            <option value="rating">Top Rated</option>
+          </select>
+          <svg class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-stone-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </label>
+    </div>
+
+    <div id="filterPills" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+      {pills.map((pill, idx) => (
+        <button
+          type="button"
+          data-pill={pill}
+          class={`shrink-0 px-5 py-2.5 rounded-full text-[11px] uppercase tracking-[0.14em] transition-all duration-300 ${
+            idx === 0
+              ? 'bg-ink text-cream font-semibold shadow-float'
+              : 'bg-white border border-stone-200 text-stone-500 hover:border-stone-400 hover:text-ink font-medium'
+          }`}
+        >
+          {pill}
+        </button>
+      ))}
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-7">
+      {products.map((p, i) => <ProductCard p={p} index={i} />)}
+    </div>
+
+    <div id="gridEmpty" class="hidden text-center py-24">
+      <p class="font-serif text-2xl text-ink">This shelf is empty</p>
+      <p class="text-sm text-stone-400 mt-2">No pieces match this edit yet — explore all picks instead.</p>
+    </div>
+  </section>
+
+  <!-- New Arrivals rail -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-16">
+    <div class="flex items-end justify-between mb-8 reveal">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Fresh on the Rack</span>
+        <h2 class="font-serif text-2xl md:text-4xl font-normal text-ink mt-1.5">New Arrivals</h2>
+      </div>
+      <a href="/shop" class="text-[10px] uppercase tracking-[0.22em] font-semibold text-stone-500 hover:text-gold-dark transition-colors">Shop All →</a>
+    </div>
+    <div class="grid grid-flow-col auto-cols-[64%] sm:auto-cols-[36%] lg:auto-cols-[23%] gap-4 md:gap-6 overflow-x-auto no-scrollbar snap-x pb-2 reveal">
+      {newArrivals.map((p, i) => <div class="snap-start"><ProductCard p={p} index={i} /></div>)}
+    </div>
+  </section>
+
+  <!-- Recently viewed (client-rendered, hidden when empty) -->
+  <section id="recentRail" class="max-w-7xl mx-auto px-6 lg:px-8 pb-16 hidden">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Pick Up Where You Left</span>
+        <h2 class="font-serif text-2xl md:text-4xl font-normal text-ink mt-1.5">Recently Viewed</h2>
+      </div>
+    </div>
+    <div id="recentRailItems" class="flex gap-4 md:gap-5 overflow-x-auto no-scrollbar snap-x pb-2"></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-20">
+    <div class="text-center mb-10 reveal">
+      <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-dark">Word on the Street</span>
+      <h2 class="font-serif text-2xl md:text-4xl font-normal text-ink mt-1.5">Loved & Re-Ordered</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {TESTIMONIALS.map((t, i) => (
+        <figure class="antigravity-card p-7 flex flex-col reveal" style={`transition-delay:${i * 90}ms`}>
+          <div class="flex gap-1 mb-4 text-gold">
+            {[0, 1, 2, 3, 4].map(() => (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            ))}
+          </div>
+          <blockquote class="text-sm text-stone-600 font-light leading-relaxed flex-1">"{t.quote}"</blockquote>
+          <figcaption class="mt-5 pt-4 border-t border-stone-200/70">
+            <p class="text-[13px] font-semibold text-ink">{t.name} <span class="font-normal text-stone-400">· {t.city}</span></p>
+            <p class="text-[11px] text-gold-dark mt-0.5">{t.piece}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- Perks -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {PERKS.map((perk, i) => (
+        <div class="antigravity-card p-7 reveal" style={`transition-delay:${i * 80}ms`}>
+          <div class="w-11 h-11 rounded-full bg-gold/10 border border-gold/25 flex items-center justify-center text-gold-dark mb-5">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={perk.icon}></svg>
+          </div>
+          <h3 class="font-serif text-lg text-ink">{perk.title}</h3>
+          <p class="text-xs text-stone-500 font-light leading-relaxed mt-2">{perk.copy}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Inner circle CTA -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-4">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ink text-center px-8 py-20 grain reveal">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] rounded-full bg-gold/20 blur-[120px]"></div>
+      <div class="relative z-10">
+        <span class="text-[10px] uppercase tracking-[0.32em] text-gold font-semibold">The Inner Circle</span>
+        <h2 class="font-serif text-3xl md:text-5xl text-cream mt-3">Drops land here first.</h2>
+        <p class="text-stone-400 text-sm font-light max-w-md mx-auto mt-4 leading-relaxed">
+          Early access to weekly edits, secret sample sales and exclusive drops — straight to your inbox.
+        </p>
+        <form id="innerCircleForm" class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+          <input
+            type="email"
+            required
+            placeholder="your@email.com"
+            class="w-full sm:flex-1 px-6 py-4 rounded-full bg-white/[0.07] border border-stone-700 text-cream placeholder:text-stone-500 text-sm focus:outline-none focus:border-gold transition-colors"
+          />
+          <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-ink text-[11px] uppercase tracking-[0.22em] font-bold hover:bg-gold-light transition-colors">
+            Join Free
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product registry for /js/app.js (inlined before the deferred app script) -->
+  <script id="catalog-data" type="application/json" set:html={catalogJSON}></script>
+  <script is:inline>
+    window.__SHELF_PRODUCTS__ = JSON.parse(document.getElementById('catalog-data').textContent);
+
+    // Inner-circle signup
+    document.getElementById('innerCircleForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.currentTarget.outerHTML =
+        '<p class="text-gold-light text-sm tracking-wide py-4">✦ Welcome to the inner circle — first drop lands this Friday.</p>';
+    });
+
+    // ── Deals countdown (resets at local midnight) ──
+    (function dealsTimer() {
+      const el = document.getElementById('dealTimer');
+      if (!el) return;
+      const tick = () => {
+        const now = new Date();
+        const end = new Date(now);
+        end.setHours(24, 0, 0, 0);
+        const s = Math.max(0, Math.floor((end - now) / 1000));
+        const h = String(Math.floor(s / 3600)).padStart(2, '0');
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        el.textContent = `${h}:${m}:${sec}`;
+      };
+      tick();
+      clearInterval(window.__dealTick); window.__dealTick = setInterval(tick, 1000);
+    })();
+
+    // ── Deals quick "Add to Bag" buttons ──
+    document.querySelectorAll('[data-deal-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.SHELF?.addToCart(Number(btn.dataset.dealAdd) || btn.dataset.dealAdd, null, 1);
+        const old = btn.textContent;
+        btn.textContent = '✓ In Your Bag';
+        btn.classList.add('bg-ink', 'text-cream');
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.classList.remove('bg-ink', 'text-cream');
+        }, 1400);
+      });
+    });
+
+    // ── Recently viewed rail (from SHELF.recordRecent) ──
+    (function recentRail() {
+      let ids = [];
+      try { ids = JSON.parse(localStorage.getItem('shef_recent_v1') || '[]'); } catch {}
+      if (!ids.length) return;
+      const byId = new Map(window.__SHELF_PRODUCTS__.map((p) => [String(p.id), p]));
+      const money = (v) => `₹${Math.round(Number(v || 0)).toLocaleString('en-IN')}`;
+      const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const items = ids.map((id) => byId.get(String(id))).filter(Boolean).slice(0, 8);
+      if (!items.length) return;
+      document.getElementById('recentRailItems').innerHTML = items.map((p) => `
+        <a href="/product/${encodeURIComponent(p.id)}" class="snap-start shrink-0 w-36 md:w-44 group">
+          <span class="block aspect-[3/4] rounded-2xl overflow-hidden bg-stone-100 shadow-float group-hover:shadow-lift transition-shadow duration-500">
+            <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </span>
+          <span class="block text-[12px] font-medium text-ink mt-2.5 line-clamp-1">${esc(p.title)}</span>
+          <span class="block text-[12px] font-bold text-ink">${money(p.price)}</span>
+        </a>`).join('');
+      document.getElementById('recentRail').classList.remove('hidden');
+    })();
+  </script>
 </Layout>
