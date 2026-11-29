@@ -1,0 +1,207 @@
+---
+// SculpturalBodycon.astro - Chamber 10: Sculptural Bodycon Vault & Ribbed Knit Gowns
+---
+
+<div class="relative w-full rounded-3xl overflow-hidden border border-border-hairline bg-studio-floor/30 shadow-xl">
+  <!-- Viewport Canvas Stage -->
+  <section class="relative w-full h-[680px] md:h-[760px] overflow-hidden select-none" id="bodyconStage">
+    <!-- Studio 3D Canvas Background -->
+    <div 
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out" 
+      id="bodyconViewportBg" 
+      style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOO1-m0Q2yLW9LLmo4QC1spflOGzTAGc0Poz7LA6O5nBCeyT4UQEDnp7FJ4UV6dkc5OKlrWiRk10i8Vp14cFBc2E6NQCIneCuJ0wqvORBoL6baOg9xMQRjfFmMNBJ1L5t7XZw2CaHg9xNZMGDeMn8SfXrEFA-q1-jrg0RW_alkEpNWA9vPJmLeNr68HBCUIlRdcGPrNFvf31auzmbY5gFy_rf8JE9TemnQmN5igMHpf2Wc02vaXZS6Rw');"
+    >
+      <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/30 pointer-events-none"></div>
+    </div>
+
+    <!-- Top HUD Telemetry -->
+    <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2">
+        <div class="luxe-card px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-2 text-xs font-semibold text-text-primary">
+          <span class="w-2 h-2 rounded-full bg-amber-600 animate-pulse"></span>
+          <span>Chamber 10 · Sculptural Bodycon Vault</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+          <span class="material-symbols-outlined text-[14px] text-accent-blue">straighten</span>
+          <span>480 GSM ORGANIC RIBBED MODAL</span>
+        </div>
+      </div>
+
+      <button onclick="rotateBodyconStage()" class="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline text-xs font-bold text-text-primary hover:text-accent-blue transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
+        <span class="material-symbols-outlined text-[15px]">rotate_right</span>
+        <span>Orbit Turntable</span>
+      </button>
+    </div>
+
+    <!-- Spatial Hotspots -->
+    <div class="absolute inset-0 pointer-events-none z-20">
+      <div class="absolute top-[40%] left-[30%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectBodyconItem(0)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-amber-600 hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Cutout Ribbed Gown · ₹6,499
+          </span>
+        </button>
+      </div>
+
+      <div class="absolute top-[36%] left-[50%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectBodyconItem(1)" class="w-8 h-8 rounded-full bg-amber-600 text-white shadow-lg flex items-center justify-center animate-pulse hover:scale-110 transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">star</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Fluid Backless Midi · ₹5,899
+          </span>
+        </button>
+      </div>
+
+      <div class="absolute top-[44%] left-[70%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectBodyconItem(2)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-amber-600 hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Structured Bodysuit · ₹3,299
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Inspect Dossier Drawer -->
+    <aside class="absolute top-18 right-4 md:right-8 z-30 w-[calc(100%-32px)] sm:w-[360px] luxe-card p-6 rounded-3xl shadow-2xl transition-all duration-300 bg-white/95" id="bodyconDrawer">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+            <span class="text-[11px] font-bold text-text-muted" id="bcSlotTag">Vault Plinth 02</span>
+          </div>
+          <h3 class="text-base font-bold text-text-primary mt-0.5" id="bcItemTitle">Fluid Draped Backless Midi</h3>
+        </div>
+        <button onclick="document.getElementById('bodyconDrawer').classList.toggle('hidden')" class="w-7 h-7 rounded-full bg-studio-floor flex items-center justify-center text-text-muted hover:text-text-primary cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <!-- Macro Preview Card -->
+      <div class="relative w-full h-44 rounded-2xl overflow-hidden bg-studio-floor mb-3 group">
+        <img 
+          id="bcPreviewImg"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfJimBMMTz4nLJ8LVW6wG2-W_Vp-95J9gRbYrLfDjwXG0LG8D_KBwR_xil3J0gpcnLta_w834AQ4CUsZo_JcZ0y-p4KpD_Sq19IYCz64NWcTsEurtX1V7x8e7V5EPRsS3bolD70-zy0erzLeORE_WFxmlFDggKff58OXq7Fh4zKGOBrZGDZTeQReSI2iT8YddrE43F_GeiPT-nM3umlpaJFyjiYkiC8TeMD7hSWYrUN-M84oAlu1D_QeQ617BRbqrB0L8" 
+          alt="Fluid Draped Backless Midi" 
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-mono text-text-primary border border-border-hairline font-bold">
+          VAULT: DRP-BCON-02
+        </div>
+      </div>
+
+      <!-- Pricing & Metadata -->
+      <div class="flex items-baseline justify-between mb-3">
+        <div>
+          <div class="text-xl font-bold text-text-primary font-mono" id="bcPrice">₹5,899</div>
+          <div class="text-[11px] text-text-muted">Sculptural Seamless Knit</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] font-bold text-amber-600">Haute Edition</div>
+          <div class="text-[10px] text-text-muted font-medium">Contour rib structure</div>
+        </div>
+      </div>
+
+      <!-- Color Swatches -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between text-xs mb-1.5 font-medium">
+          <span class="text-text-muted">Selected Clay Tint</span>
+          <span class="text-text-primary font-bold" id="bcColorLabel">Terracotta Clay</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setBodyconColor('Terracotta Clay', '#D97746')" class="w-6 h-6 rounded-full bg-[#D97746] ring-2 ring-accent-blue ring-offset-2 transition-all cursor-pointer" title="Terracotta"></button>
+          <button onclick="setBodyconColor('Obsidian Noir', '#111111')" class="w-6 h-6 rounded-full bg-[#111111] ring-1 ring-border-hairline ring-offset-1 hover:ring-accent-blue transition-all cursor-pointer" title="Obsidian"></button>
+          <button onclick="setBodyconColor('Warm Sand', '#E5D9C5')" class="w-6 h-6 rounded-full bg-[#E5D9C5] ring-1 ring-border-hairline ring-offset-1 hover:ring-accent-blue transition-all cursor-pointer" title="Warm Sand"></button>
+          <button onclick="setBodyconColor('Sage Olive', '#8A9A86')" class="w-6 h-6 rounded-full bg-[#8A9A86] ring-1 ring-border-hairline ring-offset-1 hover:ring-accent-blue transition-all cursor-pointer" title="Sage Olive"></button>
+        </div>
+      </div>
+
+      <!-- CTA Actions -->
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border-hairline">
+        <button 
+          onclick="openSpatialCart(document.getElementById('bcItemTitle').innerText, 5899, document.getElementById('bcPreviewImg').src)" 
+          class="py-2.5 rounded-full bg-text-primary text-white text-xs font-bold hover:bg-accent-blue transition-all shadow-md cursor-pointer text-center"
+        >
+          Add to Bag
+        </button>
+        <a 
+          href="/3d-showroom?chamber=mirror" 
+          class="py-2.5 rounded-full bg-studio-floor text-text-primary text-xs font-bold hover:bg-white border border-border-hairline transition-all text-center"
+        >
+          Virtual Try-On
+        </a>
+      </div>
+    </aside>
+
+    <!-- Bottom Carousel Selector -->
+    <div class="absolute bottom-4 left-4 right-4 z-20 overflow-x-auto no-scrollbar flex items-center gap-3">
+      <button onclick="selectBodyconItem(0)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 hover:border-amber-600 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-amber-600 text-xs">01</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Cutout Ribbed Gown</div>
+          <div class="text-[11px] text-text-muted font-mono">₹6,499</div>
+        </div>
+      </button>
+      <button onclick="selectBodyconItem(1)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 border-amber-600 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-amber-600/15 text-amber-600 flex items-center justify-center font-bold text-xs">02</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Fluid Backless Midi</div>
+          <div class="text-[11px] text-amber-600 font-bold font-mono">₹5,899</div>
+        </div>
+      </button>
+      <button onclick="selectBodyconItem(2)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 hover:border-amber-600 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-amber-600 text-xs">03</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Structured Bodysuit</div>
+          <div class="text-[11px] text-text-muted font-mono">₹3,299</div>
+        </div>
+      </button>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  const BODYCON_ITEMS = [
+    { 
+      title: "Cutout Ribbed Gown", 
+      price: "₹6,499", 
+      slot: "Plinth 01 · Asymmetric", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAUszWeQppyDVoexAK1iiFBVKX7vVnFTxsila51LiGXpJP7kxI46FYQZ4baNsayiWRQk1f67COGbHmFGN50_3x81kS6haWgyBMnTwHxtbHl0c3cpCcc4Ix0BdLfVlxn1LIBisW9X67Kss66o6HutyreHh9IaK51wMKnmXpvKOaTGnux_Xd2yg7U2oe4h5uBf8bPlR6XCbHeKZLhW7QXcXzkbsq4W1l244FpMCuLG9kocHhfKeaW4OUlyGxt2Udy6lmQ4kE" 
+    },
+    { 
+      title: "Fluid Draped Backless Midi", 
+      price: "₹5,899", 
+      slot: "Plinth 02 · Terracotta Clay", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCfJimBMMTz4nLJ8LVW6wG2-W_Vp-95J9gRbYrLfDjwXG0LG8D_KBwR_xil3J0gpcnLta_w834AQ4CUsZo_JcZ0y-p4KpD_Sq19IYCz64NWcTsEurtX1V7x8e7V5EPRsS3bolD70-zy0erzLeORE_WFxmlFDggKff58OXq7Fh4zKGOBrZGDZTeQReSI2iT8YddrE43F_GeiPT-nM3umlpaJFyjiYkiC8TeMD7hSWYrUN-M84oAlu1D_QeQ617BRbqrB0L8" 
+    },
+    { 
+      title: "Structured Shoulder Bodysuit", 
+      price: "₹3,299", 
+      slot: "Plinth 03 · Obsidian Contour", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDgy9XV3aKj-Fz61NHF-GdZHsJXiT-6paeCpfa5PMUrS0xjTbScRM6LVLSfqoxsl7ZXtrUWhr3w0GVJpvLum98qWlEKUMjTICOiF_plTDqapTsiTixRhqKkO-10zcwgOS8HsDqIJySsFMaTnzcQzNWePbzCUvoBgTbiSdqfWY0xfcIb6-DHer_f-Bhhsnue6vBEJLjx2fZ7l774MffLtQzgM8DNZaYrILauIpCH88JesL-30U6HuDBDBL7O22Z9xWW3kCA" 
+    }
+  ];
+
+  let bcRot = 0;
+  function rotateBodyconStage() {
+    bcRot = (bcRot + 45) % 360;
+    const bg = document.getElementById('bodyconViewportBg');
+    if (bg) bg.style.transform = `scale(1.04) rotate(${bcRot / 20}deg)`;
+  }
+
+  function selectBodyconItem(idx) {
+    const item = BODYCON_ITEMS[idx];
+    if (!item) return;
+    document.getElementById('bcItemTitle').innerText = item.title;
+    document.getElementById('bcPrice').innerText = item.price;
+    document.getElementById('bcSlotTag').innerText = item.slot;
+    document.getElementById('bcPreviewImg').src = item.img;
+    const drawer = document.getElementById('bodyconDrawer');
+    if (drawer) drawer.classList.remove('hidden');
+  }
+
+  function setBodyconColor(name, hex) {
+    document.getElementById('bcColorLabel').innerText = name;
+  }
+</script>

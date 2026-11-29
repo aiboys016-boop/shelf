@@ -1,0 +1,366 @@
+---
+// SneakerPavilion.astro - Sculptural Footwear Pavilion (Chamber 04)
+// Enhanced with Three.js r125 WebGL Pavilion Engine from reference_3d_showroom/three.js_3
+---
+
+<div class="relative w-full rounded-3xl overflow-hidden select-none flex flex-col justify-between bg-studio-floor/40 border border-border-hairline shadow-2xl">
+  <!-- Top HUD Bar & Engine Switcher -->
+  <div class="relative z-30 w-full px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3 pointer-events-auto bg-gradient-to-b from-bg-tint via-bg-tint/80 to-transparent">
+    <div class="flex items-center gap-2">
+      <div class="luxe-card px-4 py-2 rounded-full shadow-sm flex items-center gap-2 text-xs font-semibold text-text-primary">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent-blue animate-pulse"></span>
+        <span class="font-bold tracking-wide">CHAMBER 04 · SCULPTURAL FOOTWEAR PAVILION</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+        <span class="material-symbols-outlined text-[14px] text-accent-blue">orbit</span>
+        <span>Ray-Traced Plinths 60FPS</span>
+      </div>
+    </div>
+
+    <!-- Mode Switcher: Photorealistic vs 60 FPS WebGL Engine -->
+    <div class="flex items-center gap-2">
+      <div class="flex items-center p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-xs">
+        <button id="sp-mode-photo-btn" onclick="toggleSneakerMode('photo')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer">
+          ✨ Plinth Gallery
+        </button>
+        <button id="sp-mode-webgl-btn" onclick="toggleSneakerMode('webgl')" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer">
+          🧊 60 FPS WebGL
+        </button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline text-xs font-bold text-text-primary shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>3 Display Plinths</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPORT 1: Photorealistic Photographic Environment Stage -->
+  <div id="sp-photo-viewport" class="relative w-full h-[620px] md:h-[700px] overflow-hidden">
+    <!-- Spatial Canvas Photographic Environment -->
+    <img 
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg" 
+      alt="Architectural footwear showroom with classical terracotta arches, curved plinths, and futuristic chunky sneakers"
+      class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/40 pointer-events-none"></div>
+
+    <!-- Plinth Hotspots in 3D Space -->
+    <div class="absolute inset-0 z-10 pointer-events-none">
+      <!-- Plinth 01: Center Cybernetic Chunky -->
+      <div class="absolute top-[68%] left-[52%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto">
+        <button onclick="selectSneakerPlinth(0)" class="relative flex items-center justify-center cursor-pointer">
+          <div class="absolute w-12 h-12 rounded-full bg-accent-blue/20 animate-ping"></div>
+          <div class="w-8 h-8 rounded-full bg-white shadow-xl flex items-center justify-center transition-transform group-hover:scale-125 border border-border-hairline">
+            <div class="w-3.5 h-3.5 rounded-full bg-accent-blue"></div>
+          </div>
+        </button>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white/95 backdrop-blur-md rounded-full shadow-lg whitespace-nowrap opacity-90 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-2 border border-border-hairline">
+          <span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+          <span class="text-xs font-bold text-text-primary">Plinth 01 · Cybernetic Chunky Runner · ₹6,499</span>
+        </div>
+      </div>
+
+      <!-- Plinth 02: Left Sand Dune Sculpt -->
+      <div class="absolute top-[64%] left-[28%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto">
+        <button onclick="selectSneakerPlinth(1)" class="relative flex items-center justify-center cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center transition-transform group-hover:scale-125 border border-border-hairline">
+            <div class="w-3 h-3 rounded-full bg-primary"></div>
+          </div>
+        </button>
+        <div class="absolute bottom-9 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white/95 backdrop-blur-md rounded-full shadow-lg whitespace-nowrap opacity-90 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-2 border border-border-hairline">
+          <span class="w-2 h-2 rounded-full bg-stone-500"></span>
+          <span class="text-xs font-bold text-text-primary">Plinth 02 · Sand Dune YZY Sculpt · ₹5,999</span>
+        </div>
+      </div>
+
+      <!-- Plinth 03: Right Archival Trainer -->
+      <div class="absolute top-[67%] left-[71%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto">
+        <button onclick="selectSneakerPlinth(2)" class="relative flex items-center justify-center cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center transition-transform group-hover:scale-125 border border-border-hairline">
+            <div class="w-3 h-3 rounded-full bg-primary"></div>
+          </div>
+        </button>
+        <div class="absolute bottom-9 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white/95 backdrop-blur-md rounded-full shadow-lg whitespace-nowrap opacity-90 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-2 border border-border-hairline">
+          <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+          <span class="text-xs font-bold text-text-primary">Plinth 03 · Archival Retro Trainer · ₹4,799</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPORT 2: Real 60 FPS Three.js WebGL Pavilion Engine Mode -->
+  <div id="sp-webgl-viewport" class="relative w-full h-[620px] md:h-[700px] hidden overflow-hidden bg-[#FCEFED] cursor-grab active:cursor-grabbing">
+    <div id="sp-threejs-canvas" class="w-full h-full"></div>
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm pointer-events-none text-text-muted text-[11px] font-bold z-20">
+      <span class="material-symbols-outlined text-[15px] text-accent-blue">layers</span>
+      <span>Three.js Physical Glass Portals • Parallax Camera Drift • 60 FPS</span>
+    </div>
+  </div>
+
+  <!-- Floating Sneaker Inspection Modal Sheet -->
+  <aside id="sneakerSheet" class="absolute right-6 top-20 z-40 w-full max-w-[360px] bg-white/95 backdrop-blur-xl rounded-[28px] p-6 shadow-2xl border border-border-hairline flex flex-col gap-4 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3 pb-2 border-b border-border-hairline/60">
+      <div>
+        <span class="text-[11px] font-bold text-accent-blue tracking-wider uppercase">Footwear Dossier</span>
+        <h2 id="sneakerTitle" class="text-base font-bold text-text-primary tracking-tight mt-0.5">
+          Cybernetic Chunky Sole Runner
+        </h2>
+        <p id="sneakerDesc" class="text-xs text-text-muted mt-0.5">
+          Sculpted EVA midsole · Articulated ripstop upper
+        </p>
+      </div>
+      <button onclick="document.getElementById('sneakerSheet').classList.toggle('hidden')" aria-label="close" class="w-8 h-8 rounded-full bg-studio-floor flex items-center justify-center text-text-primary hover:bg-text-primary hover:text-white transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <!-- Preview Image -->
+    <div class="relative w-full h-36 rounded-2xl overflow-hidden bg-studio-floor">
+      <img id="sneakerImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg" alt="Sneaker Preview" class="w-full h-full object-cover" />
+    </div>
+
+    <div class="flex items-baseline justify-between py-2 px-4 rounded-2xl bg-studio-floor/60">
+      <span id="sneakerPrice" class="text-xl font-bold text-text-primary font-mono">₹6,499</span>
+      <span class="text-xs font-semibold text-emerald-600">Free COD Express</span>
+    </div>
+
+    <!-- Euro Sizes -->
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs text-text-muted font-medium">Available Euro Sizes</span>
+      <div class="grid grid-cols-4 gap-2">
+        <button onclick="selectSneakerSize(this)" class="sp-size-btn py-1.5 rounded-full border border-border-hairline text-xs font-semibold hover:border-accent-blue transition-colors cursor-pointer">40</button>
+        <button onclick="selectSneakerSize(this)" class="sp-size-btn py-1.5 rounded-full bg-text-primary text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">41</button>
+        <button onclick="selectSneakerSize(this)" class="sp-size-btn py-1.5 rounded-full border border-border-hairline text-xs font-semibold hover:border-accent-blue transition-colors cursor-pointer">42</button>
+        <button onclick="selectSneakerSize(this)" class="sp-size-btn py-1.5 rounded-full border border-border-hairline text-xs font-semibold hover:border-accent-blue transition-colors cursor-pointer">43</button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col gap-2 pt-1">
+      <button onclick="addSneakerToBag()" class="w-full py-3 rounded-full bg-text-primary text-white font-bold text-xs shadow-md hover:bg-accent-blue transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">shopping_bag</span>
+        <span>Add to Bag — Direct COD</span>
+      </button>
+      <a href="/3d-showroom?chamber=mirror" class="w-full py-2.5 rounded-full bg-studio-floor hover:bg-white text-text-primary border border-border-hairline text-xs font-bold flex items-center justify-center gap-2 transition-all text-center">
+        <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
+        <span>Try On with Outfits</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Bottom Guidance Pill -->
+  <div class="relative z-20 w-full flex items-center justify-center pb-5 pointer-events-none">
+    <div class="px-5 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline flex items-center gap-2 text-text-muted">
+      <span class="material-symbols-outlined text-[16px] text-accent-blue">touch_app</span>
+      <span class="text-xs font-medium">Click any glowing plinth pin in 3D space to inspect archival silhouettes</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const sneakerItems = [
+    { 
+      title: 'Cybernetic Chunky Sole Runner', 
+      price: '₹6,499', 
+      numPrice: 6499,
+      desc: 'Sculpted EVA midsole · Articulated ripstop upper',
+      img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg'
+    },
+    { 
+      title: 'Sand Dune YZY Sculpt', 
+      price: '₹5,999', 
+      numPrice: 5999,
+      desc: 'Monolithic foam core · Sand wash organic pigment',
+      img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZNzmk8EqyjrGceMNj9nnlmQkJX3Qn-HXMltGCwIRHqOBZUJBcT9BQeWMQHiarSWYBupNxUjwNQf1Gk3pjVUBladcYnOuCfB33XuISfrLpvMLjh-c1W6j6ruYDK9Pv90M_0uSDbiiTaCFHr7OxdboHGNtub3LYvujDDwSNDn2T9Xryn-RaIKhBtt_g4tn9Gb-jKJPCsHl8KLGHNz0oAQyGUwhzs5LjNppfp4DsWvEq1uSHDYCG2tClaw'
+    },
+    { 
+      title: 'Archival Retro Trainer', 
+      price: '₹4,799', 
+      numPrice: 4799,
+      desc: 'Gum sole heritage runner · Premium suede & mesh',
+      img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDgkjx5hZUL7c3UUaklsLHgEX2HXuG7yL3n3cecNzOTVw6OwJhabwZ9SxuDddV03Mnagyd4Yj5D2nQhfZyfCqbk1sK8BVSEM8tfq5gQ3WGvi93zhXXZNmUo8K0erj-udngNoi50Z8jFP3-KAAkkToI4jqWdPZvlbzsjY5PficK1qozASSjFZ4rSYKMi5TZLqqEbNHkZjRlnmS7FWL153RbstMYJqeZVZO1yU_v5USk9zou0ymk4dworgw'
+    }
+  ];
+
+  let currentSneakerIdx = 0;
+
+  function selectSneakerPlinth(idx) {
+    currentSneakerIdx = idx;
+    const item = sneakerItems[idx];
+    if (!item) return;
+    document.getElementById('sneakerTitle').textContent = item.title;
+    document.getElementById('sneakerPrice').textContent = item.price;
+    document.getElementById('sneakerDesc').textContent = item.desc;
+    document.getElementById('sneakerImg').src = item.img;
+    const sheet = document.getElementById('sneakerSheet');
+    if (sheet.classList.contains('hidden')) sheet.classList.remove('hidden');
+  }
+
+  function selectSneakerSize(btn) {
+    const btns = document.querySelectorAll('.sp-size-btn');
+    btns.forEach(b => {
+      b.className = 'sp-size-btn py-1.5 rounded-full border border-border-hairline text-xs font-semibold hover:border-accent-blue transition-colors cursor-pointer';
+    });
+    btn.className = 'sp-size-btn py-1.5 rounded-full bg-text-primary text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+  }
+
+  function addSneakerToBag() {
+    const item = sneakerItems[currentSneakerIdx];
+    if (item && window.openSpatialCart) {
+      window.openSpatialCart(item.title, item.numPrice, item.img);
+    }
+  }
+
+  // Engine Mode Switcher: Photo vs Three.js WebGL
+  let sneakerThreeInitialized = false;
+
+  function toggleSneakerMode(mode) {
+    const photoVp = document.getElementById('sp-photo-viewport');
+    const webglVp = document.getElementById('sp-webgl-viewport');
+    const photoBtn = document.getElementById('sp-mode-photo-btn');
+    const webglBtn = document.getElementById('sp-mode-webgl-btn');
+
+    if (mode === 'webgl') {
+      photoVp.classList.add('hidden');
+      webglVp.classList.remove('hidden');
+
+      photoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer';
+      webglBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer';
+
+      if (!sneakerThreeInitialized) {
+        initSneakerThreeJS();
+        sneakerThreeInitialized = true;
+      }
+    } else {
+      webglVp.classList.add('hidden');
+      photoVp.classList.remove('hidden');
+
+      webglBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer';
+      photoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer';
+    }
+  }
+
+  // Real Three.js r125 Pavilion Glass Portal Engine
+  function initSneakerThreeJS() {
+    const container = document.getElementById('sp-threejs-canvas');
+    if (!container || typeof THREE === 'undefined') return;
+
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || 640;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#FCEFED');
+    scene.fog = new THREE.FogExp2('#FCEFED', 0.035);
+
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 1000);
+    camera.position.set(0, 1.8, 6.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xFFE6E2, 0.85);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xFFF8F6, 1.4);
+    keyLight.position.set(5, 12, 6);
+    keyLight.castShadow = true;
+    scene.add(keyLight);
+
+    // Ground Floor
+    const floorGeo = new THREE.PlaneGeometry(60, 60);
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0xF4EAE7,
+      roughness: 0.3,
+      metalness: 0.06
+    });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.1;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Pavilions Group
+    const pavilionsGroup = new THREE.Group();
+    scene.add(pavilionsGroup);
+
+    const doorsData = [
+      { id: 'runner', color: 0x2F6BFF, x: -2.8, name: 'Cybernetic Runner' },
+      { id: 'sculpt', color: 0xD8B4A6, x: 0, name: 'Sand Dune Sculpt' },
+      { id: 'retro', color: 0xD97706, x: 2.8, name: 'Archival Trainer' }
+    ];
+
+    doorsData.forEach(d => {
+      const doorGroup = new THREE.Group();
+      doorGroup.position.set(d.x, 1.6, 0);
+
+      // Frame
+      const frameGeo = new THREE.BoxGeometry(2.0, 3.4, 0.22);
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0xEAECEF, roughness: 0.25, metalness: 0.1 });
+      const frame = new THREE.Mesh(frameGeo, frameMat);
+      frame.castShadow = true;
+      frame.receiveShadow = true;
+      doorGroup.add(frame);
+
+      // Inner Glass Portal
+      const glassGeo = new THREE.PlaneGeometry(1.7, 3.1);
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(d.color),
+        roughness: 0.4,
+        transmission: 0.6,
+        transparent: true,
+        opacity: 0.88
+      });
+      const glass = new THREE.Mesh(glassGeo, glassMat);
+      glass.position.z = 0.12;
+      doorGroup.add(glass);
+
+      // Sculptural Footwear Geometry Plinth inside portal
+      const plinthGeo = new THREE.CylinderGeometry(0.45, 0.5, 0.4, 32);
+      const plinthMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3 });
+      const plinth = new THREE.Mesh(plinthGeo, plinthMat);
+      plinth.position.set(0, -0.6, 0.25);
+      doorGroup.add(plinth);
+
+      // Sole Mesh
+      const soleGeo = new THREE.BoxGeometry(0.7, 0.22, 0.35);
+      const soleMat = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.4, metalness: 0.2 });
+      const sole = new THREE.Mesh(soleGeo, soleMat);
+      sole.position.set(0, -0.3, 0.25);
+      doorGroup.add(sole);
+
+      pavilionsGroup.add(doorGroup);
+    });
+
+    // Parallax Mouse Interaction
+    let mouse = { nx: 0, ny: 0 };
+    window.addEventListener('mousemove', (e) => {
+      mouse.nx = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.ny = -((e.clientY / window.innerHeight) * 2 - 1);
+    });
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || 640;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    function spLoop() {
+      requestAnimationFrame(spLoop);
+      // Smooth parallax camera drift
+      camera.position.x += (mouse.nx * 0.8 - camera.position.x) * 0.05;
+      camera.position.y += (1.8 + mouse.ny * 0.4 - camera.position.y) * 0.05;
+      camera.lookAt(0, 1.4, 0);
+
+      renderer.render(scene, camera);
+    }
+    spLoop();
+  }
+</script>

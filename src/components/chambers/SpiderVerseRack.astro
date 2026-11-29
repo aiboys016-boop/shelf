@@ -1,0 +1,227 @@
+---
+// SpiderVerseRack.astro - Chamber 09: Spider-Verse & Cyber Athletic Rack
+---
+
+<div class="relative w-full rounded-3xl overflow-hidden border border-border-hairline bg-studio-floor/30 shadow-xl">
+  <!-- Viewport Canvas Stage -->
+  <section class="relative w-full h-[680px] md:h-[760px] overflow-hidden select-none" id="spiderStage">
+    <!-- Studio 3D Canvas Background -->
+    <div 
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out" 
+      id="spiderViewportBg" 
+      style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBttR8gpQBVyOMF4hc3PfyXGPaAZSPf8y5SYsxyRFpeSGDo77Hn2OA52_nEVhUXRHDkNG_aDKLIX5ItkBXAJ0dkWzGVhIJjb9qdD8ZRkpwaswlEiNJrVdKe9_582wxSPFeoe3mkUoJWlVFB9FsG6xPRkLG_37MeCitFfWCgKoL4GjmyPOL7sCqwJ0SFUY_X0sEG3tPSRPkEkCRbi4IVXJDSfOz1hvBkF3IZjYV3UYvkiim-CH1Og0a6kA');"
+    >
+      <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/30 pointer-events-none"></div>
+    </div>
+
+    <!-- Top HUD Telemetry & Filter Bar -->
+    <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2">
+        <div class="luxe-card px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-2 text-xs font-semibold text-text-primary">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span>Chamber 09 · Spider-Verse & Cyber Athletic</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+          <span class="material-symbols-outlined text-[14px] text-accent-blue">cyclone</span>
+          <span>CYBER WEAVE SERIES 01</span>
+        </div>
+      </div>
+
+      <!-- Segmented Category Switcher -->
+      <div class="flex items-center gap-1 p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-xs">
+        <button onclick="setSpiderCategory('unisex')" id="btn-sp-unisex" class="px-3 py-1 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs cursor-pointer">Unisex</button>
+        <button onclick="setSpiderCategory('menswear')" id="btn-sp-menswear" class="px-3 py-1 rounded-full text-xs font-medium text-text-muted hover:text-text-primary cursor-pointer">Men</button>
+        <button onclick="setSpiderCategory('womenswear')" id="btn-sp-womenswear" class="px-3 py-1 rounded-full text-xs font-medium text-text-muted hover:text-text-primary cursor-pointer">Women</button>
+      </div>
+    </div>
+
+    <!-- Spatial Hotspots Along the Rack -->
+    <div class="absolute inset-0 pointer-events-none z-20">
+      <!-- Hotspot 1: Classic Spider Compression -->
+      <div class="absolute top-[36%] left-[18%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectSpiderProduct(0)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-rose-600 hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Classic Spider Compression · ₹3,499
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 2: Stealth Venom Bodysuit -->
+      <div class="absolute top-[38%] left-[34%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectSpiderProduct(1)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-rose-600 hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Stealth Venom Bodysuit · ₹3,499
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 3: Oversized Cyber Web Jersey -->
+      <div class="absolute top-[33%] left-[54%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectSpiderProduct(2)" class="w-8 h-8 rounded-full bg-rose-600 text-white shadow-lg flex items-center justify-center animate-pulse hover:scale-110 transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">bolt</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Oversized Cyber Web Jersey · ₹4,299
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 4: Deep Indigo Spider Jersey -->
+      <div class="absolute top-[37%] left-[72%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectSpiderProduct(3)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-rose-600 hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Deep Indigo Mesh Jersey · ₹3,899
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Inspect Dossier Drawer -->
+    <aside class="absolute top-18 right-4 md:right-8 z-30 w-[calc(100%-32px)] sm:w-[360px] luxe-card p-6 rounded-3xl shadow-2xl transition-all duration-300 bg-white/95" id="spiderDrawer">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+            <span class="text-[11px] font-bold text-text-muted" id="spSlotTag">Rack Slot 03 · Cyber Webbing</span>
+          </div>
+          <h3 class="text-base font-bold text-text-primary mt-0.5" id="spItemTitle">Oversized Cyber Web Jersey</h3>
+        </div>
+        <button onclick="document.getElementById('spiderDrawer').classList.toggle('hidden')" class="w-7 h-7 rounded-full bg-studio-floor flex items-center justify-center text-text-muted hover:text-text-primary cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <!-- Macro Preview Card -->
+      <div class="relative w-full h-44 rounded-2xl overflow-hidden bg-studio-floor mb-3 group">
+        <img 
+          id="spPreviewImg"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzFH_2a70QGTwT58yCsZArrIf4qb9wKcFAXWJC2KgBY5sPYxY5TPIi27F1_LUad_NYhUN23QRlm_U1-sEPIPqFJrOZjtlT3kvQgWHc89g5sHtA5WkS-CBZ-czNwPn6gSKT70a6V8jXYOiiBAOFZLSTODyWF02PKQLMpMHpOQGXhxLnk9z-Yyu6GF1QJKpZfDRGqOdenxmrM9mPNeeb-At7tREuMG9hx787yrWhViPWKS1WmA3vV0w9dA" 
+          alt="Oversized Cyber Web Jersey" 
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-mono text-text-primary border border-border-hairline font-bold">
+          SERIES: SP-CYBER-01
+        </div>
+      </div>
+
+      <!-- Pricing & Metadata -->
+      <div class="flex items-baseline justify-between mb-3">
+        <div>
+          <div class="text-xl font-bold text-text-primary font-mono" id="spPrice">₹4,299</div>
+          <div class="text-[11px] text-text-muted">High-Elastic Cyber Compression</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] font-bold text-rose-600">Limited Capsule</div>
+          <div class="text-[10px] text-text-muted font-medium">Antibacterial 380 GSM mesh</div>
+        </div>
+      </div>
+
+      <!-- CTA Actions -->
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border-hairline">
+        <button 
+          onclick="openSpatialCart(document.getElementById('spItemTitle').innerText, 4299, document.getElementById('spPreviewImg').src)" 
+          class="py-2.5 rounded-full bg-text-primary text-white text-xs font-bold hover:bg-rose-600 transition-all shadow-md cursor-pointer text-center"
+        >
+          Add to Bag
+        </button>
+        <a 
+          href="/3d-showroom?chamber=mirror" 
+          class="py-2.5 rounded-full bg-studio-floor text-text-primary text-xs font-bold hover:bg-white border border-border-hairline transition-all text-center"
+        >
+          Virtual Try-On
+        </a>
+      </div>
+    </aside>
+
+    <!-- Bottom Carousel Selector -->
+    <div class="absolute bottom-4 left-4 right-4 z-20 overflow-x-auto no-scrollbar flex items-center gap-3">
+      <button onclick="selectSpiderProduct(0)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 hover:border-rose-500 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-rose-600 text-xs">01</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Classic Spider Compression</div>
+          <div class="text-[11px] text-text-muted font-mono">₹3,499</div>
+        </div>
+      </button>
+      <button onclick="selectSpiderProduct(1)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 hover:border-rose-500 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-rose-600 text-xs">02</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Stealth Venom Bodysuit</div>
+          <div class="text-[11px] text-text-muted font-mono">₹3,499</div>
+        </div>
+      </button>
+      <button onclick="selectSpiderProduct(2)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 border-rose-500 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center font-bold text-xs">03</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Cyber Web Jersey</div>
+          <div class="text-[11px] text-rose-600 font-bold font-mono">₹4,299</div>
+        </div>
+      </button>
+      <button onclick="selectSpiderProduct(3)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[210px] bg-white/90 hover:border-rose-500 transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-rose-600 text-xs">04</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Deep Indigo Jersey</div>
+          <div class="text-[11px] text-text-muted font-mono">₹3,899</div>
+        </div>
+      </button>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  const SPIDER_ITEMS = [
+    { 
+      title: "Classic Spider Compression", 
+      price: "₹3,499", 
+      priceNum: 3499, 
+      slot: "Slot 01 · Cyber Weave", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuATOFY0mvsdlUZdnsyna4VDPDWHtP04WO2F3f0Jp8mFKf9_3QtaMZXaeD8U2qhhVcxbnj1tOZ6VVVGvaQXtnz5SmPFL2iLNEMKUyssPcb_vEBJyI1DF8AqrF3Ir6g3xJ3YRfZpxMiIAcgYH_c9Dtppp5wMutejs9avbxWm4aRfkau_oNTF29Qr7A_fJbVfyknSmCNnMv2-43qJzQRIvriQlg7FkZb4uGWoonUNazOsC0_D15IQLj2TawQ" 
+    },
+    { 
+      title: "Stealth Venom Bodysuit", 
+      price: "₹3,499", 
+      priceNum: 3499, 
+      slot: "Slot 02 · Chrome Webbing", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAkdP6Ro7IGePpBHshMmJl3OT2w4Wh6RCVj9NfePlFpTpm9-QFwpLvNovCUwdDAx7f5MGm5T7spTZFh2kmLKPlYVk4MRmoh3dFW_-Xz5bHXoHLfgzeHnV-vjfUpCR59jKpACPYicM7jZhWgsLwjzeRKDDtT-lCk4fIM8ng-6ezGNkJno8ra_ckOWJmwMMVgnV1bjlKK2xLzRdaOPfV7s8_NgWEr1EqJJUM-RHzl_CG_G6AuVTQO4iqkiA" 
+    },
+    { 
+      title: "Oversized Cyber Web Jersey", 
+      price: "₹4,299", 
+      priceNum: 4299, 
+      slot: "Slot 03 · Pitch Black", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAzFH_2a70QGTwT58yCsZArrIf4qb9wKcFAXWJC2KgBY5sPYxY5TPIi27F1_LUad_NYhUN23QRlm_U1-sEPIPqFJrOZjtlT3kvQgWHc89g5sHtA5WkS-CBZ-czNwPn6gSKT70a6V8jXYOiiBAOFZLSTODyWF02PKQLMpMHpOQGXhxLnk9z-Yyu6GF1QJKpZfDRGqOdenxmrM9mPNeeb-At7tREuMG9hx787yrWhViPWKS1WmA3vV0w9dA" 
+    },
+    { 
+      title: "Deep Indigo Mesh Jersey", 
+      price: "₹3,899", 
+      priceNum: 3899, 
+      slot: "Slot 04 · Deep Indigo", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuATOFY0mvsdlUZdnsyna4VDPDWHtP04WO2F3f0Jp8mFKf9_3QtaMZXaeD8U2qhhVcxbnj1tOZ6VVVGvaQXtnz5SmPFL2iLNEMKUyssPcb_vEBJyI1DF8AqrF3Ir6g3xJ3YRfZpxMiIAcgYH_c9Dtppp5wMutejs9avbxWm4aRfkau_oNTF29Qr7A_fJbVfyknSmCNnMv2-43qJzQRIvriQlg7FkZb4uGWoonUNazOsC0_D15IQLj2TawQ" 
+    }
+  ];
+
+  function selectSpiderProduct(idx) {
+    const item = SPIDER_ITEMS[idx];
+    if (!item) return;
+    document.getElementById('spItemTitle').innerText = item.title;
+    document.getElementById('spPrice').innerText = item.price;
+    document.getElementById('spSlotTag').innerText = item.slot;
+    document.getElementById('spPreviewImg').src = item.img;
+    const drawer = document.getElementById('spiderDrawer');
+    if (drawer) drawer.classList.remove('hidden');
+  }
+
+  function setSpiderCategory(cat) {
+    ['unisex', 'menswear', 'womenswear'].forEach(c => {
+      const btn = document.getElementById(`btn-sp-${c}`);
+      if (btn) {
+        btn.className = 'px-3 py-1 rounded-full text-xs font-medium text-text-muted hover:text-text-primary cursor-pointer';
+      }
+    });
+    const activeBtn = document.getElementById(`btn-sp-${cat}`);
+    if (activeBtn) {
+      activeBtn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs cursor-pointer';
+    }
+  }
+</script>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed":"#dbe1ff","surface-variant":"#ece0de","studio-floor":"#F4EAE7","surface-container-highest":"#ece0de","surface":"#fff8f7","on-error-container":"#93000a","text-disabled":"#9CA3AF","on-secondary-fixed-variant":"#003cac","on-secondary":"#ffffff","surface-container":"#f8ebe9","inverse-surface":"#362f2e","surface-dim":"#e4d7d5","on-error":"#ffffff","inverse-primary":"#c8c6c5","tertiary-fixed":"#ffdbd0","surface-container-high":"#f2e5e3","tertiary-container":"#3a0a00","on-surface-variant":"#444748","pedestal-light":"#FF8A65","secondary-fixed-dim":"#b5c4ff","tertiary":"#000000","on-background":"#201a19","secondary-container":"#2b69fd","surface-bright":"#fff8f7","on-tertiary-fixed":"#3a0a00","tertiary-fixed-dim":"#ffb59f","error":"#ba1a1a","text-muted":"#6B7380","secondary":"#004fda","dunes-slate":"#7E879E","surface-container-lowest":"#ffffff","outline":"#747878","on-tertiary-container":"#df592e","on-secondary-container":"#fefbff","bg-tint":"#FCEFED","surface-tint":"#5f5e5e","on-primary-fixed":"#1c1b1b","border-hairline":"rgba(201, 206, 216, 0.45)","on-surface":"#201a19","on-tertiary-fixed-variant":"#852300","inverse-on-surface":"#fbeeec","on-secondary-fixed":"#00174d","primary-fixed-dim":"#c8c6c5","surface-container-low":"#fef1ef","surface-white":"#FFFFFF","on-primary":"#ffffff","on-primary-fixed-variant":"#474646","background":"#fff8f7","on-tertiary":"#ffffff","error-container":"#ffdad6","on-primary-container":"#858383","primary":"#000000","glow-pedestal":"#FF7043","primary-fixed":"#e5e2e1","primary-container":"#1c1b1b","outline-variant":"#c4c7c7"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"gutter-lg":"1.5rem",margin:"1rem","margin-md":"1.5rem","space-xs":"0.375rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2rem",gutter:"1rem"},fontFamily:{"body-md":["Bricolage Grotesque"],"title-sm":["Bricolage Grotesque"],"headline-lg-mobile":["Bricolage Grotesque"],"headline-lg":["Bricolage Grotesque"],"label-sm":["Bricolage Grotesque"],"title-md":["Bricolage Grotesque"]},fontSize:{"body-md":["13px",{lineHeight:"18px",fontWeight:"500"}],"title-sm":["14px",{lineHeight:"20px",fontWeight:"600"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.03em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"title-md":["16px",{lineHeight:"22px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}}</script></head><body class="bg-bg-tint font-body-md text-body-md text-on-surface antialiased min-h-screen relative selection:bg-secondary selection:text-on-secondary"><header class="fixed top-0 left-0 right-0 z-50 pointer-events-none px-gutter md:px-gutter-lg pt-space-md"><div class="h-14 max-w-7xl mx-auto flex items-center justify-between pointer-events-auto"><div class="flex items-center gap-space-sm"><button aria-label="go back" class="w-10 h-10 rounded-full bg-surface-white/85 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center justify-center text-on-surface hover:text-secondary hover:bg-surface-white transition-colors"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex items-center px-space-md py-space-xs rounded-full bg-surface-white/85 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.04)]"><span class="font-title-md text-title-md tracking-tight text-primary font-bold">drape studio</span><span class="mx-space-xs text-text-disabled font-body-md text-body-md">/</span><span class="font-body-md text-body-md text-on-surface-variant font-medium">showroom</span></div></div><nav class="hidden lg:flex items-center gap-space-xs bg-surface-white/85 backdrop-blur-md p-space-xs rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.04)]" data-active-classes="bg-primary text-on-primary shadow-[0_2px_8px_rgba(0,0,0,0.08)]"><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" data-path="streetwear" href="#">streetwear</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" data-path="hoodies" href="#">hoodies</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" data-path="sarees" href="#">sarees</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" data-path="footwear" href="#">footwear</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" data-path="mirror-hall" href="#">mirror hall</a></nav><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-primary text-on-primary hover:bg-secondary transition-all shadow-[0_4px_12px_rgba(17,17,17,0.06)]" data-path="bag-checkout" href="#"><span class="font-title-sm text-title-sm">bag</span><span class="w-1.5 h-1.5 rounded-full bg-pedestal-light"></span><span class="font-body-md text-body-md text-surface-container-high">$1,420</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 pb-28 min-h-screen bg-bg-tint"><div class="flex flex-col w-full relative">
+<!-- Interactive 3D Spatial Stage Viewport -->
+<section class="relative w-full min-h-[92vh] overflow-hidden select-none flex flex-col justify-between">
+<!-- Viewport Background Canvas -->
+<div class="absolute inset-0 z-0">
+<img alt="Architectural suspended circular halo rail displaying couture draped sarees" class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]" id="stageCanvas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFpbUe7jafTVMYwuuygmCEZVBEF42e4438L5jAS3MCb-75-IVLq16wR9s7C-9M5RUw-D5hHp6QfKUMroGlASYlxycirLwM5vlIY0kZZBFrEeTn2d1Lfx1kyBrFGRb4EvbsDxs_yl1_Iwnnsmo7nR_CGBMznCetjlKNCQ6KrFnctd0S3WiEsXfegCyrxLKm4DlZt1mzvEWfs_1gA71i1iYFPdm9J1-2ueGhQDEvKti2cappjSKFKWr_Ng"/>
+<div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/40 pointer-events-none"></div>
+<div class="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-primary/10 pointer-events-none"></div>
+</div>
+<!-- Top Spatial HUD & Filters -->
+<div class="relative z-20 w-full px-gutter md:px-gutter-lg pt-space-md flex flex-col gap-space-sm pointer-events-none">
+<div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-space-sm">
+<!-- Status Indicator Pill -->
+<div class="flex items-center gap-space-xs pointer-events-auto">
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white/85 backdrop-blur-md shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface">spatial engine 60fps · couture drape v3.2</span>
+</div>
+<div class="hidden sm:flex items-center px-space-md py-space-xs rounded-full bg-surface-white/85 backdrop-blur-md shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">contemporary sarees / haute vault</span>
+</div>
+</div>
+<!-- Soundscape Ambience Controller -->
+<div class="pointer-events-auto flex items-center gap-space-xs">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white/85 backdrop-blur-md shadow-sm text-on-surface hover:text-secondary transition-all" id="audioToggleBtn">
+<span class="material-symbols-outlined text-[16px] text-secondary">graphic_eq</span>
+<span class="font-label-sm text-label-sm">temple ambient soundscape</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</button>
+</div>
+</div>
+<!-- Segmented Collection Filters -->
+<div class="max-w-7xl mx-auto w-full flex items-center justify-center pt-space-xs pointer-events-auto">
+<div class="flex items-center gap-1 p-1 rounded-full bg-surface-white/85 backdrop-blur-md shadow-sm overflow-x-auto max-w-full">
+<button class="filter-tab px-space-md py-space-xs rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all" data-category="all">
+            all drapes (4)
+          </button>
+<button class="filter-tab px-space-md py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-all" data-category="mermaid">
+            mermaid pleated
+          </button>
+<button class="filter-tab px-space-md py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-all" data-category="crystal">
+            crystal encrusted
+          </button>
+<button class="filter-tab px-space-md py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-all" data-category="chiffon">
+            chiffon &amp; net
+          </button>
+<button class="filter-tab px-space-md py-space-xs rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-all" data-category="accessories">
+            heels &amp; clutches
+          </button>
+</div>
+</div>
+</div>
+<!-- Spatial Hotspot Overlays (Interactive anchors on the architectural 3D rail) -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- Hotspot 1: Champagne Gold (Mermaid) -->
+<div class="absolute top-[37%] left-[18%] md:left-[21%] pointer-events-auto group">
+<div class="relative flex items-center">
+<button aria-label="inspect champagne gold saree" class="hotspot-pin w-8 h-8 rounded-full bg-surface-white/90 backdrop-blur-md shadow-md flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-pedestal-light group-hover:bg-surface-white"></span>
+</button>
+<div class="absolute left-10 whitespace-nowrap px-space-md py-space-xs rounded-full bg-surface-white/95 backdrop-blur-md shadow-md flex items-center gap-space-xs pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+<span class="w-2 h-2 rounded-full" style="background-color: #E6D3B3;"></span>
+<span class="font-label-sm text-label-sm text-primary">champagne crystal mermaid saree · ₹18,499</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 2: Dusty Mauve-Lilac -->
+<div class="absolute top-[34%] left-[38%] md:left-[41%] pointer-events-auto group">
+<div class="relative flex items-center">
+<button aria-label="inspect dusty mauve saree" class="hotspot-pin w-8 h-8 rounded-full bg-surface-white/90 backdrop-blur-md shadow-md flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container group-hover:bg-surface-white"></span>
+</button>
+<div class="absolute left-10 whitespace-nowrap px-space-md py-space-xs rounded-full bg-surface-white/95 backdrop-blur-md shadow-md flex items-center gap-space-xs pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+<span class="w-2 h-2 rounded-full" style="background-color: #BFA4B5;"></span>
+<span class="font-label-sm text-label-sm text-primary">dusty mauve pearl draped saree · ₹16,999</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 3: Midnight Noir Fringe -->
+<div class="absolute top-[39%] left-[58%] md:left-[61%] pointer-events-auto group">
+<div class="relative flex items-center">
+<button aria-label="inspect midnight noir saree" class="hotspot-pin w-8 h-8 rounded-full bg-surface-white/90 backdrop-blur-md shadow-md flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-primary group-hover:bg-surface-white"></span>
+</button>
+<div class="absolute left-10 whitespace-nowrap px-space-md py-space-xs rounded-full bg-surface-white/95 backdrop-blur-md shadow-md flex items-center gap-space-xs pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+<span class="w-2 h-2 rounded-full" style="background-color: #18181A;"></span>
+<span class="font-label-sm text-label-sm text-primary">midnight noir fringe pallu saree · ₹15,499</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 4: Glacier Ice-Blue -->
+<div class="absolute top-[35%] left-[78%] md:left-[79%] pointer-events-auto group">
+<div class="relative flex items-center">
+<button aria-label="inspect glacier ice-blue saree" class="hotspot-pin w-8 h-8 rounded-full bg-surface-white/90 backdrop-blur-md shadow-md flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim group-hover:bg-surface-white"></span>
+</button>
+<div class="absolute right-10 md:left-10 md:right-auto whitespace-nowrap px-space-md py-space-xs rounded-full bg-surface-white/95 backdrop-blur-md shadow-md flex items-center gap-space-xs pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+<span class="w-2 h-2 rounded-full" style="background-color: #A8C8E8;"></span>
+<span class="font-label-sm text-label-sm text-primary">glacier ice-blue chain saree · ₹17,299</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Drag Navigation Guidance Pill -->
+<div class="relative z-20 w-full flex items-center justify-center py-space-sm pointer-events-none mb-2">
+<div class="px-space-md py-space-xs rounded-full bg-surface-white/80 backdrop-blur-md shadow-sm flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] animate-pulse">drag_indicator</span>
+<span class="font-label-sm text-label-sm">drag horizontally to orbit architectural circular rail</span>
+</div>
+</div>
+<!-- Floating Right Drawer / Quick Inspection Sheet -->
+<aside class="fixed right-gutter md:right-gutter-lg top-20 z-30 w-full max-w-[380px] bg-surface-white/95 backdrop-blur-xl rounded-[24px] p-space-lg shadow-[0_12px_32px_-4px_rgba(17,17,17,0.12),0_4px_12px_rgba(17,17,17,0.06)] flex flex-col gap-space-md transition-all duration-300">
+<!-- Drawer Top Bar -->
+<div class="flex items-start justify-between gap-space-sm pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-medium tracking-wide">bespoke drape dossier</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight mt-0.5 leading-snug">
+            champagne crystal mermaid draped saree
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+            couture bridal &amp; gala edition · 480 gsm imported shimmer georgette
+          </p>
+</div>
+<button aria-label="close inspection drawer" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Price & Bespoke Count Indicator -->
+<div class="flex items-baseline justify-between py-space-xs px-space-md rounded-2xl bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg text-primary">₹18,499</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">tax &amp; couture duty inclusive</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-pedestal-light/20 text-on-tertiary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-pedestal-light"></span>
+<span>in stock · 6 bespoke pieces</span>
+</div>
+</div>
+<!-- Reference Preview Thumbnail & Interactive Zoom Trigger -->
+<div class="relative w-full h-36 rounded-2xl overflow-hidden bg-surface-container group">
+<img alt="Couture champagne draped saree close-up texture preview" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnrhT-JyeDiDCY2WU4DQec7SLZSMEEzFD3HOlI1q63_yvghc3RYqV61ZDLFmfB3jG5_MtEp7mS-HLXS-D4fozbDJ_OiMnJB60XipwkqTEPYj8ZxhuvsPApgb0Gx6xT3q_QqceqvPykHBDaoaxe42OuzJhDzTnTFcVmmu047YEwRXqA8EsuGp047O3dkwgVtp2nF8ZFW6MraCvtzVyQcN0WEGouBYH2zHUgKCQZAlBeiYZN60CsCMi2-NGhuxZLX4xKWC0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-on-primary font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">palette</span> micro-pleated zari weave
+          </span>
+<button class="px-space-sm py-0.5 rounded-full bg-surface-white/30 backdrop-blur-md hover:bg-surface-white hover:text-primary transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">zoom_in</span> zoom weave
+          </button>
+</div>
+</div>
+<!-- Finish Swatches -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">selected finish colorway</span>
+<span class="font-label-sm text-label-sm text-primary font-medium" id="colorwayLabel">champagne gold</span>
+</div>
+<div class="flex items-center gap-space-sm pt-0.5">
+<!-- Swatch 1 (Active) -->
+<button class="swatch-btn relative w-7 h-7 rounded-full p-[2px] transition-all ring-2 ring-secondary" data-title="champagne gold" style="background-color: #E6D3B3;">
+<span class="sr-only">champagne gold</span>
+</button>
+<!-- Swatch 2 -->
+<button class="swatch-btn relative w-7 h-7 rounded-full p-[2px] hover:scale-110 transition-all opacity-80 hover:opacity-100" data-title="dusty mauve lilac" style="background-color: #BFA4B5;">
+<span class="sr-only">dusty mauve lilac</span>
+</button>
+<!-- Swatch 3 -->
+<button class="swatch-btn relative w-7 h-7 rounded-full p-[2px] hover:scale-110 transition-all opacity-80 hover:opacity-100" data-title="midnight noir" style="background-color: #18181A;">
+<span class="sr-only">midnight noir</span>
+</button>
+<!-- Swatch 4 -->
+<button class="swatch-btn relative w-7 h-7 rounded-full p-[2px] hover:scale-110 transition-all opacity-80 hover:opacity-100" data-title="glacier ice blue" style="background-color: #A8C8E8;">
+<span class="sr-only">glacier ice blue</span>
+</button>
+</div>
+</div>
+<!-- Sizing Selector Chips -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">measurement silhouette</span>
+<button class="font-label-sm text-label-sm text-secondary hover:underline">drape sizing guide</button>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<button class="size-chip px-space-md py-1 rounded-full font-body-md text-body-md bg-primary text-on-primary shadow-sm">
+            custom drape (made to measure)
+          </button>
+<button class="size-chip px-space-sm py-1 rounded-full font-body-md text-body-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors">
+            xs (24-26)
+          </button>
+<button class="size-chip px-space-sm py-1 rounded-full font-body-md text-body-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors">
+            s (28-30)
+          </button>
+<button class="size-chip px-space-sm py-1 rounded-full font-body-md text-body-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors">
+            m (32-34)
+          </button>
+<button class="size-chip px-space-sm py-1 rounded-full font-body-md text-body-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors">
+            l (36-38)
+          </button>
+</div>
+</div>
+<!-- Heel Height Selector Chips -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">pairing heel elevation</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">auto-hem adjust active</span>
+</div>
+<div class="grid grid-cols-3 gap-1.5">
+<button class="heel-chip py-1.5 px-2 rounded-full font-label-sm text-label-sm text-center bg-surface-container text-on-surface hover:bg-surface-variant transition-all">
+            flats (0-1")
+          </button>
+<button class="heel-chip py-1.5 px-2 rounded-full font-label-sm text-label-sm text-center bg-primary text-on-primary shadow-sm transition-all">
+            kitten heel (2")
+          </button>
+<button class="heel-chip py-1.5 px-2 rounded-full font-label-sm text-label-sm text-center bg-surface-container text-on-surface hover:bg-surface-variant transition-all">
+            stiletto (3.5-4")
+          </button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full py-space-sm px-space-md rounded-full bg-primary hover:bg-secondary text-on-primary transition-all duration-200 flex items-center justify-center gap-space-xs shadow-md">
+<span class="font-title-sm text-title-sm">try on mannequin in mirror hall</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</button>
+<button class="w-full py-space-sm px-space-md rounded-full bg-surface-white hover:bg-surface-container text-primary transition-all duration-200 flex items-center justify-center gap-space-xs shadow-sm">
+<span class="font-title-sm text-title-sm">quick add to bag — ₹18,499</span>
+</button>
+</div>
+</aside>
+<!-- Floating Bottom Saree Carousel Dock -->
+<div class="relative z-20 w-full px-gutter md:px-gutter-lg pb-space-lg pointer-events-none">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm px-space-xs">
+<span>curated circular rail archive</span>
+<span>4 high couture expressions</span>
+</div>
+<!-- Scrollable Cards Row -->
+<div class="flex items-center gap-space-md overflow-x-auto pb-2 pointer-events-auto scrollbar-none" id="carouselTrack">
+<!-- Card 1 (Active Saree) -->
+<div class="carousel-card min-w-[220px] md:min-w-[260px] bg-surface-white rounded-[20px] p-space-md shadow-md flex flex-col gap-space-sm transition-all duration-300 hover:shadow-xl hover:translate-y-[-2px] cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full" style="background-color: #E6D3B3;"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">champagne gold</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-secondary">visibility</span>
+</div>
+<div class="w-full h-28 rounded-xl overflow-hidden bg-surface-container-high">
+<img alt="Champagne crystal mermaid saree front look" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx_WdUmuF9Xiu8lc6PKpBy9LYMsieUlTYS5nBMrULS780wKNFyRNYp2GVWzyf42oZoVYpxRdTXvceDVFMSljad27IUPpBizvvNZW534A3Q8NU9bLfbAx2RckNfXdyjw2KOe9t9p0sfbSRvnq2JsEe_Y2JL5-lQztczao695NZJsV1AF8_CyuZI5c522Ny2t4hCQEgDmTjkozB0RGCgubctNbOkGVVqLk9yAVffi2oWkOxQJ5gqOiM46k0hpbvhwUeKZ54"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-sm text-title-sm text-primary truncate">champagne crystal mermaid saree</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="font-title-sm text-title-sm text-primary">₹18,499</span>
+<span class="font-label-sm text-label-sm text-secondary hover:underline flex items-center">
+                  try in mirror hall →
+                </span>
+</div>
+</div>
+</div>
+<!-- Card 2: Dusty Mauve -->
+<div class="carousel-card min-w-[220px] md:min-w-[260px] bg-surface-white rounded-[20px] p-space-md shadow-sm flex flex-col gap-space-sm transition-all duration-300 hover:shadow-xl hover:translate-y-[-2px] cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full" style="background-color: #BFA4B5;"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">dusty mauve</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">3d_rotation</span>
+</div>
+<div class="w-full h-28 rounded-xl overflow-hidden bg-surface-container-high">
+<img alt="Handcrafted mauve-lilac saree front drape view" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2YPlfdSYYjRTXCKqJgYGofKU5dOBV6mPqN1dsou6b699t76enk3jTGL950VFSGUEXxYlxL3ZQS5I-q5sbbklT7VpGN0-GlAIQTTZ_6hmJHsZYr55Jf9qhdEYlwVlrmud8E-aZfFYQE_eybXdE52pdV_NWzVDIzybaGpYY8vjvJhK0bDBtDD1lhtTlnxToCYdLD20Xs4VDd1fY8xySgsQE0cO1GuqidfTKcR_t0XXjvTVCpQ1uyGTNyfjrzuqBqeOJyUw"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-sm text-title-sm text-primary truncate">handcrafted mauve-lilac saree</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="font-title-sm text-title-sm text-primary">₹16,999</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary flex items-center">
+                  try in mirror hall →
+                </span>
+</div>
+</div>
+</div>
+<!-- Card 3: Midnight Noir -->
+<div class="carousel-card min-w-[220px] md:min-w-[260px] bg-surface-white rounded-[20px] p-space-md shadow-sm flex flex-col gap-space-sm transition-all duration-300 hover:shadow-xl hover:translate-y-[-2px] cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full" style="background-color: #18181A;"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">midnight noir</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">3d_rotation</span>
+</div>
+<div class="w-full h-28 rounded-xl overflow-hidden bg-surface-container-high">
+<img alt="Midnight crystallized fringe saree preview" class="w-full h-full object-cover object-top filter brightness-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1SqsZUbKpCn3-nx_YYI3uQ168LMfOBOwsDh9YkbdVzOQ1PBPgnRq_Evj5DKEC4H5UAfPbDlMkMKKAM2RmRl4B4JPh8WgfAZvOUeENypYYZie_DTlP7FUwPJvtIobn8LHYxygjlwBk6Mx0f6xt5nDEB84VGmPZov4eqWD1OC-tK-h2xDxnmIHAxjw72IS7rg-3Qz8xyJ_KNIAG09vkyRBgEINRZySsbHBT9XZeMBIl5CJS12XHyIs1WRLH65UXNCoThNc"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-sm text-title-sm text-primary truncate">midnight crystallized fringe saree</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="font-title-sm text-title-sm text-primary">₹15,499</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary flex items-center">
+                  try in mirror hall →
+                </span>
+</div>
+</div>
+</div>
+<!-- Card 4: Glacier Blue -->
+<div class="carousel-card min-w-[220px] md:min-w-[260px] bg-surface-white rounded-[20px] p-space-md shadow-sm flex flex-col gap-space-sm transition-all duration-300 hover:shadow-xl hover:translate-y-[-2px] cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full" style="background-color: #A8C8E8;"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">glacier blue</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">3d_rotation</span>
+</div>
+<div class="w-full h-28 rounded-xl overflow-hidden bg-surface-container-high">
+<img alt="Glacier shimmer pre-stitched saree view" class="w-full h-full object-cover object-top filter hue-rotate-180" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn-vcwldPE4_hajo0XbxK2v9Qt6ZD2rEQvFKgXMc619rL-YS_VXtBQ6zE9KsFGtA_hfTHqfv4SW3Oo2gidKM_Upx_j2M3h3c6r3DHpXB8cUR1zuL7_5jv_shqwfr1ATOAnv5BSwFJpup4INtuXXzK2yaXSMDtRh_pB6fOd_mS310O0HSDYaEaYle9IIJGnRHT9eHsfJkNjD9JWQ3XQSUfzqPQUu5S-Rezs5Z5Uooy0rEppW3uk9iAnNP1QdI2QbiV8OB4"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-sm text-title-sm text-primary truncate">glacier shimmer pre-stitched saree</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="font-title-sm text-title-sm text-primary">₹17,299</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary flex items-center">
+                  try in mirror hall →
+                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive JavaScript -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Swatch selection interaction
+      const swatches = document.querySelectorAll('.swatch-btn');
+      const colorLabel = document.getElementById('colorwayLabel');
+      
+      swatches.forEach(btn => {
+        btn.addEventListener('click', () => {
+          swatches.forEach(s => {
+            s.classList.remove('ring-2', 'ring-secondary');
+            s.classList.add('opacity-80');
+          });
+          btn.classList.add('ring-2', 'ring-secondary');
+          btn.classList.remove('opacity-80');
+          if (colorLabel) {
+            colorLabel.textContent = btn.getAttribute('data-title');
+          }
+        });
+      });
+
+      // Filter tabs interaction
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => {
+            t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant');
+        });
+      });
+
+      // Size chip selection
+      const sizeChips = document.querySelectorAll('.size-chip');
+      sizeChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          sizeChips.forEach(c => {
+            c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            c.classList.add('bg-surface-container', 'text-on-surface');
+          });
+          chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          chip.classList.remove('bg-surface-container', 'text-on-surface');
+        });
+      });
+
+      // Heel chip selection
+      const heelChips = document.querySelectorAll('.heel-chip');
+      heelChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          heelChips.forEach(c => {
+            c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            c.classList.add('bg-surface-container', 'text-on-surface');
+          });
+          chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          chip.classList.remove('bg-surface-container', 'text-on-surface');
+        });
+      });
+
+      // Ambient audio toggle micro-feedback
+      const audioBtn = document.getElementById('audioToggleBtn');
+      let audioActive = true;
+      if (audioBtn) {
+        audioBtn.addEventListener('click', () => {
+          audioActive = !audioActive;
+          const dot = audioBtn.querySelector('.rounded-full:last-child');
+          if (dot) {
+            dot.className = audioActive ? 'w-1.5 h-1.5 rounded-full bg-secondary' : 'w-1.5 h-1.5 rounded-full bg-text-disabled';
+          }
+        });
+      }
+    });
+  </script>
+</div></main><div class="fixed bottom-space-lg left-0 right-0 z-40 pointer-events-none flex justify-center px-margin"><nav class="pointer-events-auto flex items-center gap-space-xs bg-surface-white/85 backdrop-blur-xl p-space-xs rounded-full shadow-[0_12px_32px_-4px_rgba(17,17,17,0.12),0_4px_12px_rgba(17,17,17,0.06)]" data-active-classes="bg-primary text-on-primary"><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="streetwear" href="#">streetwear</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="hoodies" href="#">hoodies</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="sarees" href="#">sarees</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="footwear" href="#">footwear</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="mirror-hall" href="#">mirror hall</a></nav></div><footer class="w-full bg-studio-floor/60 py-space-xl"><div class="max-w-7xl mx-auto px-gutter md:px-gutter-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-space-md"><span>© drape studio architectural fashion</span><span>contemporary archives</span></div><div class="flex items-center gap-space-lg font-body-md text-body-md"><span>milan</span><span>paris</span><span>kyoto</span></div></div></footer></body></html>

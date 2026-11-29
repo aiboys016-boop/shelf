@@ -1,0 +1,101 @@
+[
+  {
+    "id": "saree-vault",
+    "chamberNumber": "01",
+    "title": "Haute Couture Saree Vault",
+    "subtitle": "Contemporary Architectural Draping",
+    "category": "Women / Couture",
+    "telemetry": "60fps PBR · Couture Drape v3.2",
+    "folder": "haute_couture_saree_vault_architectural_3d_draping",
+    "itemsCount": 38
+  },
+  {
+    "id": "hoodie-rack",
+    "chamberNumber": "02",
+    "title": "Architectural Showroom Rack",
+    "subtitle": "Interactive 3D Stage & 60 FPS WebGL Engine",
+    "category": "Men / Streetwear",
+    "telemetry": "Bay 04 · 3D Inertial Orbit",
+    "folder": "showroom_rack_3d_fashion_walkthrough_1",
+    "itemsCount": 4
+  },
+  {
+    "id": "puffer-lightbox",
+    "chamberNumber": "03",
+    "title": "Volumetric Puffer Lightbox",
+    "subtitle": "360° Amber Caustic Turntable",
+    "category": "Unisex / Outerwear",
+    "telemetry": "Turntable 01 · 800 Fill Power",
+    "folder": "ghost_puffer_lightbox_inspection_refined_lighting",
+    "price": 4999
+  },
+  {
+    "id": "sneaker-chamber",
+    "chamberNumber": "04",
+    "title": "Sculptural Footwear Pavilion",
+    "subtitle": "Ray-Traced Plinth Sneaker Gallery",
+    "category": "Footwear / Premium",
+    "telemetry": "Vault 03 · Chunky Runners",
+    "folder": "men_s_footwear_chamber_3d_sculptural_sneaker_gallery",
+    "itemsCount": 18
+  },
+  {
+    "id": "streetwear-stage",
+    "chamberNumber": "05",
+    "title": "Streetwear Outfit Chamber",
+    "subtitle": "Interactive Fitting Stage & Layers",
+    "category": "Men / Outerwear",
+    "telemetry": "Stage 02 · Layer Builder",
+    "folder": "men_s_streetwear_outfit_chamber_3d_interactive_fitting_stage",
+    "itemsCount": 26
+  },
+  {
+    "id": "mirror-hall",
+    "chamberNumber": "06",
+    "title": "Mirror Hall Virtual Try-On",
+    "subtitle": "Spatial 3D Avatar Mannequin Chamber",
+    "category": "Virtual Experience",
+    "telemetry": "Chamber 05 · Spatial Dressing",
+    "folder": "mirror_hall_3d_virtual_try_on_chamber"
+  },
+  {
+    "id": "y2k-cyber",
+    "chamberNumber": "07",
+    "title": "Y2K Cyber Streetwear Capsule",
+    "subtitle": "Baggy Cross Denim & Acid Sky Sets",
+    "category": "Unisex / Streetwear",
+    "telemetry": "Slot 03 · PBR Y2K-MESH 60FPS",
+    "folder": "y2k_cyber_streetwear_capsule_3d_walkthrough",
+    "itemsCount": 8
+  },
+  {
+    "id": "winter-alpine",
+    "chamberNumber": "08",
+    "title": "Winter Alpine Sub-Zero Installation",
+    "subtitle": "Weathered Arch & Cantilever Puffer Platform",
+    "category": "Unisex / Outerwear",
+    "telemetry": "Sub-zero chamber: -15°C",
+    "folder": "winter_alpine_chamber_luxury_architectural_installation",
+    "price": 4999
+  },
+  {
+    "id": "spider-verse",
+    "chamberNumber": "09",
+    "title": "Spider-Verse & Cyber Athletic Rack",
+    "subtitle": "Compression Bodysuits & Cyber Jerseys",
+    "category": "Unisex / Athletic",
+    "telemetry": "Series 01 · Cyber Weave",
+    "folder": "spider_verse_rack_room_3d_fashion_walkthrough",
+    "itemsCount": 12
+  },
+  {
+    "id": "sculptural-bodycon",
+    "chamberNumber": "10",
+    "title": "Sculptural Bodycon Vault",
+    "subtitle": "Terracotta & Clay Ribbed Knit Gowns",
+    "category": "Women / Haute",
+    "telemetry": "Plinth 02 · 480 GSM Ribbed Modal",
+    "folder": "sculptural_bodycon_vault_architectural_3d_walkthrough",
+    "itemsCount": 6
+  }
+]

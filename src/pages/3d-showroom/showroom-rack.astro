@@ -1,0 +1,40 @@
+---
+// 3d-showroom/showroom-rack.astro - Dedicated Chamber 02 Page: Architectural Showroom Rack
+import Layout from '../../layouts/Layout.astro';
+import ShowroomRack from '../../components/chambers/ShowroomRack.astro';
+---
+
+<Layout title="Chamber 02: Architectural Showroom Rack — SHELF.STORE" activeNav="showroom">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+    <!-- Breadcrumb & Category Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/3d-showroom" class="flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-studio-floor border border-border-hairline shadow-xs transition-colors" title="Back to All Chambers">
+          <span class="material-symbols-outlined text-[20px] text-text-primary">arrow_back</span>
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary text-[10px] font-bold uppercase tracking-wider">Category: Men / Streetwear Architecture</span>
+            <span class="text-xs text-text-muted">Chamber 02 of 10</span>
+          </div>
+          <h1 class="text-xl md:text-2xl font-bold text-text-primary tracking-tight mt-0.5">
+            Architectural Showroom Rack & 3D Walkthrough
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="/3d-showroom/streetwear-stage" class="px-3 py-1.5 rounded-full bg-white hover:bg-studio-floor border border-border-hairline text-xs font-semibold text-text-muted hover:text-text-primary transition-all">
+          Chamber 05: Fitting Stage →
+        </a>
+        <a href="/3d-showroom/mirror-hall" class="px-3 py-1.5 rounded-full bg-text-primary hover:bg-accent-blue text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5">
+          <span>Try on Avatar</span>
+          <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Component Container -->
+    <ShowroomRack />
+  </div>
+</Layout>

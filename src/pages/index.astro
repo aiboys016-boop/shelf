@@ -1,4 +1,5 @@
 ---
+// index.astro - SHELF.STORE Master Architectural Storefront & Lobby
 import Layout from '../layouts/Layout.astro';
 import { getAllProducts } from '../services/catalog.js';
 
@@ -8,133 +9,196 @@ function money(v) {
   return `₹${Number(v || 0).toLocaleString('en-IN')}`;
 }
 
-const CATEGORIES = [
+const PORTALS = [
   {
-    title: 'Women Haute Edit',
-    subtitle: 'Silks, corset tops, ribbed knitwear & flare dresses',
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80',
-    tag: 'EXPLORE WOMEN',
-    filter: 'Women Dresses',
+    number: 'Portal 01',
+    title: 'Men',
+    subtitle: 'Streetwear & outerwear',
+    tag: 'Soundtrack 92 bpm',
+    stats: '24 garments on rack',
+    chamberUrl: '/3d-showroom?chamber=hoodie',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCK2dTGsuq5BvGQsKdCOpx4OcnJl5i7mqSim4GqwUGc_wsStxfvZXcrx8YwgeNe3AX9OGeDfHr_A_-SDqyowUeQ9kQMRLn8x4nsg3TS-qdEnNB5NK-W1aD4_4mK7EICA6966527UX44lFg9inFTud3-adHXQtyLBa1ZCPu-IqMW5u8yXURUCGHYB3bqvjbiRfa-ZOaWhhNXMXy5DvQv73Hg07aYqLk0ziC-T3oeYorN4eKGx6U_E3VcBA',
+    color: '#2F6BFF',
   },
   {
-    title: 'Men Minimal Tailoring',
-    subtitle: 'Relaxed oversized tees, boxy jackets & neutrals',
-    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
-    tag: 'EXPLORE MEN',
-    filter: 'Tops & Tunics',
+    number: 'Portal 02',
+    title: 'Women',
+    subtitle: 'Modern tailoring & silks',
+    tag: 'Haute collection',
+    stats: '38 garments on rack',
+    chamberUrl: '/3d-showroom?chamber=saree',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDXbprmc_9JSFOAo57CwOyF_af14n3COBNdd5Uvj2ZAnsmjpz1Xo8XRbKXgngXQCS16AjLBcdAe4B4EoiSz5BNdqlolCkA0UZUhCy8Wu4Lf4G0U5TvqxSTYCYWs_I6Uwj3td0k-Wj_cTWfKHAbg-vchtU-iAu3GLH_g7EOpSIUuvBx8EbQovIPCLmf0KAzyaZ7FkXpswhUGiv1k4JOEpFu9wcPTi3Cq_yaMicubBzYvLWEHHxUlE-vqTA',
+    color: '#FF7043',
   },
   {
-    title: 'Sculpted Accessories',
-    subtitle: 'Liquid chrome studs, chunky totes & gold accents',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80',
-    tag: 'EXPLORE OBJECTS',
-    filter: 'Accessories',
+    number: 'Portal 03',
+    title: 'Shoes',
+    subtitle: 'Sculptural sneakers & footwear',
+    tag: 'Capsule edition',
+    stats: '16 runway pairs',
+    chamberUrl: '/3d-showroom?chamber=sneaker',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg',
+    color: '#2F6BFF',
+  },
+  {
+    number: 'Portal 04',
+    title: 'Puffer',
+    subtitle: 'Ghost lightbox & 800 fill',
+    tag: 'Technical drop',
+    stats: 'Amber caustic turntable',
+    chamberUrl: '/3d-showroom?chamber=puffer',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg',
+    color: '#FF8A65',
   },
 ];
 
 const FILTER_PILLS = ['All Picks', 'Tops & Tunics', 'Kurtis', 'Ethnic Wear', 'Women Dresses', 'Winter Outerwear', 'Accessories'];
 ---
 
-<Layout title="SHEF. — Luxury Fashion Reseller & Curated Creator Drops" activeNav="store">
-  <!-- Full-Width Editorial Hero Banner -->
-  <section class="relative w-full min-h-[85vh] flex items-center justify-center bg-stone-100 overflow-hidden border-b border-stone-200/80">
-    <div class="absolute inset-0 z-0">
-      <img
-        src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=85"
-        alt="Editorial Fashion Model"
-        class="w-full h-full object-cover object-center opacity-90 scale-105 transition-transform duration-1000 ease-out hover:scale-100"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/45 to-transparent"></div>
-    </div>
+<Layout title="SHELF.STORE — Architectural Fashion Collective & 3D Chambers" activeNav="store">
+  <!-- Spatial Atrium Chamber Showcase (Stitch Master Lobby) -->
+  <section class="relative w-full overflow-hidden px-4 md:px-8 pt-8 pb-16">
+    <!-- Atmospheric Ambient Lighting & Ceiling Glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[1100px] h-[400px] bg-gradient-to-b from-pedestal-light/20 via-bg-tint to-transparent blur-3xl opacity-70"></div>
+    <div class="pointer-events-none absolute top-12 left-1/4 w-72 h-72 rounded-full bg-accent-blue/10 blur-[80px]"></div>
+    <div class="pointer-events-none absolute top-20 right-1/4 w-80 h-80 rounded-full bg-glow-pedestal/15 blur-[90px]"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full text-white">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full mb-6">
-          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-          <span class="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-200">
-            AUTUMN / WINTER 2026 DROP
-          </span>
-        </div>
-
-        <h1 class="font-serif text-5xl md:text-7xl font-normal tracking-tight leading-[1.08] mb-6">
-          Elevate Your <br />
-          <span class="italic font-light text-gold-light">Everyday.</span>
-        </h1>
-
-        <p class="text-stone-300 text-base md:text-lg font-light leading-relaxed max-w-lg mb-8">
-          The curated resale collective. Discover high-editorial pieces from verified fashion merchants at authentic lowest wholesale rates.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href="#trending"
-            class="px-8 py-4 rounded-full bg-white text-stone-950 text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-white transition-all duration-300 shadow-lg hover:shadow-gold/20"
-          >
-            Shop The Collection
-          </a>
-          <a
-            href="/affiliate"
-            class="px-8 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-white text-xs uppercase tracking-widest font-semibold hover:bg-white/20 transition-all duration-300"
-          >
-            Earn With Wishlink
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Editorial Category Grid (3-Column Spaces) -->
-  <section class="max-w-7xl mx-auto px-6 py-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">CURATED SPACES</span>
-        <h2 class="font-serif text-3xl md:text-4xl font-normal text-stone-950 mt-1">Explore By Category</h2>
-      </div>
-      <p class="text-stone-500 text-xs md:text-sm font-light mt-2 md:mt-0 max-w-xs">
-        Handpicked seasonal edits structured for effortless wardrobe building.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {CATEGORIES.map((cat) => (
-        <a href="#trending" class="group relative block aspect-[3/4] rounded-2xl overflow-hidden shadow-float">
-          <img
-            src={cat.image}
-            alt={cat.title}
-            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent"></div>
-          
-          <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
-            <span class="text-[10px] uppercase tracking-[0.25em] font-semibold text-gold mb-2">{cat.tag}</span>
-            <h3 class="font-serif text-2xl font-normal mb-2 leading-tight">{cat.title}</h3>
-            <p class="text-xs text-stone-300 font-light line-clamp-2 mb-4 leading-relaxed">{cat.subtitle}</p>
-            <span class="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-white group-hover:text-gold transition-colors">
-              <span>View Lookbook</span>
-              <span class="transform group-hover:translate-x-1 transition-transform">→</span>
-            </span>
+    <div class="max-w-7xl mx-auto flex flex-col relative z-10">
+      <!-- Upper Spatial Header Meta & Drift Indicator -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
+            <span class="text-xs uppercase tracking-wider font-bold text-accent-blue">Spatial Showroom • Atrium 01</span>
+            <span class="text-text-disabled">•</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/80 border border-border-hairline text-[10px] font-bold text-text-muted">60 FPS PBR</span>
           </div>
-        </a>
-      ))}
+          <h1 class="text-3xl md:text-5xl font-bold text-text-primary tracking-tight leading-tight">
+            High-Ceiling Digital Exhibition Chambers
+          </h1>
+          <p class="text-xs md:text-sm text-text-muted font-medium max-w-xl leading-relaxed mt-1">
+            Step through architectural thresholds into 3D walk-through spaces with real-time cloth draping, 450 GSM winter fleece drops, volumetric lightboxes, and spatial fitting stages.
+          </p>
+        </div>
+
+        <!-- Gesture Helper Pill -->
+        <div class="self-start md:self-auto flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm">
+          <span class="material-symbols-outlined text-[16px] text-accent-blue">explore</span>
+          <span class="text-xs font-semibold text-text-primary">Select a chamber portal to step inside</span>
+        </div>
+      </div>
+
+      <!-- Architectural Portal Doors Grid (4 Tall Monolith Viewports) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12">
+        {PORTALS.map((portal) => (
+          <a
+            href={portal.chamberUrl}
+            class="group relative rounded-2xl bg-white/80 backdrop-blur-md p-3.5 flex flex-col justify-between border border-border-hairline transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-accent-blue"
+          >
+            <!-- Monolith Image Viewport -->
+            <div class="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-studio-floor flex flex-col justify-between p-4">
+              <img
+                src={portal.image}
+                alt={portal.title}
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-text-primary/85 via-text-primary/25 to-transparent"></div>
+
+              <!-- Top Row Badges -->
+              <div class="relative z-10 flex items-center justify-between w-full">
+                <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-text-primary shadow-xs">
+                  {portal.number}
+                </span>
+                <span class="w-8 h-8 rounded-full bg-white/90 text-text-primary flex items-center justify-center shadow-md group-hover:bg-accent-blue group-hover:text-white transition-all">
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </span>
+              </div>
+
+              <!-- Bottom Content Info -->
+              <div class="relative z-10 flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="h-1.5 w-5 rounded-full bg-accent-blue"></span>
+                  <span class="text-[11px] font-bold text-white tracking-wider">{portal.tag}</span>
+                </div>
+                <h2 class="text-2xl font-bold text-white">{portal.title}</h2>
+                <p class="text-xs text-white/85 font-medium">{portal.subtitle}</p>
+              </div>
+            </div>
+
+            <!-- Bottom Meta Strip -->
+            <div class="p-2 pt-3 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-[11px] font-semibold text-text-muted">{portal.stats}</span>
+              </div>
+              <span class="text-[11px] font-bold text-accent-blue group-hover:underline">Enter 3D Room →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Virtual Try-On Banner -->
+      <div class="rounded-3xl bg-white/90 backdrop-blur-md p-6 md:p-8 border border-border-hairline shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col gap-1.5 max-w-xl">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
+            <span class="text-[11px] font-bold text-accent-blue uppercase tracking-wider">Chamber 06 • Virtual Dressing Room</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-bold text-text-primary tracking-tight">
+            Mirror Hall 3D Virtual Try-On Stage
+          </h2>
+          <p class="text-xs text-text-muted font-medium leading-relaxed">
+            Customize 3D avatar mannequins, drape silk sarees, layer streetwear hoodies, and inspect fabric physics under Ivory, Sage, Terracotta, and Noir studio lighting presets.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="/3d-showroom?chamber=mirror"
+            class="px-6 py-3 rounded-full bg-accent-blue text-white text-xs font-bold hover:bg-text-primary transition-all shadow-md flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined text-[16px]">accessibility_new</span>
+            <span>Launch Virtual Try-On</span>
+          </a>
+          <button
+            onclick="openSpatialCart()"
+            class="px-5 py-3 rounded-full bg-studio-floor text-text-primary text-xs font-bold hover:bg-white border border-border-hairline transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+            <span>View Bag</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Trending Haute Products Grid -->
-  <section id="trending" class="max-w-7xl mx-auto px-6 pb-24 scroll-mt-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+  <!-- Trending Verified Drops Grid -->
+  <section id="trending" class="max-w-7xl mx-auto px-4 md:px-8 pb-24 scroll-mt-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
       <div>
-        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">THE EDIT</span>
-        <h2 class="font-serif text-3xl md:text-4xl font-normal text-stone-950 mt-1">Trending Verified Drops</h2>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-accent-blue">VERIFIED CATALOG</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-primary tracking-tight">
+          Trending Verified Drops ({products.length} Items)
+        </h2>
+        <p class="text-xs text-text-muted font-medium mt-1">
+          Direct sync with wholesale rates, zero markups, and Cash on Delivery.
+        </p>
       </div>
-      <div class="flex items-center gap-2 mt-4 md:mt-0 overflow-x-auto pb-2">
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 mt-4 md:mt-0 overflow-x-auto pb-2 no-scrollbar">
         {FILTER_PILLS.map((pill, idx) => (
           <button
             type="button"
             onclick="filterStoreCategory(this.innerText)"
-            class={`px-5 py-2 rounded-full text-xs tracking-wide transition-all ${
+            class={`px-4 py-2 rounded-full text-xs whitespace-nowrap tracking-wide transition-all cursor-pointer ${
               idx === 0
-                ? 'bg-stone-950 text-white font-semibold shadow-sm store-filter-active'
-                : 'bg-white border border-stone-200/80 text-stone-600 hover:text-stone-950 hover:bg-stone-100/80 font-medium'
+                ? 'bg-text-primary text-white font-bold shadow-xs store-filter-active'
+                : 'bg-white border border-border-hairline text-text-muted hover:text-text-primary hover:bg-studio-floor font-medium'
             }`}
           >
             {pill}
@@ -144,11 +208,11 @@ const FILTER_PILLS = ['All Picks', 'Tops & Tunics', 'Kurtis', 'Ethnic Wear', 'Wo
     </div>
 
     <!-- Product Card Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="storefrontGrid">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="storefrontGrid">
       {products.map((p) => (
-        <div class="antigravity-card flex flex-col justify-between overflow-hidden group p-3 bg-white store-product-item" data-category={p.category}>
+        <div class="luxe-card flex flex-col justify-between overflow-hidden group p-4 bg-white rounded-2xl store-product-item" data-category={p.category}>
           <!-- Product Image Container -->
-          <div class="relative aspect-[3/4] bg-stone-100 rounded-xl overflow-hidden mb-4">
+          <div class="relative aspect-[3/4] bg-studio-floor rounded-xl overflow-hidden mb-4">
             <img
               src={p.image}
               alt={p.title}
@@ -158,61 +222,71 @@ const FILTER_PILLS = ['All Picks', 'Tops & Tunics', 'Kurtis', 'Ethnic Wear', 'Wo
             />
             
             {p.discount && (
-              <span class="absolute top-3 left-3 bg-stone-950/80 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-full uppercase border border-white/10">
+              <span class="absolute top-3 left-3 bg-text-primary/85 backdrop-blur-md text-white text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase border border-white/10">
                 {p.discount}
               </span>
             )}
 
             <button
               type="button"
-              onclick={`navigator.clipboard.writeText('${p.affiliateUrl}'); alert('Meesho Link Copied!');`}
-              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-stone-700 hover:text-gold shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              title="Copy Link"
+              onclick={`navigator.clipboard.writeText('${p.affiliateUrl}'); alert('Meesho Affiliate Link Copied!');`}
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-text-primary hover:text-accent-blue shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+              title="Copy Meesho Link"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span class="material-symbols-outlined text-[15px]">content_copy</span>
             </button>
           </div>
 
           <!-- Product Details -->
-          <div class="flex-1 flex flex-col justify-between px-1">
+          <div class="flex-1 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between text-[11px] text-stone-400 mb-1">
-                <span>{p.category}</span>
-                <span class="font-mono text-gold-dark font-semibold">{p.meeshoCode || 's-find'}</span>
+              <div class="flex items-center justify-between text-[11px] text-text-muted mb-1">
+                <span class="font-medium">{p.category}</span>
+                <span class="font-mono text-accent-blue font-bold">{p.meeshoCode || 's-find'}</span>
               </div>
-              <h3 class="font-serif text-base font-normal text-stone-900 group-hover:text-gold transition-colors line-clamp-1 mb-2" title={p.title}>
+              <h3 class="text-sm font-bold text-text-primary group-hover:text-accent-blue transition-colors line-clamp-1 mb-2" title={p.title}>
                 {p.title}
               </h3>
             </div>
 
-            <div class="pt-2 border-t border-stone-100 mt-2">
-              <div class="flex items-baseline justify-between mb-4">
+            <div class="pt-3 border-t border-border-hairline/60 mt-2">
+              <div class="flex items-baseline justify-between mb-3">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-serif text-lg font-bold text-stone-950">{money(p.price)}</span>
-                  <span class="text-xs text-stone-400 line-through">{money(p.mrp)}</span>
+                  <span class="text-lg font-bold text-text-primary">{money(p.price)}</span>
+                  <span class="text-xs text-text-muted line-through">{money(p.mrp)}</span>
                 </div>
-                <span class="text-[11px] font-semibold text-emerald-600">Verified Low</span>
+                <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  Verified Low
+                </span>
               </div>
 
               <!-- Action Buttons -->
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-2 gap-2 mb-2">
                 <a
                   href={p.affiliateUrl}
                   target="_blank"
                   rel="noopener"
-                  class="py-2.5 px-3 rounded-xl bg-stone-950 text-white text-[11px] font-semibold text-center hover:bg-gold transition-colors duration-200 shadow-sm"
+                  class="py-2 px-3 rounded-xl bg-text-primary text-white text-xs font-bold text-center hover:bg-accent-blue transition-colors duration-200 shadow-sm"
                 >
                   Shop Meesho ↗
                 </a>
-                <a
-                  href={`https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SHEF.%20I%20want%20to%20order%20${encodeURIComponent(p.title)}%20(${p.meeshoCode})%20for%20${money(p.price)}%20via%20COD.`}
-                  target="_blank"
-                  rel="noopener"
-                  class="py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-900 text-[11px] font-semibold text-center border border-stone-200 transition-colors duration-200"
+                <button
+                  type="button"
+                  onclick="openSpatialCart()"
+                  class="py-2 px-3 rounded-xl bg-accent-blue/10 hover:bg-accent-blue text-accent-blue hover:text-white text-xs font-bold text-center border border-accent-blue/20 transition-all duration-200 cursor-pointer"
                 >
-                  WhatsApp COD
-                </a>
+                  + Add to Bag
+                </button>
               </div>
+
+              <a
+                href={`https://api.whatsapp.com/send?phone=916486771356&text=Hi%20SHELF.STORE%20I%20want%20to%20order%20${encodeURIComponent(p.title)}%20(${p.meeshoCode})%20for%20${money(p.price)}%20via%20COD.`}
+                target="_blank"
+                rel="noopener"
+                class="w-full block py-1.5 px-3 rounded-xl bg-studio-floor hover:bg-white text-text-muted hover:text-text-primary text-[11px] font-medium text-center border border-border-hairline transition-colors"
+              >
+                Instant WhatsApp COD Order
+              </a>
             </div>
           </div>
         </div>
@@ -220,14 +294,13 @@ const FILTER_PILLS = ['All Picks', 'Tops & Tunics', 'Kurtis', 'Ethnic Wear', 'Wo
     </div>
   </section>
 
+  <!-- Filter Category Script -->
   <script is:inline>
     function filterStoreCategory(cat) {
       document.querySelectorAll('#trending button').forEach(b => {
-        b.classList.remove('bg-stone-950', 'text-white', 'font-semibold', 'shadow-sm');
-        b.classList.add('bg-white', 'text-stone-600', 'border', 'border-stone-200/80');
+        b.className = 'px-4 py-2 rounded-full text-xs whitespace-nowrap tracking-wide transition-all cursor-pointer bg-white border border-border-hairline text-text-muted hover:text-text-primary hover:bg-studio-floor font-medium';
       });
-      event.target.classList.add('bg-stone-950', 'text-white', 'font-semibold', 'shadow-sm');
-      event.target.classList.remove('bg-white', 'text-stone-600', 'border', 'border-stone-200/80');
+      event.target.className = 'px-4 py-2 rounded-full text-xs whitespace-nowrap tracking-wide transition-all cursor-pointer bg-text-primary text-white font-bold shadow-xs store-filter-active';
 
       const items = document.querySelectorAll('.store-product-item');
       items.forEach(item => {

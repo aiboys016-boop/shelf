@@ -1,0 +1,724 @@
+---
+// StreetwearStage.astro - Chamber 05: Men's Streetwear Outfit Chamber & Interactive Fitting Stage
+// 100% exact reverse re-engineered from reference_3d_showroom/men_s_streetwear_outfit_chamber_3d_interactive_fitting_stage/code.html
+---
+
+<div class="relative w-full rounded-3xl overflow-hidden border border-border-hairline bg-studio-floor/40 shadow-2xl flex flex-col select-none">
+  <!-- Top Chamber Telemetry & Perspective Controls -->
+  <div class="relative z-30 w-full px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3 pointer-events-auto bg-gradient-to-b from-bg-tint via-bg-tint/80 to-transparent">
+    <div class="flex items-center gap-2">
+      <div class="luxe-card px-4 py-2 rounded-full shadow-sm flex items-center gap-2 text-xs font-semibold text-text-primary">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent-blue animate-pulse"></span>
+        <span class="font-bold tracking-wide">CHAMBER 05 · MEN'S STREETWEAR & TACTICAL FUSION</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+        <span class="material-symbols-outlined text-[14px] text-accent-blue">graphic_eq</span>
+        <span>60 FPS Cloth Wave Physics</span>
+      </div>
+      <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+        <span class="material-symbols-outlined text-[14px] text-pedestal-light">3d_rotation</span>
+        <span>3D Orbit Active</span>
+      </div>
+    </div>
+
+    <!-- Right Perspective Toggles -->
+    <div class="flex items-center gap-1.5 p-1 bg-white/90 backdrop-blur-md rounded-full border border-border-hairline shadow-xs">
+      <button onclick="setStagePerspective(0, this)" class="sw-perspective-btn px-3 py-1 rounded-full bg-text-primary text-white text-xs font-bold transition-all shadow-xs cursor-pointer">
+        Mannequin Look 0°
+      </button>
+      <button onclick="setStagePerspective(45, this)" class="sw-perspective-btn px-3 py-1 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer">
+        Rack Detail 45°
+      </button>
+      <button onclick="setStagePerspective('sneaker', this)" class="sw-perspective-btn px-3 py-1 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer">
+        Sneaker Plinth Zoom
+      </button>
+      <button onclick="setStagePerspective(180, this)" class="sw-perspective-btn hidden sm:block px-3 py-1 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer">
+        180° Back Print
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Spatial Fitting Stage Viewport -->
+  <div 
+    id="streetwear-stage-container"
+    class="relative w-full h-[880px] lg:h-[940px] overflow-hidden bg-bg-tint select-none cursor-grab active:cursor-grabbing"
+  >
+    <!-- Photorealistic 3D Spatial Backdrop Image with 3D Depth Layering -->
+    <div id="spatial-canvas-wrapper" class="absolute inset-0 z-0 transition-transform duration-700 ease-out origin-center">
+      <img 
+        id="streetwear-spatial-canvas"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1FJBMSyRHqHr5FS2xmJN3qYuPV5sITOJuOH0kLcsO--BCAdwuPpVHPlpFVQh39_MFiqjYVCkLTI5KBeQy6Sf6ldxSlBwKNwOxXsKLAuAMIfYDt_oF55B_M6YjxegTSAQLXXoTwNAZ8cuQniPlpBrVgdEl0czNFGKuJR2d-A4tBupiP_lZ7s33cO6iVZiw3uAtx_M8Q9UfS8d3YKxATJy_-iHemiiDEopl-yoxVPwstqBc21xo9uFi2A" 
+        alt="Cinematic 8k photorealistic Octane 3D render of an architectural luxury men's streetwear fashion chamber and virtual try-on studio"
+        class="w-full h-full object-cover object-center transform scale-[1.01] transition-transform duration-500 ease-out select-none"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-surface-white/20 pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-bg-tint to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Environmental Status Indicator Pill (Top Left Inset) -->
+    <div class="absolute top-16 left-6 z-10 hidden sm:flex flex-col gap-1.5 pointer-events-none">
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur-sm border border-border-hairline shadow-sm w-fit">
+        <span class="w-1.5 h-1.5 rounded-full bg-glow-pedestal"></span>
+        <span class="text-[11px] font-bold text-text-primary">Diffused Arch Cyclorama · Radiance 4,200K</span>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur-sm border border-border-hairline shadow-sm w-fit">
+        <span class="material-symbols-outlined text-[13px] text-dunes-slate">waves</span>
+        <span class="text-[11px] font-medium text-text-muted">Cloth Tension: 9.2 N/m</span>
+      </div>
+    </div>
+
+    <!-- Spatial Hotspots Overlay (Hover/Tap to Focus) -->
+    <div class="absolute inset-0 z-20 pointer-events-none">
+      <!-- Hotspot 01: Boxy Heavyweight Hoodie -->
+      <div class="absolute top-[28%] left-[45%] md:left-[43%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto" onclick="focusHotspotItem('hoodie')">
+        <div class="relative flex items-center justify-center">
+          <span class="absolute w-8 h-8 rounded-full bg-secondary/30 animate-ping"></span>
+          <button aria-label="inspect boxy hoodie" class="relative w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold shadow-lg group-hover:bg-secondary group-hover:scale-110 transition-all duration-300 cursor-pointer">
+            01
+          </button>
+        </div>
+        <div class="absolute left-10 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none min-w-[170px] bg-white/95 backdrop-blur-md p-2 rounded-xl shadow-xl border border-border-hairline">
+          <p class="font-title-sm text-title-sm text-primary">Boxy Hoodie</p>
+          <p class="font-label-sm text-label-sm text-text-muted">480gsm washed fleece · ₹5,999</p>
+        </div>
+      </div>
+
+      <!-- Hotspot 02: Tactical Harness -->
+      <div class="absolute top-[38%] left-[47%] md:left-[45%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto" onclick="focusHotspotItem('vest')">
+        <div class="relative flex items-center justify-center">
+          <span class="absolute w-7 h-7 rounded-full bg-glow-pedestal/40 animate-ping"></span>
+          <button aria-label="inspect tactical harness" class="relative w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold shadow-lg group-hover:bg-glow-pedestal group-hover:scale-110 transition-all duration-300 cursor-pointer">
+            02
+          </button>
+        </div>
+        <div class="absolute left-9 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none min-w-[160px] bg-white/95 backdrop-blur-md p-2 rounded-xl shadow-xl border border-border-hairline">
+          <p class="font-title-sm text-title-sm text-primary">Tactical Vest</p>
+          <p class="font-label-sm text-label-sm text-text-muted">Modular cobra harness · ₹3,499</p>
+        </div>
+      </div>
+
+      <!-- Hotspot 03: Cargo Pants / Knee -->
+      <div class="absolute top-[58%] left-[43%] md:left-[42%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto" onclick="focusHotspotItem('cargo')">
+        <div class="relative flex items-center justify-center">
+          <span class="absolute w-7 h-7 rounded-full bg-secondary/30 animate-ping"></span>
+          <button aria-label="inspect tactical cargo pants" class="relative w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold shadow-lg group-hover:bg-secondary group-hover:scale-110 transition-all duration-300 cursor-pointer">
+            03
+          </button>
+        </div>
+        <div class="absolute left-9 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none min-w-[170px] bg-white/95 backdrop-blur-md p-2 rounded-xl shadow-xl border border-border-hairline">
+          <p class="font-title-sm text-title-sm text-primary">Deconstructed Cargo</p>
+          <p class="font-label-sm text-label-sm text-text-muted">Fluid ripstop drape · ₹4,999</p>
+        </div>
+      </div>
+
+      <!-- Hotspot 04: Cybernetic Chunky Runner -->
+      <div class="absolute top-[78%] left-[48%] md:left-[46%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto" onclick="focusHotspotItem('runner')">
+        <div class="relative flex items-center justify-center">
+          <span class="absolute w-8 h-8 rounded-full bg-secondary/40 animate-ping"></span>
+          <button aria-label="inspect cybernetic sneaker" class="relative w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold shadow-lg group-hover:scale-110 transition-all duration-300 cursor-pointer">
+            04
+          </button>
+        </div>
+        <div class="absolute left-9 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none min-w-[180px] bg-white/95 backdrop-blur-md p-2 rounded-xl shadow-xl border border-border-hairline">
+          <p class="font-title-sm text-title-sm text-primary">Chunky Nitrogen Runner</p>
+          <p class="font-label-sm text-label-sm text-text-muted">Obsidian & electric blue · ₹6,499</p>
+        </div>
+      </div>
+
+      <!-- Hotspot 05: Hanging Tension Rack -->
+      <div class="absolute top-[40%] left-[23%] md:left-[21%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto" onclick="focusHotspotItem('rack')">
+        <div class="relative flex items-center justify-center">
+          <button aria-label="inspect companion tension rack" class="relative w-7 h-7 rounded-full bg-white/90 text-primary flex items-center justify-center text-xs font-bold shadow-md group-hover:bg-primary group-hover:text-on-primary transition-all duration-300 cursor-pointer">
+            05
+          </button>
+        </div>
+        <div class="absolute left-9 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none min-w-[180px] bg-white/95 backdrop-blur-md p-2 rounded-xl shadow-xl border border-border-hairline">
+          <p class="font-title-sm text-title-sm text-primary">Companion Rack</p>
+          <p class="font-label-sm text-label-sm text-text-muted">Individual tailoring rails</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Left Viewport Spatial Controls -->
+    <div class="absolute bottom-6 left-6 z-20 flex items-center gap-2">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-border-hairline text-on-surface">
+        <span class="material-symbols-outlined text-[16px] animate-spin text-secondary" style="animation-duration: 6s;">sync</span>
+        <span class="font-label-sm text-label-sm font-semibold">Drag to rotate 360°</span>
+      </div>
+      <button id="zoom-toggle" aria-label="toggle zoom level" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline flex items-center justify-center text-on-surface hover:text-secondary transition-colors shadow-sm cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">zoom_in</span>
+      </button>
+    </div>
+
+    <!-- Bottom Right Viewport Controls -->
+    <div class="absolute bottom-6 right-6 lg:right-[460px] z-20 flex items-center gap-2">
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-pedestal-light animate-pulse"></span>
+        <span class="font-label-sm text-label-sm text-on-surface font-medium">Warm Pedestal Glow</span>
+      </div>
+      <button onclick="toggleStageFullscreen()" aria-label="expand stage fullscreen" class="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline flex items-center justify-center text-on-surface hover:text-secondary transition-colors shadow-sm cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">fullscreen</span>
+      </button>
+    </div>
+
+    <!-- Right-Hand Floating Outfit Builder & Ensemble Deck -->
+    <div class="relative lg:absolute top-auto lg:top-4 right-auto lg:right-4 z-30 w-full lg:w-[430px] p-4 lg:p-0">
+      <div class="w-full bg-surface-white rounded-[24px] p-6 shadow-[0_12px_32px_-4px_rgba(17,17,17,0.12),0_4px_12px_rgba(17,17,17,0.06)] border border-border-hairline flex flex-col gap-5 max-h-[860px] overflow-y-auto">
+        <!-- Header Badge -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm font-bold">
+              Curated Ensemble · Look #08
+            </span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+            In Stock · 4 Items
+          </span>
+        </div>
+
+        <!-- Ensemble Titles -->
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline-lg text-headline-lg text-primary">
+            Tactical Harness & Boxy Graphite Streetwear Ensemble
+          </h2>
+          <p class="font-body-md text-body-md text-text-muted mt-1 leading-relaxed">
+            Hyper-structured utilitarian silhouette pairing heavy 480gsm mineral-washed fleece with modular tactical rigging and sculpted nitrogen sole grip.
+          </p>
+        </div>
+
+        <!-- Bundled Pricing Banner -->
+        <div class="p-3.5 rounded-2xl bg-surface-container-low flex flex-col gap-1.5 border border-border-hairline">
+          <div class="flex items-baseline justify-between">
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline-lg text-headline-lg text-primary font-bold font-mono" id="ensemble-total-price">₹18,497</span>
+              <span class="font-body-md text-body-md text-text-disabled line-through font-mono">₹20,550</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-pedestal-light/20 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold">
+              Bundled Styling Discount (-10%)
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 text-text-muted text-[11px]">
+            <span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+            <span class="font-label-sm text-label-sm">Guaranteed authentic drop fabrications & precision hardware</span>
+          </div>
+        </div>
+
+        <!-- Ensemble Components Checklist -->
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between text-text-muted">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Included Garments & Hardware</span>
+            <span class="font-label-sm text-label-sm text-secondary cursor-pointer hover:underline font-semibold" id="select-all-toggle">Deselect All</span>
+          </div>
+
+          <!-- Checkbox Item 1 -->
+          <label class="item-checkbox-row flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+            <input checked class="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer transition-transform" data-price="5999" type="checkbox"/>
+            <div class="flex-1 flex flex-col min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Washed Graphite Boxy Hoodie</span>
+                <span class="font-title-sm text-title-sm text-primary font-mono">₹5,999</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-text-muted">Size L · Double-layered drop shoulder</span>
+            </div>
+          </label>
+
+          <!-- Checkbox Item 2 -->
+          <label class="item-checkbox-row flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+            <input checked class="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer transition-transform" data-price="3499" type="checkbox"/>
+            <div class="flex-1 flex flex-col min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Architectural Tactical Chest Vest</span>
+                <span class="font-title-sm text-title-sm text-primary font-mono">₹3,499</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-text-muted">Modular webbed harness · Matte cobra clasp</span>
+            </div>
+          </label>
+
+          <!-- Checkbox Item 3 -->
+          <label class="item-checkbox-row flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+            <input checked class="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer transition-transform" data-price="4999" type="checkbox"/>
+            <div class="flex-1 flex flex-col min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Deconstructed Tapered Cargo Pants</span>
+                <span class="font-title-sm text-title-sm text-primary font-mono">₹4,999</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-text-muted">Waist 32 · Pleated knee articulation</span>
+            </div>
+          </label>
+
+          <!-- Checkbox Item 4 -->
+          <label class="item-checkbox-row flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+            <input checked class="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer transition-transform" data-price="6499" type="checkbox"/>
+            <div class="flex-1 flex flex-col min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Cybernetic Chunky Sole Runner</span>
+                <span class="font-title-sm text-title-sm text-primary font-mono">₹6,499</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-text-muted">EU 42 · Obsidian & electric blue nitrogen pods</span>
+            </div>
+          </label>
+
+          <!-- Checkbox Item 5 (Optional Addon) -->
+          <label class="item-checkbox-row flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group bg-surface-container/40">
+            <input class="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer transition-transform" data-price="1150" type="checkbox"/>
+            <div class="flex-1 flex flex-col min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-title-sm text-title-sm text-on-surface-variant group-hover:text-secondary transition-colors">+ Utility Gunmetal Carabiner Key Leash</span>
+                <span class="font-title-sm text-title-sm text-on-surface-variant font-mono">+₹1,150</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-text-muted">Milled aircraft aluminum</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Fabric Physics Simulation Section -->
+        <div class="p-3.5 rounded-2xl bg-studio-floor/50 flex flex-col gap-3 border border-border-hairline">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px] text-secondary">flare</span>
+              <span class="font-title-sm text-title-sm text-primary">Real-Time Micro-Vertex Drape Sway</span>
+            </div>
+            <!-- Custom Toggle -->
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input checked class="sr-only peer" id="physics-toggle" type="checkbox"/>
+              <div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+            </label>
+          </div>
+
+          <!-- Airflow Velocity Controls -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label-sm text-label-sm text-text-muted font-medium">Wind Chamber:</span>
+            <div class="flex items-center gap-1">
+              <button class="wind-btn px-2.5 py-1 rounded-full text-text-muted hover:text-primary font-label-sm text-label-sm transition-all cursor-pointer">Calm</button>
+              <button class="wind-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-all cursor-pointer">Breeze</button>
+              <button class="wind-btn px-2.5 py-1 rounded-full text-text-muted hover:text-primary font-label-sm text-label-sm transition-all cursor-pointer">Flutter</button>
+            </div>
+          </div>
+
+          <!-- Mannequin Stance Toggles -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label-sm text-label-sm text-text-muted font-medium">Mannequin Stance:</span>
+            <div class="flex items-center gap-1">
+              <button class="stance-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-all cursor-pointer">Catwalk Ready</button>
+              <button class="stance-btn px-2.5 py-1 rounded-full text-text-muted hover:text-primary font-label-sm text-label-sm transition-all cursor-pointer">Relaxed Studio</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="flex flex-col gap-2 mt-1">
+          <button id="add-ensemble-btn" onclick="addEnsembleToBag()" class="w-full h-12 rounded-full bg-primary text-on-primary font-title-sm text-title-sm flex items-center justify-center gap-2 hover:bg-secondary transition-colors shadow-md group cursor-pointer">
+            <span id="ensemble-btn-text">Add Full Styled Look to Bag — ₹18,497</span>
+            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="/3d-showroom?chamber=mirror" class="h-10 rounded-full bg-surface-container-high/60 text-primary font-label-sm text-label-sm flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors text-center font-bold">
+              <span class="material-symbols-outlined text-[16px] text-glow-pedestal">magic_button</span>
+              <span>Mirror Hall Preview</span>
+            </a>
+            <button onclick="shareStreetwearLook()" class="h-10 rounded-full bg-surface-container-high/60 text-primary font-label-sm text-label-sm flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors cursor-pointer font-bold">
+              <span class="material-symbols-outlined text-[16px] text-secondary">share</span>
+              <span>Share Look 3D</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Rack Garments Carousel Section -->
+  <section class="w-full max-w-7xl mx-auto px-4 md:px-6 py-10 flex flex-col gap-6">
+    <!-- Section Header with Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Companion Rack Dissection</span>
+        </div>
+        <h3 class="font-headline-lg text-headline-lg text-primary">
+          Individual Garments From Rack · Explore Construction & Tailoring
+        </h3>
+        <p class="font-body-md text-body-md text-text-muted">
+          Tactile modular components engineered for individual customization or layered synthesis.
+        </p>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <button aria-label="scroll carousel previous" class="w-9 h-9 rounded-full bg-surface-white text-on-surface hover:bg-secondary hover:text-on-secondary shadow-sm transition-all flex items-center justify-center cursor-pointer border border-border-hairline" id="carousel-prev">
+          <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+        </button>
+        <button aria-label="scroll carousel next" class="w-9 h-9 rounded-full bg-surface-white text-on-surface hover:bg-secondary hover:text-on-secondary shadow-sm transition-all flex items-center justify-center cursor-pointer border border-border-hairline" id="carousel-next">
+          <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Garment Cards Rail (Smooth Scroll) -->
+    <div class="flex items-stretch gap-4 overflow-x-auto pb-4 pt-1 snap-x scrollbar-none scroll-smooth" id="rack-carousel">
+      <!-- Card 1: Washed Graphite Boxy Hoodie -->
+      <div class="min-w-[240px] md:min-w-[260px] bg-surface-white rounded-[20px] p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group snap-start border border-border-hairline">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+              480gsm Mineral Wash
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#3D3F43] inline-block shadow-sm"></span>
+              <span class="font-label-sm text-label-sm text-text-muted">Graphite</span>
+            </div>
+          </div>
+          <div class="w-full h-32 rounded-xl bg-studio-floor/60 flex items-center justify-center p-3 relative overflow-hidden group-hover:bg-bg-tint transition-colors">
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant/40 group-hover:scale-110 transition-transform">styler</span>
+            <div class="absolute bottom-2 left-2 text-[10px] text-text-muted font-label-sm">spec: drop shoulder</div>
+          </div>
+          <div>
+            <h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Washed Graphite Boxy Hoodie</h4>
+            <p class="font-label-sm text-label-sm text-text-muted mt-0.5">Dense loopback organic cotton</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 mt-2 border-t border-border-hairline">
+          <span class="font-title-sm text-title-sm text-primary font-bold font-mono">₹5,999</span>
+          <button onclick="openSpatialCart('Washed Graphite Boxy Hoodie', 5999, 'https://lh3.googleusercontent.com/aida-public/AB6AXuBm32AvnLQhrJnL-GPl40ZWQz8SS_HQXNlhXu5hOXgmkZmZ__q8TI5ka7IWf1e6ewqC7aUvrTelOREDPS2r7lFHAcbQ-R0IVjk8Unoi0tg_bpvVrHtDwV-MrxmZmnmIjwR7JklgXjbg4iqbhI4u5y5GoplhSXM5e8yRV8Ni8oYs2Ps_sXfLDY0TMOd0q1M66-fo_ozlaJVOlxX3znt6cVib1O35cVtpToMPS8o2MKYGKTJaHZ4CEbl4tA')" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-secondary font-label-sm text-label-sm transition-colors shadow-sm cursor-pointer font-bold">
+            Equip
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Architectural Tactical Harness -->
+      <div class="min-w-[240px] md:min-w-[260px] bg-surface-white rounded-[20px] p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group snap-start border border-border-hairline">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+              Ballistic Nylon
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1A1A1A] inline-block shadow-sm"></span>
+              <span class="font-label-sm text-label-sm text-text-muted">Matte Black</span>
+            </div>
+          </div>
+          <div class="w-full h-32 rounded-xl bg-studio-floor/60 flex items-center justify-center p-3 relative overflow-hidden group-hover:bg-bg-tint transition-colors">
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant/40 group-hover:scale-110 transition-transform">shield</span>
+            <div class="absolute bottom-2 left-2 text-[10px] text-text-muted font-label-sm">spec: cobra buckle</div>
+          </div>
+          <div>
+            <h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Architectural Tactical Harness</h4>
+            <p class="font-label-sm text-label-sm text-text-muted mt-0.5">Bilateral webbing & quick release</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 mt-2 border-t border-border-hairline">
+          <span class="font-title-sm text-title-sm text-primary font-bold font-mono">₹3,499</span>
+          <button onclick="openSpatialCart('Architectural Tactical Vest', 3499, 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1FJBMSyRHqHr5FS2xmJN3qYuPV5sITOJuOH0kLcsO--BCAdwuPpVHPlpFVQh39_MFiqjYVCkLTI5KBeQy6Sf6ldxSlBwKNwOxXsKLAuAMIfYDt_oF55B_M6YjxegTSAQLXXoTwNAZ8cuQniPlpBrVgdEl0czNFGKuJR2d-A4tBupiP_lZ7s33cO6iVZiw3uAtx_M8Q9UfS8d3YKxATJy_-iHemiiDEopl-yoxVPwstqBc21xo9uFi2A')" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-secondary font-label-sm text-label-sm transition-colors shadow-sm cursor-pointer font-bold">
+            Equip
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3: Deconstructed Tapered Cargo Pants -->
+      <div class="min-w-[240px] md:min-w-[260px] bg-surface-white rounded-[20px] p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group snap-start border border-border-hairline">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+              Reinforced Ripstop
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#2C2E33] inline-block shadow-sm"></span>
+              <span class="font-label-sm text-label-sm text-text-muted">Charcoal</span>
+            </div>
+          </div>
+          <div class="w-full h-32 rounded-xl bg-studio-floor/60 flex items-center justify-center p-3 relative overflow-hidden group-hover:bg-bg-tint transition-colors">
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant/40 group-hover:scale-110 transition-transform">straighten</span>
+            <div class="absolute bottom-2 left-2 text-[10px] text-text-muted font-label-sm">spec: knee pleats</div>
+          </div>
+          <div>
+            <h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Deconstructed Tapered Cargo Pants</h4>
+            <p class="font-label-sm text-label-sm text-text-muted mt-0.5">8-pocket ergonomic layout</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 mt-2 border-t border-border-hairline">
+          <span class="font-title-sm text-title-sm text-primary font-bold font-mono">₹4,999</span>
+          <button onclick="openSpatialCart('Deconstructed Tapered Cargo Pants', 4999, 'https://lh3.googleusercontent.com/aida-public/AB6AXuCXqqqSQkhH5l-vIdaV_-Z56TNT_VPcm_mkN5Pf1SR2G1EoCkC0bFBj5BUYiOLmRv30wwl6gzkOEA0Q_vB7BJRyCSnKDFcQh-aYjXIInQRosyIUQl3kaZOyJqSPX2c7RnB0wjIxxABJ34Y7KHfQvBtDhOM0AuY9qSdA_JZQlyYzTu5tegPJzP2Qju2OAhjUmBP_NXNbvsvmsJuVBx19-lDGsyUVse4Oav7-9Etcgp1ZgPhfBt7RJ0m8_w')" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-secondary font-label-sm text-label-sm transition-colors shadow-sm cursor-pointer font-bold">
+            Equip
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4: Cybernetic Chunky Runner -->
+      <div class="min-w-[240px] md:min-w-[260px] bg-surface-white rounded-[20px] p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group snap-start border border-border-hairline">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+              58mm Platform Lift
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-secondary inline-block shadow-sm"></span>
+              <span class="font-label-sm text-label-sm text-text-muted">Obsidian/Blue</span>
+            </div>
+          </div>
+          <div class="w-full h-32 rounded-xl bg-studio-floor/60 flex items-center justify-center p-3 relative overflow-hidden group-hover:bg-bg-tint transition-colors">
+            <span class="material-symbols-outlined text-4xl text-secondary group-hover:scale-110 transition-transform">footprint</span>
+            <div class="absolute bottom-2 left-2 text-[10px] text-text-muted font-label-sm">spec: nitrogen pods</div>
+          </div>
+          <div>
+            <h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Cybernetic Chunky Runner</h4>
+            <p class="font-label-sm text-label-sm text-text-muted mt-0.5">Sculpted multi-compound tread</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 mt-2 border-t border-border-hairline">
+          <span class="font-title-sm text-title-sm text-primary font-bold font-mono">₹6,499</span>
+          <button onclick="openSpatialCart('Cybernetic Chunky Runner', 6499, 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg')" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-secondary font-label-sm text-label-sm transition-colors shadow-sm cursor-pointer font-bold">
+            Equip
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 5: Milled Tactical Key Leash -->
+      <div class="min-w-[240px] md:min-w-[260px] bg-surface-white rounded-[20px] p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group snap-start border border-border-hairline">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+              Anodized Aluminum
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#595E68] inline-block shadow-sm"></span>
+              <span class="font-label-sm text-label-sm text-text-muted">Gunmetal</span>
+            </div>
+          </div>
+          <div class="w-full h-32 rounded-xl bg-studio-floor/60 flex items-center justify-center p-3 relative overflow-hidden group-hover:bg-bg-tint transition-colors">
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant/40 group-hover:scale-110 transition-transform">vpn_key</span>
+            <div class="absolute bottom-2 left-2 text-[10px] text-text-muted font-label-sm">spec: laser etched</div>
+          </div>
+          <div>
+            <h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">Milled Tactical Key Leash</h4>
+            <p class="font-label-sm text-label-sm text-text-muted mt-0.5">Spring-loaded gate mechanism</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-3 mt-2 border-t border-border-hairline">
+          <span class="font-title-sm text-title-sm text-primary font-bold font-mono">₹1,150</span>
+          <button onclick="openSpatialCart('Milled Tactical Key Leash', 1150, 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1FJBMSyRHqHr5FS2xmJN3qYuPV5sITOJuOH0kLcsO--BCAdwuPpVHPlpFVQh39_MFiqjYVCkLTI5KBeQy6Sf6ldxSlBwKNwOxXsKLAuAMIfYDt_oF55B_M6YjxegTSAQLXXoTwNAZ8cuQniPlpBrVgdEl0czNFGKuJR2d-A4tBupiP_lZ7s33cO6iVZiw3uAtx_M8Q9UfS8d3YKxATJy_-iHemiiDEopl-yoxVPwstqBc21xo9uFi2A')" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-secondary font-label-sm text-label-sm transition-colors shadow-sm cursor-pointer font-bold">
+            Equip
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (function initStreetwearStage() {
+    let currentTotal = 18497;
+    let isZoomed = false;
+    let isDragging = false;
+    let startX = 0;
+    let currentDeg = 0;
+
+    const spatialCanvas = document.getElementById('streetwear-spatial-canvas');
+    const stageContainer = document.getElementById('streetwear-stage-container');
+    const zoomToggle = document.getElementById('zoom-toggle');
+    const carousel = document.getElementById('rack-carousel');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+
+    // 1. Perspective button toggle state
+    window.setStagePerspective = function(angle, btn) {
+      const perspectiveButtons = document.querySelectorAll('.sw-perspective-btn');
+      perspectiveButtons.forEach(b => {
+        b.className = 'sw-perspective-btn px-3 py-1 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer';
+      });
+      btn.className = 'sw-perspective-btn px-3 py-1 rounded-full bg-text-primary text-white text-xs font-bold transition-all shadow-xs cursor-pointer';
+
+      if (!spatialCanvas) return;
+      if (angle === 'sneaker') {
+        spatialCanvas.style.transform = 'scale(1.22) translateY(-10%) rotateY(0deg)';
+      } else if (angle === 45) {
+        spatialCanvas.style.transform = 'scale(1.08) translateX(-5%) rotateY(6deg)';
+      } else if (angle === 180) {
+        spatialCanvas.style.transform = 'scale(1.08) rotateY(180deg)';
+      } else {
+        spatialCanvas.style.transform = 'scale(1.01) rotateY(0deg)';
+      }
+    };
+
+    // 2. Hotspot focus action
+    window.focusHotspotItem = function(type) {
+      if (!spatialCanvas) return;
+      if (type === 'runner') {
+        spatialCanvas.style.transform = 'scale(1.24) translateY(-12%)';
+      } else if (type === 'vest') {
+        spatialCanvas.style.transform = 'scale(1.12) translateY(5%)';
+      } else if (type === 'cargo') {
+        spatialCanvas.style.transform = 'scale(1.15) translateY(-3%)';
+      } else if (type === 'rack') {
+        spatialCanvas.style.transform = 'scale(1.1) translateX(-8%)';
+      } else {
+        spatialCanvas.style.transform = 'scale(1.08)';
+      }
+    };
+
+    // 3. Airflow velocity buttons
+    const windButtons = document.querySelectorAll('.wind-btn');
+    windButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        windButtons.forEach(b => {
+          b.className = 'wind-btn px-2.5 py-1 rounded-full text-text-muted hover:text-primary font-label-sm text-label-sm transition-all cursor-pointer';
+        });
+        btn.className = 'wind-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-all cursor-pointer font-bold';
+      });
+    });
+
+    // 4. Stance buttons
+    const stanceButtons = document.querySelectorAll('.stance-btn');
+    stanceButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stanceButtons.forEach(b => {
+          b.className = 'stance-btn px-2.5 py-1 rounded-full text-text-muted hover:text-primary font-label-sm text-label-sm transition-all cursor-pointer';
+        });
+        btn.className = 'stance-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm transition-all cursor-pointer font-bold';
+      });
+    });
+
+    // 5. Checkbox dynamic price recalculation
+    const checkboxes = document.querySelectorAll('.item-checkbox-row input[type="checkbox"]');
+    const totalPriceEl = document.getElementById('ensemble-total-price');
+    const selectAllBtn = document.getElementById('select-all-toggle');
+    const ensembleBtnText = document.getElementById('ensemble-btn-text');
+
+    function calculateTotal() {
+      let total = 0;
+      let count = 0;
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          total += parseInt(cb.dataset.price || '0', 10);
+          count++;
+        }
+      });
+      // 10% bundle discount for 3+ items
+      if (count >= 3) {
+        total = Math.round(total * 0.9);
+      }
+      currentTotal = total;
+      if (totalPriceEl) totalPriceEl.textContent = '₹' + total.toLocaleString('en-IN');
+      if (ensembleBtnText) ensembleBtnText.textContent = `Add Full Styled Look to Bag — ₹${total.toLocaleString('en-IN')}`;
+      if (selectAllBtn) selectAllBtn.textContent = count === checkboxes.length ? 'Deselect All' : 'Select All';
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
+
+    if (selectAllBtn) {
+      selectAllBtn.addEventListener('click', () => {
+        const isDeselect = selectAllBtn.textContent.trim().toLowerCase() === 'deselect all';
+        checkboxes.forEach(cb => {
+          cb.checked = !isDeselect;
+        });
+        calculateTotal();
+      });
+    }
+
+    // 6. Smooth Scroll Carousel
+    if (carousel && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: -280, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: 280, behavior: 'smooth' });
+      });
+    }
+
+    // 7. Zoom Toggle
+    if (zoomToggle && spatialCanvas) {
+      zoomToggle.addEventListener('click', () => {
+        isZoomed = !isZoomed;
+        spatialCanvas.style.transform = isZoomed ? 'scale(1.16)' : 'scale(1.01)';
+        const icon = zoomToggle.querySelector('span');
+        if (icon) icon.textContent = isZoomed ? 'zoom_out' : 'zoom_in';
+      });
+    }
+
+    // 8. 3D Inertial Mouse Parallax & Drag Orbit Simulation
+    if (stageContainer && spatialCanvas) {
+      // 3D Parallax on mousemove (subtle depth)
+      stageContainer.addEventListener('mousemove', (e) => {
+        if (isDragging) {
+          const deltaX = e.clientX - startX;
+          currentDeg += deltaX * 0.08;
+          currentDeg = Math.max(-20, Math.min(20, currentDeg));
+          spatialCanvas.style.transform = `perspective(1000px) rotateY(${currentDeg}deg) scale(${isZoomed ? 1.16 : 1.02})`;
+          startX = e.clientX;
+        } else {
+          const rect = stageContainer.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          spatialCanvas.style.transform = `perspective(1200px) rotateY(${x * 6}deg) rotateX(${-y * 4}deg) scale(${isZoomed ? 1.16 : 1.01})`;
+        }
+      });
+
+      stageContainer.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        stageContainer.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          stageContainer.style.cursor = 'grab';
+        }
+      });
+
+      // Touch for mobile
+      stageContainer.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          startX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const deltaX = e.touches[0].clientX - startX;
+        currentDeg += deltaX * 0.1;
+        currentDeg = Math.max(-20, Math.min(20, currentDeg));
+        spatialCanvas.style.transform = `perspective(1000px) rotateY(${currentDeg}deg) scale(${isZoomed ? 1.16 : 1.02})`;
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+    }
+
+    // 9. Add ensemble to spatial cart
+    window.addEnsembleToBag = function() {
+      if (typeof openSpatialCart === 'function') {
+        openSpatialCart(
+          'Tactical Harness & Boxy Graphite Streetwear Ensemble', 
+          currentTotal, 
+          'https://lh3.googleusercontent.com/aida-public/AB6AXuA1FJBMSyRHqHr5FS2xmJN3qYuPV5sITOJuOH0kLcsO--BCAdwuPpVHPlpFVQh39_MFiqjYVCkLTI5KBeQy6Sf6ldxSlBwKNwOxXsKLAuAMIfYDt_oF55B_M6YjxegTSAQLXXoTwNAZ8cuQniPlpBrVgdEl0czNFGKuJR2d-A4tBupiP_lZ7s33cO6iVZiw3uAtx_M8Q9UfS8d3YKxATJy_-iHemiiDEopl-yoxVPwstqBc21xo9uFi2A'
+        );
+      } else {
+        alert(`Added Tactical Ensemble (₹${currentTotal.toLocaleString('en-IN')}) to Bag!`);
+      }
+    };
+
+    window.toggleStageFullscreen = function() {
+      if (!document.fullscreenElement) {
+        stageContainer.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen();
+      }
+    };
+
+    window.shareStreetwearLook = function() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Tactical Harness Streetwear Ensemble — SHELF.STORE',
+          text: 'Check out this 3D spatial fitting stage on SHELF.STORE!',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('3D Showroom link copied to clipboard!');
+      }
+    };
+  })();
+</script>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_37 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_37" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_37');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js 3D Spatial Showroom Scene for Drape
+const container = document.getElementById('three-container') || document.body;
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#FCEFED');
+scene.fog = new THREE.FogExp2('#FCEFED', 0.035);
+
+const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
+camera.position.set(0, 2, 8);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xfff6f4, 0.8);
+scene.add(ambientLight);
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+keyLight.position.set(6, 12, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 2048;
+keyLight.shadow.mapSize.height = 2048;
+keyLight.shadow.bias = -0.0001;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0xffeedd, 0.6);
+fillLight.position.set(-6, 4, -4);
+scene.add(fillLight);
+
+// Floor
+const floorGeo = new THREE.PlaneGeometry(40, 40);
+const floorMat = new THREE.MeshStandardMaterial({
+  color: 0xf4eae7,
+  roughness: 0.22,
+  metalness: 0.06
+});
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Group for interactive garments / displays
+const showroomGroup = new THREE.Group();
+scene.add(showroomGroup);
+
+// Procedural Mesh Generators
+function createHoodieMesh(colorHex) {
+  const group = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.6, metalness: 0.1 });
+  
+  // Body
+  const bodyGeo = new THREE.CylinderGeometry(0.7, 0.8, 1.8, 32);
+  const body = new THREE.Mesh(bodyGeo, mat);
+  body.castShadow = true;
+  group.add(body);
+  
+  // Hood
+  const hoodGeo = new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.7);
+  const hood = new THREE.Mesh(hoodGeo, mat);
+  hood.position.y = 1.1;
+  hood.castShadow = true;
+  group.add(hood);
+  
+  // Sleeves
+  const sleeveGeo = new THREE.CylinderGeometry(0.25, 0.2, 1.2, 16);
+  const leftSleeve = new THREE.Mesh(sleeveGeo, mat);
+  leftSleeve.position.set(-0.9, 0.3, 0);
+  leftSleeve.rotation.z = Math.PI * 0.25;
+  leftSleeve.castShadow = true;
+  group.add(leftSleeve);
+  
+  const rightSleeve = new THREE.Mesh(sleeveGeo, mat);
+  rightSleeve.position.set(0.9, 0.3, 0);
+  rightSleeve.rotation.z = -Math.PI * 0.25;
+  rightSleeve.castShadow = true;
+  group.add(rightSleeve);
+  
+  // Hanger Hook
+  const hookGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.6, 16);
+  const hookMat = new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.8, roughness: 0.2 });
+  const hook = new THREE.Mesh(hookGeo, hookMat);
+  hook.position.y = 1.7;
+  group.add(hook);
+  
+  return group;
+}
+
+function createPufferMesh(colorHex) {
+  const group = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.3, metalness: 0.3 });
+  
+  const bodyGeo = new THREE.CylinderGeometry(0.85, 0.9, 1.7, 32);
+  const body = new THREE.Mesh(bodyGeo, mat);
+  body.castShadow = true;
+  group.add(body);
+  
+  return group;
+}
+
+// Populate showroom items
+const productsData = [
+  { id: 'h1', name: 'Ribbed-sleeve hoodie', type: 'hoodie', color: '#d9dde3', x: -2.5 },
+  { id: 'h2', name: 'Boxy hoodie', type: 'hoodie', color: '#1d1d21', x: -0.8 },
+  { id: 'j1', name: 'Puffer jacket', type: 'puffer', color: '#efe2cc', x: 0.9 },
+  { id: 's1', name: 'Chunky sneaker', type: 'shoe', color: '#f1f1f1', x: 2.6 }
+];
+
+const itemMeshes = [];
+productsData.forEach((p, idx) => {
+  let mesh;
+  if (p.type === 'puffer') {
+    mesh = createPufferMesh(p.color);
+  } else {
+    mesh = createHoodieMesh(p.color);
+  }
+  mesh.position.set(p.x, 0, 0);
+  mesh.userData = { id: p.id, name: p.name };
+  showroomGroup.add(mesh);
+  itemMeshes.push(mesh);
+});
+
+// Mouse / Touch interaction for rotation & zoom
+let isDragging = false;
+let previousMousePosition = { x: 0, y: 0 };
+
+window.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  const deltaX = e.clientX - previousMousePosition.x;
+  showroomGroup.rotation.y += deltaX * 0.008;
+  previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+});
+
+// Resize listener
+window.addEventListener('resize', () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+});
+
+// Animation loop
+function animate(time) {
+  requestAnimationFrame(animate);
+  
+  // Gentle floating sway
+  itemMeshes.forEach((mesh, i) => {
+    mesh.position.y = Math.sin(time * 0.002 + i) * 0.08;
+  });
+  
+  renderer.render(scene, camera);
+}
+animate(0);
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_37 -->
+</body>
+</html>

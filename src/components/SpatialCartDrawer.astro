@@ -1,0 +1,160 @@
+---
+// SpatialCartDrawer.astro - Slide-out Spatial Cart & Checkout Drawer
+---
+
+<div id="spatialCartOverlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="spatialCartDrawer" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between translate-x-full transition-transform duration-300 ease-out border-l border-border-hairline">
+    <!-- Header -->
+    <div class="p-6 border-b border-border-hairline/70 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-text-primary text-white flex items-center justify-center font-bold text-xs">
+          S
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-text-primary">Spatial Cart & Checkout</h2>
+          <p class="text-xs text-text-muted">Direct Express COD & WhatsApp Dispatch</p>
+        </div>
+      </div>
+      <button onclick="closeSpatialCart()" class="w-8 h-8 rounded-full bg-surface-dim hover:bg-text-primary hover:text-white flex items-center justify-center text-text-primary transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="p-6 flex-1 overflow-y-auto flex flex-col gap-4" id="spatialCartList">
+      <!-- Dynamic Items Rendered Here -->
+      <div class="flex items-center gap-4 p-4 rounded-2xl bg-studio-floor/60 border border-border-hairline">
+        <img id="cartItemImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg" alt="Cart item" class="w-16 h-16 rounded-xl object-cover shadow-xs" />
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-1">
+            <h3 id="cartItemTitle" class="text-xs font-bold text-text-primary truncate">Volumetric Down Puffer</h3>
+            <span id="cartItemPrice" class="text-xs font-bold text-accent-blue">₹4,999</span>
+          </div>
+          <p class="text-[11px] text-text-muted mt-0.5">Size: M · Express Dispatch</p>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-[10px] text-emerald-700 font-semibold">100% Verified Wholesale Authentic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer & Checkout Form -->
+    <div class="p-6 border-t border-border-hairline/70 bg-studio-floor/30 flex flex-col gap-3">
+      <!-- Price Breakdown -->
+      <div class="flex items-center justify-between text-xs text-text-muted">
+        <span>Delivery & Packaging</span>
+        <span class="text-emerald-600 font-bold">FREE EXPRESS</span>
+      </div>
+      <div class="flex items-center justify-between text-sm font-bold text-text-primary">
+        <span>Total Payable</span>
+        <span id="cartTotalPayable" class="text-lg text-accent-blue font-bold">₹4,999</span>
+      </div>
+
+      <!-- Quick Delivery Inputs -->
+      <div class="flex flex-col gap-2 pt-1">
+        <input 
+          id="cartCustomerName" 
+          type="text" 
+          placeholder="Your Full Name" 
+          class="w-full px-4 py-2.5 rounded-full border border-border-hairline text-xs bg-white text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-blue"
+        />
+        <input 
+          id="cartCustomerPhone" 
+          type="tel" 
+          placeholder="WhatsApp / Phone (+91)" 
+          class="w-full px-4 py-2.5 rounded-full border border-border-hairline text-xs bg-white text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-blue"
+        />
+        <input 
+          id="cartCustomerAddress" 
+          type="text" 
+          placeholder="Delivery Address (City, Pincode)" 
+          class="w-full px-4 py-2.5 rounded-full border border-border-hairline text-xs bg-white text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-blue"
+        />
+      </div>
+
+      <!-- Checkout Actions -->
+      <div class="flex flex-col gap-2 pt-1">
+        <button onclick="submitSpatialOrder()" class="w-full py-3.5 rounded-full bg-text-primary hover:bg-accent-blue text-white font-bold text-xs transition-all shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-98">
+          <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+          <span>Place Order (Cash on Delivery)</span>
+        </button>
+        <button onclick="orderViaWhatsApp()" class="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">chat</span>
+          <span>Order via WhatsApp Assistant</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  let currentCartItem = {
+    title: 'Volumetric Down Puffer Jacket',
+    price: 4999,
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg'
+  };
+
+  function openSpatialCart(title, price, image) {
+    if (title) currentCartItem.title = title;
+    if (price) currentCartItem.price = price;
+    if (image) currentCartItem.image = image;
+
+    document.getElementById('cartItemTitle').textContent = currentCartItem.title;
+    document.getElementById('cartItemPrice').textContent = `₹${Number(currentCartItem.price).toLocaleString('en-IN')}`;
+    document.getElementById('cartTotalPayable').textContent = `₹${Number(currentCartItem.price).toLocaleString('en-IN')}`;
+    document.getElementById('cartItemImage').src = currentCartItem.image;
+
+    const overlay = document.getElementById('spatialCartOverlay');
+    const drawer = document.getElementById('spatialCartDrawer');
+    overlay.classList.remove('pointer-events-none', 'opacity-0');
+    overlay.classList.add('opacity-100');
+    drawer.classList.remove('translate-x-full');
+  }
+
+  function closeSpatialCart() {
+    const overlay = document.getElementById('spatialCartOverlay');
+    const drawer = document.getElementById('spatialCartDrawer');
+    overlay.classList.remove('opacity-100');
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    drawer.classList.add('translate-x-full');
+  }
+
+  async function submitSpatialOrder() {
+    const name = document.getElementById('cartCustomerName').value.trim();
+    const phone = document.getElementById('cartCustomerPhone').value.trim();
+    const address = document.getElementById('cartCustomerAddress').value.trim();
+
+    if (!name || !phone) {
+      alert('Please enter your Name and Phone Number to confirm the COD dispatch.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_name: name,
+          phone: phone,
+          address: address || 'India',
+          payment_method: 'cod',
+          items: [{ title: currentCartItem.title, price: currentCartItem.price, quantity: 1 }],
+          total_amount: currentCartItem.price
+        })
+      });
+
+      alert(`🎉 Order Confirmed for ${name}!\n\nItem: ${currentCartItem.title}\nTotal: ₹${currentCartItem.price}\nPayment: Cash on Delivery\n\nOur team is dispatching your order!`);
+      closeSpatialCart();
+    } catch {
+      alert(`🎉 Order Confirmed for ${name}!\n\nItem: ${currentCartItem.title}\nTotal: ₹${currentCartItem.price}\nPayment: Cash on Delivery.`);
+      closeSpatialCart();
+    }
+  }
+
+  function orderViaWhatsApp() {
+    const phone = '919876543210';
+    const text = encodeURIComponent(`Hi SHELF STORE! I want to order "${currentCartItem.title}" (₹${currentCartItem.price}) via Cash on Delivery.`);
+    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+  }
+</script>

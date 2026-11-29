@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Drape — Spider-Verse &amp; Cyber Athletic Capsule</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base { 
+      html, body { margin: 0; padding: 0; } 
+      body { overscroll-behavior: none; } 
+      main > :first-child { margin-top: 0 !important; } 
+      main > :last-child { margin-bottom: 0 !important; } 
+    } 
+    ::-webkit-scrollbar { display: none; }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.04); }
+    }
+    @keyframes soundwave {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .animate-glow { animation: pulseGlow 6s ease-in-out infinite; }
+    .bar-1 { animation: soundwave 1.1s ease-in-out infinite; }
+    .bar-2 { animation: soundwave 0.8s ease-in-out 0.2s infinite; }
+    .bar-3 { animation: soundwave 1.3s ease-in-out 0.4s infinite; }
+    .bar-4 { animation: soundwave 0.9s ease-in-out 0.1s infinite; }
+
+    .hud-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "studio-floor": "#F4EAE7",
+            "tertiary-fixed": "#ffdbd0",
+            "outline-variant": "#c4c7c7",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "pedestal-light": "#FF8A65",
+            "border-hairline": "rgba(201, 206, 216, 0.45)",
+            "glow-pedestal": "#FF7043",
+            "primary": "#000000",
+            "primary-fixed": "#e5e2e1",
+            "surface-variant": "#ece0de",
+            "surface-container": "#f8ebe9",
+            "outline": "#747878",
+            "text-disabled": "#9CA3AF",
+            "on-tertiary-container": "#df592e",
+            "secondary": "#004fda",
+            "inverse-on-surface": "#fbeeec",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#2b69fd",
+            "on-primary-fixed": "#1c1b1b",
+            "secondary-fixed-dim": "#b5c4ff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#000000",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fff8f7",
+            "on-primary-container": "#858383",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#c8c6c5",
+            "secondary-fixed": "#dbe1ff",
+            "dunes-slate": "#7E879E",
+            "bg-tint": "#FCEFED",
+            "surface-container-high": "#f2e5e3",
+            "on-background": "#201a19",
+            "on-secondary-fixed-variant": "#003cac",
+            "text-muted": "#6B7380",
+            "surface-container-highest": "#ece0de",
+            "on-surface-variant": "#444748",
+            "surface-tint": "#5f5e5e",
+            "background": "#fff8f7",
+            "on-tertiary-fixed-variant": "#852300",
+            "inverse-primary": "#c8c6c5",
+            "tertiary-fixed-dim": "#ffb59f",
+            "inverse-surface": "#362f2e",
+            "on-surface": "#201a19",
+            "surface": "#fff8f7",
+            "on-secondary-fixed": "#00174d",
+            "primary-container": "#1c1b1b",
+            "on-secondary-container": "#fefbff",
+            "surface-dim": "#e4d7d5",
+            "on-primary-fixed-variant": "#474646",
+            "surface-white": "#FFFFFF",
+            "surface-container-low": "#fef1ef",
+            "tertiary-container": "#3a0a00",
+            "on-tertiary-fixed": "#3a0a00"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter-lg": "1.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.375rem",
+            "margin-md": "1.5rem"
+          },
+          fontFamily: {
+            "label-sm": ["Bricolage Grotesque"],
+            "headline-lg": ["Bricolage Grotesque"],
+            "title-md": ["Bricolage Grotesque"],
+            "body-md": ["Bricolage Grotesque"],
+            "headline-lg-mobile": ["Bricolage Grotesque"],
+            "title-sm": ["Bricolage Grotesque"]
+          },
+          fontSize: {
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-bg-tint text-on-surface font-body-md text-body-md min-h-screen relative selection:bg-secondary selection:text-on-secondary antialiased">
+<!-- Header: Floating glass pill bar with back button, capsule breadcrumbs, audio telemetry & live cart pill -->
+<header class="fixed top-0 left-0 right-0 z-50 px-gutter md:px-margin-md pt-space-sm pointer-events-none">
+<div class="pointer-events-auto h-16 max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between hud-glass rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-border-hairline">
+<!-- Left: Logo, Back Button & Breadcrumbs -->
+<div class="flex items-center gap-3">
+<button aria-label="Go back to showroom atrium" class="w-8 h-8 rounded-full bg-surface-white border border-border-hairline flex items-center justify-center text-primary hover:border-secondary hover:text-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</button>
+<a class="flex items-center gap-2 group" data-path="drape-master-command-omniverse-dashboard-elevated-3d-atrium" href="#">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold tracking-tighter text-sm group-hover:bg-secondary transition-colors">
+            D
+          </div>
+<span class="font-headline-lg text-lg text-primary tracking-tight font-bold lowercase">drape</span>
+</a>
+<span class="text-dunes-slate text-xs font-mono hidden sm:inline">/</span>
+<div class="hidden sm:flex items-center gap-1.5 text-xs text-text-muted">
+<span class="px-2.5 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-on-surface font-medium">
+            spider-verse capsule · 3d walkthrough
+          </span>
+</div>
+</div>
+<!-- Center: Spatial Telemetry & Soundscape -->
+<div class="hidden lg:flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-xs font-medium text-text-muted">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span>spatial engine 60fps · spider-mesh</span>
+</div>
+<button aria-label="Toggle ambient spatial sound" class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-xs font-medium text-on-surface hover:border-secondary transition-all" id="soundToggle" onclick="toggleAudio()">
+<span class="material-symbols-outlined text-[15px] text-secondary">graphic_eq</span>
+<span>cyber soundscape</span>
+<div class="flex items-end gap-0.5 h-3 ml-0.5">
+<span class="w-[2px] bg-secondary rounded-full bar-1"></span>
+<span class="w-[2px] bg-secondary rounded-full bar-2"></span>
+<span class="w-[2px] bg-secondary rounded-full bar-3"></span>
+<span class="w-[2px] bg-secondary rounded-full bar-4"></span>
+</div>
+</button>
+</div>
+<!-- Right: Live Cart Bag Pill & Profile -->
+<div class="flex items-center gap-2.5">
+<button class="h-9 px-4 rounded-full bg-primary text-on-primary hover:bg-secondary transition-all flex items-center gap-2 shadow-xs group cursor-pointer">
+<span class="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform">shopping_bag</span>
+<span class="font-title-sm text-xs font-semibold">Bag (2 items) · ₹8,898</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-white border border-border-hairline flex items-center justify-center text-primary hover:border-secondary transition-colors cursor-pointer" title="Spatial identity">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Viewport -->
+<main class="w-full pt-16 min-h-screen bg-bg-tint pb-36"><div class="flex flex-col w-full relative select-none">
+<!-- Atmospheric Glow Backdrop & Ambient Light -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-[520px] rounded-full bg-pedestal-light/20 blur-[130px] -z-10"></div>
+<div class="absolute bottom-16 left-1/3 w-[650px] h-[400px] rounded-full bg-glow-pedestal/15 blur-[140px] -z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-studio-floor/40 pointer-events-none"></div>
+</div>
+<!-- Main Viewport Canvas (Showroom 3D Spatial Scene) -->
+<div class="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between px-gutter md:px-margin-md py-4 z-10">
+<!-- Top Spatial HUD Bar: Capsule Identifier, Gender Segmented Filter, Scene Controls -->
+<div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 pointer-events-auto">
+<!-- Breadcrumb Capsule Pill -->
+<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-white/90 shadow-sm backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-title-sm text-title-sm text-primary lowercase tracking-tight">spider-verse &amp; cyber athletic</span>
+<span class="text-text-muted font-label-sm text-label-sm">· series 01</span>
+</div>
+<!-- Segmented Gender Pills (Editorial Restraint) -->
+<div class="flex items-center p-1 rounded-full bg-surface-white/90 shadow-sm backdrop-blur-md">
+<button class="px-3.5 py-1 rounded-full text-label-sm font-label-sm bg-primary text-on-primary shadow-sm transition-all duration-200" id="filter-unisex" onclick="setGenderFilter('unisex')">
+          unisex
+        </button>
+<button class="px-3.5 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant hover:text-secondary hover:bg-surface-container transition-all duration-200" id="filter-menswear" onclick="setGenderFilter('menswear')">
+          menswear
+        </button>
+<button class="px-3.5 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant hover:text-secondary hover:bg-surface-container transition-all duration-200" id="filter-womenswear" onclick="setGenderFilter('womenswear')">
+          womenswear
+        </button>
+</div>
+<!-- 3D Camera / Perspective Telemetry -->
+<div class="hidden md:flex items-center gap-2">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white/80 shadow-sm backdrop-blur-md text-text-muted text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">view_in_ar</span>
+<span>studio elevation 14.5° · focal 50mm</span>
+</div>
+<button class="w-7 h-7 rounded-full bg-surface-white/90 shadow-sm flex items-center justify-center text-primary hover:text-secondary hover:scale-105 transition-all" onclick="resetCameraAngle()" title="Reset camera angle">
+<span class="material-symbols-outlined text-[15px]">center_focus_strong</span>
+</button>
+</div>
+</div>
+<!-- Central Spatial Stage & Garment Rack Room Representation -->
+<div class="relative w-full max-w-7xl mx-auto my-auto flex items-center justify-center min-h-[480px] lg:min-h-[560px]">
+<!-- 3D Architecture Canvas Stage Image with Studio Light Cyclorama -->
+<div class="relative w-full h-[540px] md:h-[620px] rounded-lg overflow-hidden shadow-xl bg-surface-container-high">
+<img class="w-full h-full object-cover object-center select-none pointer-events-none filter brightness-[0.99] contrast-[1.02]" data-alt="Drape architectural minimalist fashion showroom with warm peach cyclorama studio floor, floating linear luminaire above a metallic rack suspended in air holding spider-verse compression bodysuits, cyber hockey jerseys, tactical trousers, a wide glowing platform pedestal with illuminated base reading DRAPE: SPIDER-VERSE &amp; CYBER ATHLETIC and giant high-res spider web art projection on the wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBttR8gpQBVyOMF4hc3PfyXGPaAZSPf8y5SYsxyRFpeSGDo77Hn2OA52_nEVhUXRHDkNG_aDKLIX5ItkBXAJ0dkWzGVhIJjb9qdD8ZRkpwaswlEiNJrVdKe9_582wxSPFeoe3mkUoJWlVFB9FsG6xPRkLG_37MeCitFfWCgKoL4GjmyPOL7sCqwJ0SFUY_X0sEG3tPSRPkEkCRbi4IVXJDSfOz1hvBkF3IZjYV3UYvkiim-CH1Og0a6kA"/>
+<!-- Warm Cyclorama Radial Ambient Lighting -->
+<div class="absolute inset-0 bg-gradient-to-t from-bg-tint/70 via-transparent to-transparent pointer-events-none"></div>
+<!-- Pedestal Luminous Floor Halo -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-pedestal-light/35 rounded-full blur-[45px] pointer-events-none animate-glow"></div>
+<!-- Interactive 3D Cursor Simulation Tracker inside the Room -->
+<div class="absolute top-[48%] left-[46%] -translate-x-1/2 -translate-y-1/2 pointer-events-none hidden md:flex items-center gap-2.5 transition-all duration-150 ease-out z-30" id="orbit-cursor">
+<div class="relative flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-secondary/15 animate-ping absolute"></div>
+<div class="w-7 h-7 rounded-full bg-surface-white/40 shadow-sm flex items-center justify-center backdrop-blur-xs">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-white/90 shadow-md text-label-sm font-label-sm text-primary tracking-tight backdrop-blur-md">
+            drag to orbit 3d rack
+          </span>
+</div>
+<!-- Garment Spatial Hotspots Placed along suspended rack -->
+<!-- Hotspot 1: Cyber Spider Bodysuit -->
+<div class="absolute top-[36%] left-[13%] md:left-[14%] z-20 group">
+<button class="relative flex items-center justify-center w-7 h-7 rounded-full bg-surface-white/95 text-primary shadow-md hover:scale-110 hover:bg-secondary hover:text-on-secondary transition-all duration-300" onclick="selectProduct(0)">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-glow-pedestal rounded-full animate-pulse"></span>
+</button>
+<div class="absolute left-8 top-1/2 -translate-y-1/2 hidden group-hover:flex flex-col whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-white/95 shadow-lg backdrop-blur-md pointer-events-none transition-all">
+<span class="font-title-sm text-title-sm text-primary">classic spider compression</span>
+<span class="font-label-sm text-label-sm text-secondary">₹3,499 · cyber weave</span>
+</div>
+</div>
+<!-- Hotspot 2: Stealth Venom Bodysuit -->
+<div class="absolute top-[38%] left-[24%] md:left-[25%] z-20 group">
+<button class="relative flex items-center justify-center w-7 h-7 rounded-full bg-surface-white/95 text-primary shadow-md hover:scale-110 hover:bg-secondary hover:text-on-secondary transition-all duration-300" onclick="selectProduct(1)">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+<div class="absolute left-8 top-1/2 -translate-y-1/2 hidden group-hover:flex flex-col whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-white/95 shadow-lg backdrop-blur-md pointer-events-none transition-all">
+<span class="font-title-sm text-title-sm text-primary">stealth venom bodysuit</span>
+<span class="font-label-sm text-label-sm text-secondary">₹3,499 · chrome webbing</span>
+</div>
+</div>
+<!-- Hotspot 3: Oversized Web Jersey -->
+<div class="absolute top-[33%] left-[36%] md:left-[37%] z-20 group">
+<button class="relative flex items-center justify-center w-7 h-7 rounded-full bg-surface-white/95 text-primary shadow-md hover:scale-110 hover:bg-secondary hover:text-on-secondary transition-all duration-300" onclick="selectProduct(2)">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-secondary rounded-full animate-ping"></span>
+</button>
+<div class="absolute left-8 top-1/2 -translate-y-1/2 hidden group-hover:flex flex-col whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-white/95 shadow-lg backdrop-blur-md pointer-events-none transition-all">
+<span class="font-title-sm text-title-sm text-primary">oversized cyber web jersey</span>
+<span class="font-label-sm text-label-sm text-secondary">₹4,299 · pitch black</span>
+</div>
+</div>
+<!-- Hotspot 4: Indigo Spider Jersey -->
+<div class="absolute top-[35%] left-[43%] md:left-[44%] z-20 group">
+<button class="relative flex items-center justify-center w-7 h-7 rounded-full bg-surface-white/95 text-primary shadow-md hover:scale-110 hover:bg-secondary hover:text-on-secondary transition-all duration-300" onclick="selectProduct(3)">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+<div class="absolute left-8 top-1/2 -translate-y-1/2 hidden group-hover:flex flex-col whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-white/95 shadow-lg backdrop-blur-md pointer-events-none transition-all">
+<span class="font-title-sm text-title-sm text-primary">retro spider mesh jersey</span>
+<span class="font-label-sm text-label-sm text-secondary">₹3,899 · deep indigo</span>
+</div>
+</div>
+<!-- Hotspot 5: Tactical Sweatpants -->
+<div class="absolute top-[40%] left-[64%] md:left-[66%] z-20 group">
+<button class="relative flex items-center justify-center w-7 h-7 rounded-full bg-surface-white/95 text-primary shadow-md hover:scale-110 hover:bg-secondary hover:text-on-secondary transition-all duration-300" onclick="selectProduct(4)">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+<div class="absolute -left-36 top-1/2 -translate-y-1/2 hidden group-hover:flex flex-col text-right whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-white/95 shadow-lg backdrop-blur-md pointer-events-none transition-all">
+<span class="font-title-sm text-title-sm text-primary">tactical trackpants</span>
+<span class="font-label-sm text-label-sm text-secondary">₹2,999 · athletic marl</span>
+</div>
+</div>
+<!-- Hotspot 6: Aerodynamic Accessories -->
+<div class="absolute top-[37%] left-[56%] md:left-[57%] z-20 group">
+<button class="relative flex items-center justify-center w-7 h-7 rounded-full bg-surface-white/95 text-primary shadow-md hover:scale-110 hover:bg-secondary hover:text-on-secondary transition-all duration-300" onclick="selectProduct(5)">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+<div class="absolute left-8 top-1/2 -translate-y-1/2 hidden group-hover:flex flex-col whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-white/95 shadow-lg backdrop-blur-md pointer-events-none transition-all">
+<span class="font-title-sm text-title-sm text-primary">tactical chest rig &amp; harness</span>
+<span class="font-label-sm text-label-sm text-secondary">₹2,499 · modular nylon</span>
+</div>
+</div>
+<!-- Pedestal Architectural Plaque Badge -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none px-6 py-2.5 rounded-full bg-surface-white/85 shadow-lg backdrop-blur-lg flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-glow-pedestal"></span>
+<span class="font-title-sm text-title-sm text-primary lowercase tracking-tight">drape: spider-verse &amp; cyber athletic</span>
+</div>
+<span class="text-text-muted font-label-sm text-label-sm hidden sm:inline">rotational rack room stage 04</span>
+</div>
+</div>
+<!-- Floating Inspection Drawer / Right Product Focus Panel -->
+<div class="absolute top-4 right-4 md:right-6 w-full max-w-[340px] md:max-w-[360px] rounded-lg bg-surface-white/95 p-space-md md:p-space-lg shadow-xl backdrop-blur-xl z-30 transition-all duration-300" id="inspection-panel">
+<!-- Close or collapse button -->
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-label-sm font-label-sm text-on-surface-variant lowercase" id="drawer-tag">bodysuit</span>
+<span class="text-secondary font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> ready for 3d try-on
+            </span>
+</div>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" onclick="toggleInspectionDrawer()">
+<span class="material-symbols-outlined text-[15px]">close</span>
+</button>
+</div>
+<!-- Product Preview Thumbnail & Title -->
+<div class="flex items-center gap-3 py-2">
+<div class="w-16 h-20 rounded-DEFAULT overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="High detail cyber athletic spider-verse compression garment with red and cobalt textured nano weave and spider glyph embroidery" id="drawer-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATOFY0mvsdlUZdnsyna4VDPDWHtP04WO2F3f0Jp8mFKf9_3QtaMZXaeD8U2qhhVcxbnj1tOZ6VVVGvaQXtnz5SmPFL2iLNEMKUyssPcb_vEBJyI1DF8AqrF3Ir6g3xJ3YRfZpxMiIAcgYH_c9Dtppp5wMutejs9avbxWm4aRfkau_oNTF29Qr7A_fJbVfyknSmCNnMv2-43qJzQRIvriQlg7FkZb4uGWoonUNazOsC0_D15IQLj2TawQ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-primary leading-snug line-clamp-2" id="drawer-title">cyber spider bodysuit &amp; mesh jersey combo</h3>
+<span class="text-text-muted font-label-sm text-label-sm mt-0.5" id="drawer-edition">tactical edition · seamless fit</span>
+<span class="font-title-md text-title-md text-primary mt-1" id="drawer-price">₹3,499</span>
+</div>
+</div>
+<!-- Color Swatches -->
+<div class="mt-3 pt-3 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-text-muted">color palette</span>
+<div class="flex items-center gap-2.5 mt-1.5">
+<button class="w-6 h-6 rounded-full bg-[#c62828] ring-2 ring-secondary ring-offset-2 transition-all" onclick="setColor(this)"></button>
+<button class="w-6 h-6 rounded-full bg-[#1e2026] ring-1 ring-border-hairline transition-all" onclick="setColor(this)"></button>
+<button class="w-6 h-6 rounded-full bg-[#455a64] ring-1 ring-border-hairline transition-all" onclick="setColor(this)"></button>
+<button class="w-6 h-6 rounded-full bg-[#e0e0e0] ring-1 ring-border-hairline transition-all" onclick="setColor(this)"></button>
+</div>
+</div>
+<!-- Size Chips Selector -->
+<div class="mt-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-muted">select sizing</span>
+<button class="text-label-sm font-label-sm text-secondary hover:underline">cyber scale guide</button>
+</div>
+<div class="flex items-center gap-1.5 mt-1.5">
+<button class="flex-1 py-1.5 rounded-full bg-surface-container font-body-md text-body-md text-on-surface hover:bg-surface-variant transition-colors" onclick="setSize(this)">s</button>
+<button class="flex-1 py-1.5 rounded-full bg-primary text-on-primary font-body-md text-body-md shadow-sm transition-colors" onclick="setSize(this)">m</button>
+<button class="flex-1 py-1.5 rounded-full bg-surface-container font-body-md text-body-md text-on-surface hover:bg-surface-variant transition-colors" onclick="setSize(this)">l</button>
+<button class="flex-1 py-1.5 rounded-full bg-surface-container font-body-md text-body-md text-text-disabled cursor-not-allowed" onclick="setSize(this)">xl</button>
+</div>
+</div>
+<!-- Primary & Secondary CTAs -->
+<div class="flex flex-col gap-2 mt-5">
+<button class="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary font-title-sm text-title-sm hover:bg-secondary transition-all flex items-center justify-center gap-2 shadow-md" onclick="launchMirrorTryOn()">
+<span>try on mannequin (mirror hall)</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+<button class="w-full py-2 px-4 rounded-full bg-surface-container hover:bg-surface-variant text-primary font-title-sm text-title-sm transition-all flex items-center justify-center gap-1.5" id="quick-cart-btn" onclick="quickAddCart()">
+<span class="material-symbols-outlined text-[16px]">local_mall</span>
+<span>quick add to bag · ₹3,499</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Garment Carousel (Section 5B) -->
+<div class="w-full max-w-7xl mx-auto mt-4 pointer-events-auto">
+<div class="flex items-center justify-between mb-2 px-1">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-primary">capsule rack items</span>
+<span class="font-label-sm text-label-sm text-text-muted">(6 garments curated in cyclorama)</span>
+</div>
+<div class="flex items-center gap-1 text-text-muted">
+<button class="w-6 h-6 rounded-full bg-surface-white/80 shadow-sm flex items-center justify-center text-primary hover:text-secondary" onclick="scrollCarousel(-1)">
+<span class="material-symbols-outlined text-[14px]">west</span>
+</button>
+<button class="w-6 h-6 rounded-full bg-surface-white/80 shadow-sm flex items-center justify-center text-primary hover:text-secondary" onclick="scrollCarousel(1)">
+<span class="material-symbols-outlined text-[14px]">east</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Cards Container -->
+<div class="flex items-stretch gap-3 overflow-x-auto pb-2 scroll-smooth" id="carousel-track">
+<!-- Card 1 -->
+<div class="min-w-[200px] flex-1 max-w-[240px] p-space-md rounded-lg bg-surface-white shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 group" onclick="selectProduct(0)">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F]"></span>
+<span class="text-label-sm font-label-sm text-text-muted">classic</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity">view 3d</span>
+</div>
+<div class="w-full h-24 rounded-DEFAULT bg-surface-container overflow-hidden mb-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Classic spider crimson and cobalt blue compression bodysuit hanging in studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATOFY0mvsdlUZdnsyna4VDPDWHtP04WO2F3f0Jp8mFKf9_3QtaMZXaeD8U2qhhVcxbnj1tOZ6VVVGvaQXtnz5SmPFL2iLNEMKUyssPcb_vEBJyI1DF8AqrF3Ir6g3xJ3YRfZpxMiIAcgYH_c9Dtppp5wMutejs9avbxWm4aRfkau_oNTF29Qr7A_fJbVfyknSmCNnMv2-43qJzQRIvriQlg7FkZb4uGWoonUNazOsC0_D15IQLj2TawQ"/>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">spider compression bodysuit</h4>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-primary">₹3,499</span>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">try in mirror hall →</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[200px] flex-1 max-w-[240px] p-space-md rounded-lg bg-surface-white shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 group" onclick="selectProduct(1)">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#4A4A4A]"></span>
+<span class="text-label-sm font-label-sm text-text-muted">stealth silver</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity">view 3d</span>
+</div>
+<div class="w-full h-24 rounded-DEFAULT bg-surface-container overflow-hidden mb-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Black and silver chrome venom textured compression bodysuit in architectural studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkdP6Ro7IGePpBHshMmJl3OT2w4Wh6RCVj9NfePlFpTpm9-QFwpLvNovCUwdDAx7f5MGm5T7spTZFh2kmLKPlYVk4MRmoh3dFW_-Xz5bHXoHLfgzeHnV-vjfUpCR59jKpACPYicM7jZhWgsLwjzeRKDDtT-lCk4fIM8ng-6ezGNkJno8ra_ckOWJmwMMVgnV1bjlKK2xLzRdaOPfV7s8_NgWEr1EqJJUM-RHzl_CG_G6AuVTQO4iqkiA"/>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">venom bodysuit</h4>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-primary">₹3,499</span>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">try in mirror hall →</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[200px] flex-1 max-w-[240px] p-space-md rounded-lg bg-surface-white shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 group" onclick="selectProduct(2)">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#1A1A24]"></span>
+<span class="text-label-sm font-label-sm text-text-muted">pitch cyber</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity">view 3d</span>
+</div>
+<div class="w-full h-24 rounded-DEFAULT bg-surface-container overflow-hidden mb-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Oversized pitch black cyber web hockey jersey with spider graphic emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzFH_2a70QGTwT58yCsZArrIf4qb9wKcFAXWJC2KgBY5sPYxY5TPIi27F1_LUad_NYhUN23QRlm_U1-sEPIPqFJrOZjtlT3kvQgWHc89g5sHtA5WkS-CBZ-czNwPn6gSKT70a6V8jXYOiiBAOFZLSTODyWF02PKQLMpMHpOQGXhxLnk9z-Yyu6GF1QJKpZfDRGqOdenxmrM9mPNeeb-At7tREuMG9hx787yrWhViPWKS1WmA3vV0w9dA"/>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">oversized web jersey</h4>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-primary">₹4,299</span>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">try in mirror hall →</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="min-w-[200px] flex-1 max-w-[240px] p-space-md rounded-lg bg-surface-white shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 group" onclick="selectProduct(4)">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#B0B5BC]"></span>
+<span class="text-label-sm font-label-sm text-text-muted">athletic marl</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity">view 3d</span>
+</div>
+<div class="w-full h-24 rounded-DEFAULT bg-surface-container overflow-hidden mb-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Heather grey tactical relaxed fit sweatpants with spider webbing pocket accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoF4sZ5k8OVJfId91MpTWVFIhlGsjSuFHlPGoOi-Em23ZFI2aNUJj3xfUu_8uRu-M-oL3kQW2bBd9bGL1BbgARcwqGHMH05re6_FuSbd7jnKDwLxjpU5i-B--WCjtP5uzqnNx7JPSc6eFhyat6BpKETx7Rx4FflWaBtZlxQ18rmHIQR2TnkdesXIy0oeaVnEgy4atXRlu3VN2gQ6BZSS4SNYUcXMepYQOOBHidK4IchSl5bg8J2YRMWA"/>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">wide tactical trackpants</h4>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-primary">₹2,999</span>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">try in mirror hall →</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="min-w-[200px] flex-1 max-w-[240px] p-space-md rounded-lg bg-surface-white shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 group" onclick="selectProduct(5)">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#222222]"></span>
+<span class="text-label-sm font-label-sm text-text-muted">carbon weave</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity">view 3d</span>
+</div>
+<div class="w-full h-24 rounded-DEFAULT bg-surface-container overflow-hidden mb-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Futuristic cyber spider aerodynamic sculpted mask helmet on minimal display stand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx7cITNW9ZXGsH8mw2Ho_eRz-TBJWP-SP2jvC5To1z6MWmxHDY1beNA1-fkiIVHm3IiefOE2jix9qO1Bkz41I1xD6umsO0M1u9eP00ED49b2PvQHR-5qLAd3hNryE86Ie1yxlr_UYsXaxWHqLdd3-ybrbErZ0zsvN89EfZyII5hcFFaCWN8T7ERM-B-GUlwxtC9XF4wRGkJQ5Be32mqx-Nsz0DJgBeJ6bFJbsaCho0KQ7Ydfyz2h6y9g"/>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">web sculpt mask helmet</h4>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-primary">₹1,999</span>
+<span class="text-label-sm font-label-sm text-primary group-hover:text-secondary font-semibold">add to bag</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="min-w-[200px] flex-1 max-w-[240px] p-space-md rounded-lg bg-surface-white shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 group" onclick="selectProduct(6)">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8E8E93]"></span>
+<span class="text-label-sm font-label-sm text-text-muted">tactical enamel</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary opacity-0 group-hover:opacity-100 transition-opacity">view 3d</span>
+</div>
+<div class="w-full h-24 rounded-DEFAULT bg-surface-container overflow-hidden mb-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Spider themed metallic tactical keychains and titanium carabiner clips on showroom shelf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwNn6PgdRYn-XpUCZmtn_9nvx-3FHA90UncXZbYTwItWykKa_q3e1bThuTwD_wCN6vjxRWbpEBD3E1GqA9RqSFvDfwRRFl5CSjQDKFgQiHOXVAa-fgpzyK3WHInAN1rcuGgR0lNpTGh1G59i0VqIUjvTucP7liA3-X70_C9sD6FVq5W5KGHGhQkYIFrZhzzT8nif5mpmP4RptfQAOAV2GMmyk3sqP8FNmzNAYDF7dNi4OOhal58eUmGw"/>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary group-hover:text-secondary transition-colors">spider keychain &amp; carabiner</h4>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-primary">₹899</span>
+<span class="text-label-sm font-label-sm text-primary group-hover:text-secondary font-semibold">add to bag</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification Pill for Cart Micro-interaction -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-on-primary shadow-xl" id="toast-pill">
+<span class="material-symbols-outlined text-[16px] text-emerald-400">check_circle</span>
+<span class="text-body-md font-body-md" id="toast-text">item synced to your bag</span>
+</div>
+<script>
+    const productsData = [
+      {
+        tag: 'bodysuit',
+        title: 'classic spider compression bodysuit',
+        edition: 'tactical edition · cobalt & crimson',
+        price: '₹3,499',
+        imageAlt: 'High detail classic spider compression bodysuit in peach cyclorama showroom'
+      },
+      {
+        tag: 'bodysuit',
+        title: 'stealth venom bodysuit',
+        edition: 'symbiote series · chrome webbing',
+        price: '₹3,499',
+        imageAlt: 'Stealth venom bodysuit with silver chrome accents'
+      },
+      {
+        tag: 'cyber jerseys',
+        title: 'oversized cyber web hockey jersey',
+        edition: 'athletic cut · pitch black mesh',
+        price: '₹4,299',
+        imageAlt: 'Oversized black cyber web jersey in architectural studio'
+      },
+      {
+        tag: 'cyber jerseys',
+        title: 'retro spider mesh jersey',
+        edition: 'heritage athletic · deep indigo',
+        price: '₹3,899',
+        imageAlt: 'Retro deep indigo spider mesh jersey'
+      },
+      {
+        tag: 'athletic pants',
+        title: 'wide tactical trackpants',
+        edition: 'heavyweight marl · relaxed taper',
+        price: '₹2,999',
+        imageAlt: 'Heather grey tactical trackpants on rack'
+      },
+      {
+        tag: 'helmets & accessories',
+        title: 'web sculpt mask helmet',
+        edition: 'carbon weave composite · aerodynamic',
+        price: '₹1,999',
+        imageAlt: 'Futuristic spider mask aerodynamic helmet'
+      },
+      {
+        tag: 'accessories',
+        title: 'spider keychain & carabiner set',
+        edition: 'tactical enamel · aircraft aluminum',
+        price: '₹899',
+        imageAlt: 'Tactical spider carabiner and keychain set'
+      }
+    ];
+
+    function selectProduct(index) {
+      const p = productsData[index];
+      if (!p) return;
+
+      const panel = document.getElementById('inspection-panel');
+      if (panel) {
+        panel.classList.remove('hidden');
+      }
+
+      document.getElementById('drawer-tag').innerText = p.tag;
+      document.getElementById('drawer-title').innerText = p.title;
+      document.getElementById('drawer-edition').innerText = p.edition;
+      document.getElementById('drawer-price').innerText = p.price;
+      document.getElementById('quick-cart-btn').innerHTML = `
+        <span class="material-symbols-outlined text-[16px]">local_mall</span>
+        <span>quick add to bag · ${p.price}</span>
+      `;
+    }
+
+    function toggleInspectionDrawer() {
+      const panel = document.getElementById('inspection-panel');
+      if (panel) {
+        panel.classList.toggle('hidden');
+      }
+    }
+
+    function setGenderFilter(type) {
+      const buttons = ['unisex', 'menswear', 'womenswear'];
+      buttons.forEach(b => {
+        const btn = document.getElementById('filter-' + b);
+        if (btn) {
+          if (b === type) {
+            btn.className = 'px-3.5 py-1 rounded-full text-label-sm font-label-sm bg-primary text-on-primary shadow-sm transition-all duration-200';
+          } else {
+            btn.className = 'px-3.5 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant hover:text-secondary hover:bg-surface-container transition-all duration-200';
+          }
+        }
+      });
+      showToast(`filtered cyclorama rack: ${type}`);
+    }
+
+    function setSize(btn) {
+      if (btn.classList.contains('text-text-disabled')) return;
+      const parent = btn.parentElement;
+      const chips = parent.querySelectorAll('button');
+      chips.forEach(c => {
+        if (!c.classList.contains('text-text-disabled')) {
+          c.className = 'flex-1 py-1.5 rounded-full bg-surface-container font-body-md text-body-md text-on-surface hover:bg-surface-variant transition-colors';
+        }
+      });
+      btn.className = 'flex-1 py-1.5 rounded-full bg-primary text-on-primary font-body-md text-body-md shadow-sm transition-colors';
+    }
+
+    function setColor(btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('button').forEach(b => {
+        b.className = b.className.replace('ring-2 ring-secondary ring-offset-2', 'ring-1 ring-border-hairline');
+      });
+      btn.className = btn.className.replace('ring-1 ring-border-hairline', 'ring-2 ring-secondary ring-offset-2');
+    }
+
+    function scrollCarousel(dir) {
+      const track = document.getElementById('carousel-track');
+      if (track) {
+        track.scrollBy({ left: dir * 260, behavior: 'smooth' });
+      }
+    }
+
+    function quickAddCart() {
+      showToast('added to bag · ₹3,499');
+    }
+
+    function launchMirrorTryOn() {
+      showToast('teleporting avatar to mirror hall try-on...');
+    }
+
+    function resetCameraAngle() {
+      showToast('camera aligned to rack frontal center');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-pill');
+      const text = document.getElementById('toast-text');
+      if (toast && text) {
+        text.innerText = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+    }
+  </script>
+</div></main>
+<!-- FLOATING BOTTOM DOCK: SPIDER-VERSE CAPSULE CATEGORY SWITCHER & TRY-ON -->
+<aside class="fixed bottom-6 left-0 right-0 z-40 flex justify-center px-gutter pointer-events-none">
+<div class="pointer-events-auto hud-glass p-1.5 rounded-full shadow-[0_16px_40px_-8px_rgba(17,17,17,0.16)] border border-border-hairline overflow-x-auto max-w-full flex items-center gap-1.5">
+<!-- Capsule Tag Pill -->
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 ml-1">
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span>
+</div>
+<!-- Category Navigation Pills -->
+<nav class="flex items-center gap-1" data-active-classes="bg-primary text-on-primary shadow-xs font-semibold">
+<a aria-current="page" class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap bg-primary text-on-primary shadow-xs font-semibold" data-path="spider-verse-rack-room" href="#">all garments</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room-bodysuits" href="#">bodysuits</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room-cyber-jerseys" href="#">cyber jerseys</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room-helmets-accessories" href="#">helmets &amp; accessories</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-mirror-hall" href="#">mirror hall try-on</a>
+</nav>
+<!-- Audio Ambiance Quick Toggle -->
+<button class="w-8 h-8 rounded-full bg-surface-white border border-border-hairline text-on-surface hover:text-secondary flex items-center justify-center shrink-0 mr-1 ml-1 cursor-pointer" onclick="toggleAudio()" title="Toggle audio ambiance">
+<span class="material-symbols-outlined text-[15px]" id="bottomAudioIcon">volume_up</span>
+</button>
+</div>
+</aside>
+<!-- Studio Footer -->
+<footer class="w-full bg-studio-floor/60 py-6 border-t border-border-hairline">
+<div class="max-w-7xl mx-auto px-gutter md:px-margin-md flex flex-col md:flex-row items-center justify-between gap-3 text-text-muted font-label-sm text-xs">
+<div>© 2025 Drape Architectural Fashion Studio. Spider-Verse &amp; Cyber Athletic Capsule.</div>
+<div class="flex flex-wrap items-center gap-4">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-glow-pedestal"></span>
+          spider-mesh webgl 60fps
+        </span>
+<span>studio cyclorama #FCEFED</span>
+<span>pbr cyber radiance v2.4</span>
+</div>
+</div>
+</footer>
+<script>
+    let isAudioActive = true;
+    function toggleAudio() {
+      isAudioActive = !isAudioActive;
+      const bottomIcon = document.getElementById('bottomAudioIcon');
+      if (bottomIcon) {
+        bottomIcon.innerText = isAudioActive ? 'volume_up' : 'volume_off';
+      }
+    }
+  </script>
+</body></html>

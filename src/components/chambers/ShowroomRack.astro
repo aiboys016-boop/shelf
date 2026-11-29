@@ -1,0 +1,856 @@
+---
+// ShowroomRack.astro - Architectural Fashion Showroom Rack (Walkthrough 01 & 02)
+// Faithful reproduction of reference_3d_showroom/showroom_rack_3d_fashion_walkthrough_1 & 2
+// Featuring 3D inertial drag orbit, lighting modes, quick-spec drawer, outfit builder, & 60 FPS WebGL mode
+---
+
+<div class="relative w-full rounded-3xl overflow-hidden border border-border-hairline bg-studio-floor/40 shadow-2xl flex flex-col select-none">
+  <!-- Top Chamber Navigation & Telemetry HUD -->
+  <div class="relative z-30 w-full px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3 pointer-events-auto bg-gradient-to-b from-bg-tint via-bg-tint/80 to-transparent">
+    <div class="flex items-center gap-2">
+      <div class="luxe-card px-4 py-2 rounded-full shadow-sm flex items-center gap-2 text-xs font-semibold text-text-primary">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent-blue animate-pulse"></span>
+        <span class="font-bold tracking-wide">CHAMBER 02 · ARCHITECTURAL SHOWROOM RACK</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span>60 FPS Spatial Ray-Trace</span>
+      </div>
+    </div>
+
+    <!-- Mode Switcher & Studio Lighting Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Engine Switcher: Photorealistic Stage vs 60 FPS WebGL Engine -->
+      <div class="flex items-center p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-xs">
+        <button id="sr-mode-stage-btn" onclick="toggleShowroomMode('stage')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer">
+          ✨ Spatial Stage
+        </button>
+        <button id="sr-mode-webgl-btn" onclick="toggleShowroomMode('webgl')" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer">
+          🧊 60 FPS WebGL
+        </button>
+      </div>
+
+      <!-- Garment Specs Quick Drawer Toggle -->
+      <button id="sr-toggle-measure" onclick="toggleSpecDrawer()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline text-xs font-bold text-text-primary hover:text-accent-blue transition-all shadow-xs cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">straighten</span>
+        <span>Garment Specs</span>
+      </button>
+
+      <!-- Studio Spotlight Toggle (Warm Key vs Cool Ambient) -->
+      <button id="sr-toggle-light" onclick="toggleStudioLighting()" aria-label="Toggle studio spotlights" class="w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-xs flex items-center justify-center text-text-primary hover:text-accent-blue transition-all cursor-pointer" title="Toggle Studio Spotlights">
+        <span class="material-symbols-outlined text-[18px]" id="sr-light-icon">light_mode</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- VIEWPORT 1: Photorealistic 3D Spatial Stage with Inertial Drag Orbit -->
+  <div id="sr-photorealistic-viewport" class="relative w-full h-[620px] md:h-[700px] flex items-center justify-center overflow-hidden bg-gradient-to-b from-bg-tint via-surface to-studio-floor cursor-grab active:cursor-grabbing">
+    <!-- Ambient Studio Volumetric Lighting Glows -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-white/60 blur-[130px] rounded-full"></div>
+      <div class="absolute top-1/3 left-1/4 w-[420px] h-[420px] bg-[#dbe1ff]/30 blur-[140px] rounded-full"></div>
+      <div class="absolute bottom-28 left-1/2 -translate-x-1/2 w-[540px] h-[260px] bg-[#FF7043]/25 blur-[100px] rounded-full"></div>
+      <div class="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-studio-floor via-studio-floor/70 to-transparent"></div>
+    </div>
+
+    <!-- Interactive 3D Rotatable Stage Box -->
+    <div id="sr-stage-box" class="relative w-full max-w-6xl h-full flex items-center justify-center px-4 transition-transform duration-75 ease-out" style="transform: perspective(1000px) rotateY(0deg);">
+      <!-- High-Res Octane Render of the Architectural Fashion Showroom with 4 Floating Garments -->
+      <img 
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzI0uGeRdBrQb__2igxMvOzJ1_r5vano7R6qXYBkuFBHQN-9a9lUwNx5qMbyRYfVVQkbtBeOW9nE0k5JFfCsjGF6Gcl9UjYI7u13-FN2QoMqHUES72UXnMRBsa6v9K21-3p5uFhsWr8BFubMI_XvUfIqZsBKwj9uFqXIXSU7icPjADl6ONjWhrST9yD2PLlba38Twi1dPH3fINYxG9o0llIaiOmPW_g6_NLCkThcvhqf5iezSRfx_PvA" 
+        alt="Photorealistic 8k Octane 3D render of an architectural luxury fashion showroom interior with borderless floating garments on rolling steel rack" 
+        class="w-full h-full object-contain rounded-2xl select-none pointer-events-none filter drop-shadow-xl"
+      />
+
+      <!-- Pinned Spatial Garment Hotspots in 3D Space -->
+      <div class="absolute inset-0 pointer-events-none">
+        <!-- Rack Slot 01: Oversized Tee -->
+        <div class="absolute bottom-[23%] left-[19%] -translate-x-1/2 pointer-events-auto cursor-pointer group text-center" onclick="selectShowroomItem(0)">
+          <div class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-border-hairline group-hover:scale-105 group-hover:bg-white transition-all">
+            <span class="text-[10px] font-mono font-bold text-text-muted">SLOT 01 · </span>
+            <span class="text-xs font-bold text-text-primary">Oversized Tee</span>
+            <span class="text-xs font-bold text-accent-blue ml-1">₹1,499</span>
+          </div>
+        </div>
+
+        <!-- Rack Slot 02 (Center Hero): Thermal Puffer Jacket on Pedestal -->
+        <div class="absolute bottom-[16%] left-[44%] -translate-x-1/2 flex flex-col items-center pointer-events-auto cursor-pointer group" onclick="selectShowroomItem(1)">
+          <div class="mb-1.5 px-3 py-0.5 rounded-full bg-text-primary text-white text-[11px] font-bold shadow-lg flex items-center gap-1 group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined text-[13px] text-amber-400">star</span>
+            <span>Hero Showcase</span>
+          </div>
+          <div class="px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-[0_12px_28px_rgba(255,112,67,0.35)] border border-amber-300 flex items-center gap-2 group-hover:scale-105 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FF7043] animate-ping"></span>
+            <span class="text-xs font-bold text-text-primary">Thermal Puffer Jacket</span>
+            <span class="text-text-muted text-[10px]">•</span>
+            <span class="text-xs font-bold text-text-primary">₹4,999</span>
+          </div>
+        </div>
+
+        <!-- Rack Slot 03: Cyber Boxy Hoodie -->
+        <div class="absolute bottom-[27%] left-[65%] -translate-x-1/2 pointer-events-auto cursor-pointer group text-center" onclick="selectShowroomItem(2)">
+          <div class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-border-hairline group-hover:scale-105 group-hover:bg-white transition-all">
+            <span class="text-[10px] font-mono font-bold text-text-muted">SLOT 03 · </span>
+            <span class="text-xs font-bold text-text-primary">Cyber Boxy Hoodie</span>
+            <span class="text-xs font-bold text-accent-blue ml-1">₹2,899</span>
+          </div>
+        </div>
+
+        <!-- Rack Slot 04: Wide-Leg Denims -->
+        <div class="absolute bottom-[21%] left-[77%] -translate-x-1/2 pointer-events-auto cursor-pointer group text-center" onclick="selectShowroomItem(3)">
+          <div class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-border-hairline group-hover:scale-105 group-hover:bg-white transition-all">
+            <span class="text-[10px] font-mono font-bold text-text-muted">SLOT 04 · </span>
+            <span class="text-xs font-bold text-text-primary">Wide-Leg Denims</span>
+            <span class="text-xs font-bold text-accent-blue ml-1">₹3,499</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drag & Touch Instructions Pill -->
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-border-hairline shadow-sm pointer-events-none text-text-muted text-[11px] font-bold">
+        <span class="material-symbols-outlined text-[15px] text-accent-blue">drag_pan</span>
+        <span>Drag or swipe to rotate 3D studio • Tap any garment to inspect</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPORT 2: Real 60 FPS Three.js WebGL Engine Mode (Hidden by default) -->
+  <div id="sr-webgl-viewport" class="relative w-full h-[620px] md:h-[700px] hidden overflow-hidden bg-[#FCEFED] cursor-grab active:cursor-grabbing">
+    <div id="sr-threejs-canvas-container" class="w-full h-full"></div>
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm pointer-events-none text-text-muted text-[11px] font-bold z-20">
+      <span class="material-symbols-outlined text-[15px] text-accent-blue">3d_rotation</span>
+      <span>Three.js WebGL Engine Active • Drag to orbit 360° • 60 FPS</span>
+    </div>
+  </div>
+
+  <!-- Outfit Assembly & Bundle Builder Bar -->
+  <div class="relative z-20 w-full px-6 py-4 bg-white/80 backdrop-blur-md border-t border-border-hairline flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-text-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-[18px]">checkroom</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-text-primary uppercase tracking-wide">Complete Streetwear Capsule</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Save ₹1,397 Bundle</span>
+        </div>
+        <p class="text-[11px] text-text-muted mt-0.5">Assemble all 4 rack garments (Oversized Tee + Thermal Puffer + Boxy Hoodie + Wide Denims)</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="text-right">
+        <div class="text-xs text-text-muted line-through font-mono">₹12,896</div>
+        <div class="text-base font-bold text-text-primary font-mono">₹11,499</div>
+      </div>
+      <button 
+        onclick="addCompleteOutfitToBag()" 
+        class="px-5 py-2.5 rounded-full bg-text-primary text-white text-xs font-bold hover:bg-accent-blue transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+        <span>Add Complete Outfit to Bag</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Spatial Interactive Rack Drawer & Product Strip -->
+  <section class="relative w-full px-6 py-8 bg-gradient-to-b from-transparent to-studio-floor/90">
+    <div class="max-w-7xl mx-auto flex flex-col gap-6">
+      <!-- Section Editorial Header & Category Filter Chips -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Curated Selection • Autumn Winter 2026</span>
+          <h2 class="text-xl md:text-2xl font-bold text-text-primary tracking-tight mt-0.5">Spatial Rack Garments</h2>
+        </div>
+
+        <!-- Filter Mode Pills -->
+        <div class="flex items-center gap-1.5 p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-xs self-start sm:self-auto">
+          <button onclick="filterShowroomCards('all', this)" class="sr-filter-btn px-4 py-1.5 rounded-full bg-text-primary text-white text-xs font-bold transition-all cursor-pointer">
+            All Pieces
+          </button>
+          <button onclick="filterShowroomCards('outerwear', this)" class="sr-filter-btn px-4 py-1.5 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer">
+            Outerwear
+          </button>
+          <button onclick="filterShowroomCards('tops', this)" class="sr-filter-btn px-4 py-1.5 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer">
+            Tops
+          </button>
+          <button onclick="filterShowroomCards('bottoms', this)" class="sr-filter-btn px-4 py-1.5 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer">
+            Bottoms
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Floating Horizontal Carousel Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="sr-cards-grid">
+        <!-- Card 1: Oversized Tee -->
+        <div class="sr-product-card group relative bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer border border-border-hairline" data-category="tops" onclick="selectShowroomItem(0)">
+          <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdcpXuUIdgQGdgkQDIZyHQFcOS2nUiuUlaZfmjtv7zM_Scq087uJyQ7Fl7SB4YMwuTQ2gPFgexmhvNiu3c5IYA2o6htH00XedRisgw2D--QoC4M9p0g7VtayzHd3T-qR_bTX9V4t6gprQpNIStom8h_OFCWy_rdpC50DbDBLC7vddoynJwuW5Wmiwx1QNS-NG_aw9IhWaglWgUItfGw8_L66eQLxyMRPq-C7vdva-dq8FO-shYV1ZwtQ" 
+              alt="High-key studio close-up of a premium pure white heavy ribbed cotton oversized t-shirt"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold text-text-primary border border-border-hairline">
+              In Stock
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white border border-border-hairline shadow-inner"></span>
+              <span class="text-[11px] text-text-muted">Pure White</span>
+            </div>
+            <h3 class="text-sm font-bold text-text-primary group-hover:text-accent-blue transition-colors">Oversized Tee</h3>
+            <p class="text-sm font-bold text-text-primary font-mono">₹1,499</p>
+          </div>
+
+          <div class="mt-3 pt-2.5 flex items-center justify-between border-t border-border-hairline/40">
+            <span class="text-[11px] text-text-muted">Sizes: S, M, L, XL</span>
+            <button 
+              onclick="event.stopPropagation(); openSpatialCart('Oversized Tee', 1499, 'https://lh3.googleusercontent.com/aida-public/AB6AXuAdcpXuUIdgQGdgkQDIZyHQFcOS2nUiuUlaZfmjtv7zM_Scq087uJyQ7Fl7SB4YMwuTQ2gPFgexmhvNiu3c5IYA2o6htH00XedRisgw2D--QoC4M9p0g7VtayzHd3T-qR_bTX9V4t6gprQpNIStom8h_OFCWy_rdpC50DbDBLC7vddoynJwuW5Wmiwx1QNS-NG_aw9IhWaglWgUItfGw8_L66eQLxyMRPq-C7vdva-dq8FO-shYV1ZwtQ');" 
+              aria-label="Add Oversized tee to bag" 
+              class="w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-text-primary group-hover:text-white text-text-primary flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Thermal Puffer Jacket (Spotlight Hero) -->
+        <div class="sr-product-card group relative bg-white rounded-2xl p-4 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer border-2 border-amber-300/80" data-category="outerwear" onclick="selectShowroomItem(1)">
+          <!-- Active Spotlight Highlight Indicator -->
+          <div class="absolute -top-3 left-4 px-3 py-0.5 rounded-full bg-[#FF7043] text-white text-[10px] font-bold shadow-md flex items-center gap-1 z-10">
+            <span class="material-symbols-outlined text-[12px]">flare</span>
+            <span>Spotlight Piece</span>
+          </div>
+
+          <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3 mt-1">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHlMcL-Y2vJke8eTXwWB_jxR-9AmrUbeFUlgREfSXa0QyQ6FlhMLa-O_sJwnuNYCWsrBS4rHwsaTMbF3be7IFsW-diOlnHT2rXnPic87CGHo7MlIPQ4NIQQQIx0PBx414esHG72nz7LhILNsf-lX0CWEt0WVtDLDFeKjoeRHqDpOUFR40d9azugCpyt_F582MujbNmusuds9NqUOS7tlqeKNZhr4RezKqtxSoo2uS7OT3zZNDO7X7RkQ" 
+              alt="Thermal down puffer jacket with matte nylon finish in ghost white tone with sunset amber internal lining"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <button class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold text-text-primary flex items-center gap-1 shadow-sm border border-border-hairline" type="button">
+              <span class="material-symbols-outlined text-[13px] text-accent-blue">view_in_ar</span>
+              <span>Try in AR</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#e4d7d5]"></span>
+              <span class="text-[11px] text-text-muted">Ghost White</span>
+            </div>
+            <h3 class="text-sm font-bold text-text-primary group-hover:text-accent-blue transition-colors">Thermal Puffer Jacket</h3>
+            <p class="text-sm font-bold text-text-primary font-mono">₹4,999</p>
+          </div>
+
+          <div class="mt-3 pt-2.5 flex items-center justify-between border-t border-border-hairline/40">
+            <span class="text-[11px] text-[#FF7043] font-bold">Limited: 4 left</span>
+            <button 
+              onclick="event.stopPropagation(); openSpatialCart('Thermal Puffer Jacket', 4999, 'https://lh3.googleusercontent.com/aida-public/AB6AXuCHlMcL-Y2vJke8eTXwWB_jxR-9AmrUbeFUlgREfSXa0QyQ6FlhMLa-O_sJwnuNYCWsrBS4rHwsaTMbF3be7IFsW-diOlnHT2rXnPic87CGHo7MlIPQ4NIQQQIx0PBx414esHG72nz7LhILNsf-lX0CWEt0WVtDLDFeKjoeRHqDpOUFR40d9azugCpyt_F582MujbNmusuds9NqUOS7tlqeKNZhr4RezKqtxSoo2uS7OT3zZNDO7X7RkQ');" 
+              aria-label="Add Thermal puffer jacket to bag" 
+              class="w-8 h-8 rounded-full bg-text-primary text-white flex items-center justify-center hover:bg-accent-blue transition-colors cursor-pointer shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Cyber Boxy Hoodie -->
+        <div class="sr-product-card group relative bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer border border-border-hairline" data-category="outerwear" onclick="selectShowroomItem(2)">
+          <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm32AvnLQhrJnL-GPl40ZWQz8SS_HQXNlhXu5hOXgmkZmZ__q8TI5ka7IWf1e6ewqC7aUvrTelOREDPS2r7lFHAcbQ-R0IVjk8Unoi0tg_bpvVrHtDwV-MrxmZmnmIjwR7JklgXjbg4iqbhI4u5y5GoplhSXM5e8yRV8Ni8oYs2Ps_sXfLDY0TMOd0q1M66-fo_ozlaJVOlxX3znt6cVib1O35cVtpToMPS8o2MKYGKTJaHZ4CEbl4tA" 
+              alt="Studio shot of deep midnight navy boxy hoodie with clean seamless front pouch and double-lined hood"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold text-text-primary border border-border-hairline">
+              Best Seller
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#1c1b1b]"></span>
+              <span class="text-[11px] text-text-muted">Midnight Navy</span>
+            </div>
+            <h3 class="text-sm font-bold text-text-primary group-hover:text-accent-blue transition-colors">Cyber Boxy Hoodie</h3>
+            <p class="text-sm font-bold text-text-primary font-mono">₹2,899</p>
+          </div>
+
+          <div class="mt-3 pt-2.5 flex items-center justify-between border-t border-border-hairline/40">
+            <span class="text-[11px] text-text-muted">Sizes: M, L, XL</span>
+            <button 
+              onclick="event.stopPropagation(); openSpatialCart('Cyber Boxy Hoodie', 2899, 'https://lh3.googleusercontent.com/aida-public/AB6AXuBm32AvnLQhrJnL-GPl40ZWQz8SS_HQXNlhXu5hOXgmkZmZ__q8TI5ka7IWf1e6ewqC7aUvrTelOREDPS2r7lFHAcbQ-R0IVjk8Unoi0tg_bpvVrHtDwV-MrxmZmnmIjwR7JklgXjbg4iqbhI4u5y5GoplhSXM5e8yRV8Ni8oYs2Ps_sXfLDY0TMOd0q1M66-fo_ozlaJVOlxX3znt6cVib1O35cVtpToMPS8o2MKYGKTJaHZ4CEbl4tA');" 
+              aria-label="Add Cyber boxy hoodie to bag" 
+              class="w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-text-primary group-hover:text-white text-text-primary flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: Wide-Leg Japanese Denims -->
+        <div class="sr-product-card group relative bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer border border-border-hairline" data-category="bottoms" onclick="selectShowroomItem(3)">
+          <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuASjADCLszGfc0nyvVumE3YdEtahgZoGQKXQ42Pdq3vpP7t2W_m-KrF3aB9M1ps-AINQw_ENGct7IngW2Xl26NeNTfN7qkztnJ3AllYzgPPdU10R8AxRRIbBOXpV-RWEOfRNjdLj5ka61RxP-7XqWINtN6dkcwMsh2CVxgKDOs0k3M79N92Lj6MZOycBu5WyTbaN9msQPSAtxKaRMb5zySPqDuYcBX25a_fAIuJQvFYkVYgH74nRpznnA" 
+              alt="Detailed macro view of light stone-washed wide leg selvedge denim pants"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-accent-blue text-white text-[10px] font-bold">
+              New
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#b5c4ff]"></span>
+              <span class="text-[11px] text-text-muted">Faded Azure</span>
+            </div>
+            <h3 class="text-sm font-bold text-text-primary group-hover:text-accent-blue transition-colors">Wide-Leg Denims</h3>
+            <p class="text-sm font-bold text-text-primary font-mono">₹3,499</p>
+          </div>
+
+          <div class="mt-3 pt-2.5 flex items-center justify-between border-t border-border-hairline/40">
+            <span class="text-[11px] text-text-muted">Waist: 28 to 36</span>
+            <button 
+              onclick="event.stopPropagation(); openSpatialCart('Wide-Leg Denims', 3499, 'https://lh3.googleusercontent.com/aida-public/AB6AXuASjADCLszGfc0nyvVumE3YdEtahgZoGQKXQ42Pdq3vpP7t2W_m-KrF3aB9M1ps-AINQw_ENGct7IngW2Xl26NeNTfN7qkztnJ3AllYzgPPdU10R8AxRRIbBOXpV-RWEOfRNjdLj5ka61RxP-7XqWINtN6dkcwMsh2CVxgKDOs0k3M79N92Lj6MZOycBu5WyTbaN9msQPSAtxKaRMb5zySPqDuYcBX25a_fAIuJQvFYkVYgH74nRpznnA');" 
+              aria-label="Add Wide-leg denims to bag" 
+              class="w-8 h-8 rounded-full bg-surface-container-high group-hover:bg-text-primary group-hover:text-white text-text-primary flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Slide-In Garment Detail Drawer (quick-spec-modal) -->
+  <aside 
+    id="sr-quick-spec-modal" 
+    class="fixed top-24 right-6 w-96 max-w-[calc(100vw-3rem)] p-6 rounded-3xl bg-white/95 backdrop-blur-xl shadow-2xl z-50 transform translate-x-[120%] transition-transform duration-500 ease-out flex flex-col gap-4 border border-border-hairline"
+  >
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF7043]" id="sr-drawer-dot"></span>
+        <span class="text-[11px] font-bold text-text-muted uppercase tracking-wider" id="sr-drawer-tag">Pedestal Inspect</span>
+      </div>
+      <button 
+        onclick="toggleSpecDrawer()" 
+        aria-label="Close details" 
+        class="w-8 h-8 rounded-full bg-studio-floor hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <!-- Garment Title & Price -->
+    <div>
+      <h3 class="text-xl font-bold text-text-primary tracking-tight" id="sr-drawer-title">Thermal Puffer Jacket</h3>
+      <p class="text-base font-bold text-accent-blue mt-0.5 font-mono" id="sr-drawer-price">₹4,999</p>
+    </div>
+
+    <!-- Preview Image Cut -->
+    <div class="relative w-full h-36 rounded-2xl overflow-hidden bg-studio-floor">
+      <img id="sr-drawer-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHlMcL-Y2vJke8eTXwWB_jxR-9AmrUbeFUlgREfSXa0QyQ6FlhMLa-O_sJwnuNYCWsrBS4rHwsaTMbF3be7IFsW-diOlnHT2rXnPic87CGHo7MlIPQ4NIQQQIx0PBx414esHG72nz7LhILNsf-lX0CWEt0WVtDLDFeKjoeRHqDpOUFR40d9azugCpyt_F582MujbNmusuds9NqUOS7tlqeKNZhr4RezKqtxSoo2uS7OT3zZNDO7X7RkQ" alt="Garment Preview" class="w-full h-full object-cover" />
+    </div>
+
+    <!-- Available Tones / Color Swatches -->
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-text-muted font-medium">Available Tones</span>
+        <span class="text-text-primary font-bold" id="sr-drawer-color-name">Ghost White</span>
+      </div>
+      <div class="flex items-center gap-2" id="sr-drawer-swatches">
+        <button onclick="setSRColor('Ghost White', '#FFFFFF', this)" aria-label="Ghost white tone" class="w-7 h-7 rounded-full bg-white border border-border-hairline ring-2 ring-accent-blue ring-offset-2 flex items-center justify-center shadow-xs cursor-pointer"></button>
+        <button onclick="setSRColor('Onyx Black', '#111111', this)" aria-label="Onyx black tone" class="w-7 h-7 rounded-full bg-[#111111] ring-1 ring-border-hairline ring-offset-1 hover:scale-105 transition-transform cursor-pointer"></button>
+        <button onclick="setSRColor('Sunset Amber', '#FF7043', this)" aria-label="Sunset amber tone" class="w-7 h-7 rounded-full bg-[#FF7043] ring-1 ring-border-hairline ring-offset-1 hover:scale-105 transition-transform cursor-pointer"></button>
+      </div>
+    </div>
+
+    <!-- Size Selector Chips -->
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs text-text-muted font-medium">Select Size</span>
+      <div class="flex items-center gap-2">
+        <button onclick="selectSRSize(this)" class="sr-size-chip px-3.5 py-1.5 rounded-full border border-border-hairline text-text-primary hover:border-accent-blue text-xs font-semibold transition-colors cursor-pointer">S</button>
+        <button onclick="selectSRSize(this)" class="sr-size-chip px-3.5 py-1.5 rounded-full bg-text-primary text-white text-xs font-bold transition-colors shadow-xs cursor-pointer">M</button>
+        <button onclick="selectSRSize(this)" class="sr-size-chip px-3.5 py-1.5 rounded-full border border-border-hairline text-text-primary hover:border-accent-blue text-xs font-semibold transition-colors cursor-pointer">L</button>
+        <button class="px-3.5 py-1.5 rounded-full text-text-disabled text-xs font-medium line-through cursor-not-allowed bg-studio-floor/40">XL</button>
+      </div>
+    </div>
+
+    <!-- Material Architectural Specifications -->
+    <div class="p-3.5 rounded-2xl bg-studio-floor/60 flex flex-col gap-1.5 border border-border-hairline/60">
+      <div class="flex justify-between text-xs">
+        <span class="text-text-muted">Fill Density</span>
+        <span class="font-bold text-text-primary font-mono" id="sr-spec-density">700 Goose Down</span>
+      </div>
+      <div class="flex justify-between text-xs">
+        <span class="text-text-muted">Shell</span>
+        <span class="font-bold text-text-primary" id="sr-spec-shell">100% Repreve Nylon</span>
+      </div>
+      <div class="flex justify-between text-xs">
+        <span class="text-text-muted">Drape Index</span>
+        <span class="font-bold text-text-primary" id="sr-spec-drape">Structured Boxy (4.8/5)</span>
+      </div>
+    </div>
+
+    <!-- Actions: Add to Bag & Try-On -->
+    <div class="flex flex-col gap-2 mt-1">
+      <button 
+        id="sr-drawer-add-bag" 
+        onclick="addDrawerItemToBag()" 
+        class="w-full py-3 rounded-full bg-text-primary hover:bg-accent-blue text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[17px]">shopping_bag</span>
+        <span id="sr-drawer-add-label">Add Piece to Bag · ₹4,999</span>
+      </button>
+
+      <a 
+        href="/3d-showroom?chamber=mirror" 
+        class="w-full py-2.5 rounded-full bg-studio-floor hover:bg-white text-text-primary border border-border-hairline text-xs font-bold flex items-center justify-center gap-2 transition-all text-center"
+      >
+        <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
+        <span>Try On in Mirror Hall</span>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<!-- Showroom Rack Client-Side Interaction & Three.js Engine Script -->
+<script is:inline src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<script is:inline>
+  (function initShowroomRack() {
+    const stageBox = document.getElementById('sr-stage-box');
+    const stageViewport = document.getElementById('sr-photorealistic-viewport');
+    const specModal = document.getElementById('sr-quick-spec-modal');
+    const toggleLightBtn = document.getElementById('sr-toggle-light');
+    const lightIcon = document.getElementById('sr-light-icon');
+
+    // Garment Catalog Data for Rack Slots
+    const showroomItems = [
+      {
+        id: 'oversized-tee',
+        title: 'Oversized Tee',
+        price: '₹1,499',
+        numPrice: 1499,
+        tag: 'Rack Slot 01 · Studio Essential',
+        color: 'Pure White',
+        density: '280 GSM Heavy Combed Cotton',
+        shell: '100% Organic Ring-Spun Cotton',
+        drape: 'Relaxed Dropped Shoulder (4.5/5)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAdcpXuUIdgQGdgkQDIZyHQFcOS2nUiuUlaZfmjtv7zM_Scq087uJyQ7Fl7SB4YMwuTQ2gPFgexmhvNiu3c5IYA2o6htH00XedRisgw2D--QoC4M9p0g7VtayzHd3T-qR_bTX9V4t6gprQpNIStom8h_OFCWy_rdpC50DbDBLC7vddoynJwuW5Wmiwx1QNS-NG_aw9IhWaglWgUItfGw8_L66eQLxyMRPq-C7vdva-dq8FO-shYV1ZwtQ'
+      },
+      {
+        id: 'thermal-puffer',
+        title: 'Thermal Puffer Jacket',
+        price: '₹4,999',
+        numPrice: 4999,
+        tag: 'Rack Slot 02 · Hero Showcase',
+        color: 'Ghost White',
+        density: '700 Goose Down Fill Power',
+        shell: '100% Repreve Recycled Nylon',
+        drape: 'Structured Boxy (4.8/5)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCHlMcL-Y2vJke8eTXwWB_jxR-9AmrUbeFUlgREfSXa0QyQ6FlhMLa-O_sJwnuNYCWsrBS4rHwsaTMbF3be7IFsW-diOlnHT2rXnPic87CGHo7MlIPQ4NIQQQIx0PBx414esHG72nz7LhILNsf-lX0CWEt0WVtDLDFeKjoeRHqDpOUFR40d9azugCpyt_F582MujbNmusuds9NqUOS7tlqeKNZhr4RezKqtxSoo2uS7OT3zZNDO7X7RkQ'
+      },
+      {
+        id: 'boxy-hoodie',
+        title: 'Cyber Boxy Hoodie',
+        price: '₹2,899',
+        numPrice: 2899,
+        tag: 'Rack Slot 03 · Best Seller',
+        color: 'Midnight Navy',
+        density: '450 GSM Double-Fleece',
+        shell: '80% French Terry, 20% Poly Core',
+        drape: 'Volumetric Hood & Dropped Arm (4.9/5)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBm32AvnLQhrJnL-GPl40ZWQz8SS_HQXNlhXu5hOXgmkZmZ__q8TI5ka7IWf1e6ewqC7aUvrTelOREDPS2r7lFHAcbQ-R0IVjk8Unoi0tg_bpvVrHtDwV-MrxmZmnmIjwR7JklgXjbg4iqbhI4u5y5GoplhSXM5e8yRV8Ni8oYs2Ps_sXfLDY0TMOd0q1M66-fo_ozlaJVOlxX3znt6cVib1O35cVtpToMPS8o2MKYGKTJaHZ4CEbl4tA'
+      },
+      {
+        id: 'wide-denims',
+        title: 'Wide-Leg Denims',
+        price: '₹3,499',
+        numPrice: 3499,
+        tag: 'Rack Slot 04 · Selvedge Archive',
+        color: 'Faded Azure',
+        density: '14.5 oz Japanese Selvedge',
+        shell: '100% Rigid Ring-Spun Cotton',
+        drape: 'Wide-Leg Puddle Flare (4.7/5)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuASjADCLszGfc0nyvVumE3YdEtahgZoGQKXQ42Pdq3vpP7t2W_m-KrF3aB9M1ps-AINQw_ENGct7IngW2Xl26NeNTfN7qkztnJ3AllYzgPPdU10R8AxRRIbBOXpV-RWEOfRNjdLj5ka61RxP-7XqWINtN6dkcwMsh2CVxgKDOs0k3M79N92Lj6MZOycBu5WyTbaN9msQPSAtxKaRMb5zySPqDuYcBX25a_fAIuJQvFYkVYgH74nRpznnA'
+      }
+    ];
+
+    let currentItemIndex = 1;
+
+    // Inertial 3D Stage Drag Orbit Physics
+    let isDragging = false;
+    let startX = 0;
+    let currentRotation = 0;
+
+    if (stageViewport && stageBox) {
+      stageViewport.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - startX;
+        currentRotation += deltaX * 0.06;
+        currentRotation = Math.max(-16, Math.min(16, currentRotation));
+        stageBox.style.transform = `perspective(1000px) rotateY(${currentRotation}deg)`;
+        startX = e.clientX;
+      });
+
+      // Touch Drag for Mobile
+      stageViewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          startX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const deltaX = e.touches[0].clientX - startX;
+        currentRotation += deltaX * 0.07;
+        currentRotation = Math.max(-16, Math.min(16, currentRotation));
+        stageBox.style.transform = `perspective(1000px) rotateY(${currentRotation}deg)`;
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+    }
+
+    // Quick Spec Drawer Open / Close
+    window.toggleSpecDrawer = function() {
+      if (!specModal) return;
+      if (specModal.classList.contains('translate-x-0')) {
+        specModal.classList.remove('translate-x-0');
+        specModal.classList.add('translate-x-[120%]');
+      } else {
+        specModal.classList.remove('translate-x-[120%]');
+        specModal.classList.add('translate-x-0');
+      }
+    };
+
+    window.selectShowroomItem = function(index) {
+      currentItemIndex = index;
+      const item = showroomItems[index];
+      if (!item) return;
+
+      document.getElementById('sr-drawer-title').textContent = item.title;
+      document.getElementById('sr-drawer-price').textContent = item.price;
+      document.getElementById('sr-drawer-tag').textContent = item.tag;
+      document.getElementById('sr-drawer-img').src = item.img;
+      document.getElementById('sr-drawer-color-name').textContent = item.color;
+      document.getElementById('sr-spec-density').textContent = item.density;
+      document.getElementById('sr-spec-shell').textContent = item.shell;
+      document.getElementById('sr-spec-drape').textContent = item.drape;
+      document.getElementById('sr-drawer-add-label').textContent = `Add Piece to Bag · ${item.price}`;
+
+      // Open drawer
+      if (specModal) {
+        specModal.classList.remove('translate-x-[120%]');
+        specModal.classList.add('translate-x-0');
+      }
+    };
+
+    window.addDrawerItemToBag = function() {
+      const item = showroomItems[currentItemIndex];
+      if (item && window.openSpatialCart) {
+        window.openSpatialCart(item.title, item.numPrice, item.img);
+      }
+    };
+
+    window.addCompleteOutfitToBag = function() {
+      if (window.openSpatialCart) {
+        window.openSpatialCart(
+          'Complete 4-Piece Streetwear Capsule (Tee + Puffer + Hoodie + Denims)', 
+          11499, 
+          showroomItems[1].img
+        );
+      }
+    };
+
+    // Studio Lighting Toggle
+    let lightsWarm = true;
+    window.toggleStudioLighting = function() {
+      lightsWarm = !lightsWarm;
+      if (lightIcon) {
+        lightIcon.textContent = lightsWarm ? 'light_mode' : 'nightlight';
+      }
+      if (stageViewport) {
+        stageViewport.style.filter = lightsWarm ? 'none' : 'contrast(1.06) brightness(0.94)';
+      }
+    };
+
+    // Color Swatch Selector in Drawer
+    window.setSRColor = function(name, hex, btn) {
+      document.getElementById('sr-drawer-color-name').textContent = name;
+      const parent = btn.parentElement;
+      const btns = parent.querySelectorAll('button');
+      btns.forEach(b => {
+        b.classList.remove('ring-2', 'ring-accent-blue', 'ring-offset-2');
+        b.classList.add('ring-1', 'ring-border-hairline', 'ring-offset-1');
+      });
+      btn.classList.remove('ring-1', 'ring-border-hairline', 'ring-offset-1');
+      btn.classList.add('ring-2', 'ring-accent-blue', 'ring-offset-2');
+    };
+
+    // Size Selector Chips in Drawer
+    window.selectSRSize = function(btn) {
+      const chips = document.querySelectorAll('.sr-size-chip');
+      chips.forEach(c => {
+        c.className = 'sr-size-chip px-3.5 py-1.5 rounded-full border border-border-hairline text-text-primary hover:border-accent-blue text-xs font-semibold transition-colors cursor-pointer';
+      });
+      btn.className = 'sr-size-chip px-3.5 py-1.5 rounded-full bg-text-primary text-white text-xs font-bold transition-colors shadow-xs cursor-pointer';
+    };
+
+    // Filter Carousel Cards
+    window.filterShowroomCards = function(category, btn) {
+      const btns = document.querySelectorAll('.sr-filter-btn');
+      btns.forEach(b => {
+        b.className = 'sr-filter-btn px-4 py-1.5 rounded-full text-text-muted hover:text-text-primary text-xs font-medium transition-all cursor-pointer';
+      });
+      btn.className = 'sr-filter-btn px-4 py-1.5 rounded-full bg-text-primary text-white text-xs font-bold transition-all cursor-pointer';
+
+      const cards = document.querySelectorAll('.sr-product-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    };
+
+    // Mode Toggle: Spatial Stage vs Three.js 60 FPS WebGL Engine
+    let isThreeInitialized = false;
+    let webglAnimId = null;
+
+    window.toggleShowroomMode = function(mode) {
+      const stageVp = document.getElementById('sr-photorealistic-viewport');
+      const webglVp = document.getElementById('sr-webgl-viewport');
+      const stageBtn = document.getElementById('sr-mode-stage-btn');
+      const webglBtn = document.getElementById('sr-mode-webgl-btn');
+
+      if (mode === 'webgl') {
+        stageVp.classList.add('hidden');
+        webglVp.classList.remove('hidden');
+
+        stageBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer';
+        webglBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer';
+
+        if (!isThreeInitialized) {
+          initThreeShowroom();
+          isThreeInitialized = true;
+        }
+      } else {
+        webglVp.classList.add('hidden');
+        stageVp.classList.remove('hidden');
+
+        webglBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer';
+        stageBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer';
+      }
+    };
+
+    // Real Three.js r125 WebGL 60 FPS Showroom Scene Engine
+    function initThreeShowroom() {
+      const container = document.getElementById('sr-threejs-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || 640;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#FCEFED');
+      scene.fog = new THREE.FogExp2('#FCEFED', 0.035);
+
+      const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
+      camera.position.set(0, 1.8, 8.2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xfff6f4, 0.85);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      keyLight.position.set(6, 12, 6);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xffeedd, 0.6);
+      fillLight.position.set(-6, 4, -4);
+      scene.add(fillLight);
+
+      // Ground Floor
+      const floorGeo = new THREE.PlaneGeometry(50, 50);
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0xf4eae7,
+        roughness: 0.25,
+        metalness: 0.05
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // Showroom Group
+      const showroomGroup = new THREE.Group();
+      scene.add(showroomGroup);
+
+      // Procedural Garment Mesh Factory (Hoodies, Puffers, Rolling Rack Bar)
+      function createHoodieMesh(colorHex) {
+        const group = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.65, metalness: 0.1 });
+
+        // Body
+        const bodyGeo = new THREE.CylinderGeometry(0.7, 0.8, 1.8, 32);
+        const body = new THREE.Mesh(bodyGeo, mat);
+        body.castShadow = true;
+        group.add(body);
+
+        // Hood
+        const hoodGeo = new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.7);
+        const hood = new THREE.Mesh(hoodGeo, mat);
+        hood.position.y = 1.1;
+        hood.castShadow = true;
+        group.add(hood);
+
+        // Sleeves
+        const sleeveGeo = new THREE.CylinderGeometry(0.24, 0.19, 1.2, 16);
+        const leftSleeve = new THREE.Mesh(sleeveGeo, mat);
+        leftSleeve.position.set(-0.85, 0.3, 0);
+        leftSleeve.rotation.z = Math.PI * 0.25;
+        leftSleeve.castShadow = true;
+        group.add(leftSleeve);
+
+        const rightSleeve = new THREE.Mesh(sleeveGeo, mat);
+        rightSleeve.position.set(0.85, 0.3, 0);
+        rightSleeve.rotation.z = -Math.PI * 0.25;
+        rightSleeve.castShadow = true;
+        group.add(rightSleeve);
+
+        // Steel Hanger Hook
+        const hookGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.6, 16);
+        const hookMat = new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.9, roughness: 0.2 });
+        const hook = new THREE.Mesh(hookGeo, hookMat);
+        hook.position.y = 1.7;
+        group.add(hook);
+
+        return group;
+      }
+
+      function createPufferMesh(colorHex) {
+        const group = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.32, metalness: 0.25 });
+
+        // Baffle Body
+        const bodyGeo = new THREE.CylinderGeometry(0.85, 0.9, 1.7, 32);
+        const body = new THREE.Mesh(bodyGeo, mat);
+        body.castShadow = true;
+        group.add(body);
+
+        // Collar
+        const collarGeo = new THREE.TorusGeometry(0.38, 0.16, 16, 32);
+        const collar = new THREE.Mesh(collarGeo, mat);
+        collar.position.y = 0.95;
+        collar.rotation.x = Math.PI / 2;
+        group.add(collar);
+
+        // Hanger Hook
+        const hookGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.6, 16);
+        const hookMat = new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.9, roughness: 0.2 });
+        const hook = new THREE.Mesh(hookGeo, hookMat);
+        hook.position.y = 1.7;
+        group.add(hook);
+
+        return group;
+      }
+
+      // Steel Rolling Rack Top Horizontal Bar
+      const rackBarGeo = new THREE.CylinderGeometry(0.05, 0.05, 9.0, 16);
+      const rackBarMat = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.8, roughness: 0.3 });
+      const rackBar = new THREE.Mesh(rackBarGeo, rackBarMat);
+      rackBar.rotation.z = Math.PI / 2;
+      rackBar.position.set(0, 1.75, 0);
+      rackBar.castShadow = true;
+      showroomGroup.add(rackBar);
+
+      // Add 4 Garments to Showroom Group
+      const g1 = createHoodieMesh(0xF2F2F2); // Oversized white tee/hoodie
+      g1.position.set(-3.0, 0, 0);
+      showroomGroup.add(g1);
+
+      const g2 = createPufferMesh(0xF0EDE8); // Thermal Puffer Hero
+      g2.position.set(-1.0, 0.1, 0);
+      showroomGroup.add(g2);
+
+      const g3 = createHoodieMesh(0x1E293B); // Midnight Navy Hoodie
+      g3.position.set(1.0, 0, 0);
+      showroomGroup.add(g3);
+
+      const g4 = createHoodieMesh(0x7393B3); // Faded Azure
+      g4.position.set(3.0, 0, 0);
+      showroomGroup.add(g4);
+
+      // Direct Mouse Drag 360° Orbit for WebGL
+      let webglDragging = false;
+      let prevMousePos = { x: 0, y: 0 };
+
+      container.addEventListener('mousedown', (e) => {
+        webglDragging = true;
+        prevMousePos = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('mouseup', () => {
+        webglDragging = false;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!webglDragging) return;
+        const deltaX = e.clientX - prevMousePos.x;
+        showroomGroup.rotation.y += deltaX * 0.008;
+        prevMousePos = { x: e.clientX, y: e.clientY };
+      });
+
+      // Resize Listener
+      window.addEventListener('resize', () => {
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || 640;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      // 60 FPS Render Loop
+      function renderLoop() {
+        webglAnimId = requestAnimationFrame(renderLoop);
+        // Subtle idle breathing float
+        if (!webglDragging) {
+          showroomGroup.rotation.y += 0.0015;
+        }
+        renderer.render(scene, camera);
+      }
+      renderLoop();
+    }
+  })();
+</script>

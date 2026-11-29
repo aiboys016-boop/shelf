@@ -1,0 +1,206 @@
+---
+// PufferLightbox.astro - Chamber 03: Volumetric Puffer Lightbox 360° Turntable
+// Reverse re-engineered from reference_3d_showroom/product_focus_360_puffer_down_jacket and ghost_puffer_lightbox_inspection
+---
+
+<div class="relative w-full min-h-[85vh] overflow-hidden select-none flex flex-col justify-between rounded-3xl bg-studio-floor/50 border border-border-hairline shadow-2xl p-6 md:p-8">
+  <!-- Caustic Amber Glow Background -->
+  <div class="absolute inset-0 bg-gradient-to-b from-bg-tint via-surface-dim/30 to-studio-floor pointer-events-none z-0"></div>
+  <div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-glow-pedestal/20 blur-[100px] pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-8 flex-grow">
+    <!-- Left: 360 Turntable Stage -->
+    <div class="w-full lg:flex-1 flex flex-col items-center justify-center relative min-h-[460px] lg:min-h-[580px]">
+      <!-- Turntable HUD Pill -->
+      <div class="absolute top-2 left-2 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline">
+        <span class="material-symbols-outlined text-[16px] text-accent-blue animate-spin">rotate_right</span>
+        <span class="text-xs font-bold text-text-primary tracking-wide">360° ARCHITECTURAL TURNTABLE ACTIVE</span>
+      </div>
+
+      <!-- Turntable Lightbox Cage with Interactive Drag Rotation -->
+      <div 
+        id="pufferLightboxStage"
+        class="relative z-10 w-full max-w-md h-[420px] rounded-3xl flex items-center justify-center overflow-hidden shadow-2xl backdrop-blur-md bg-white/60 border border-border-hairline group cursor-grab active:cursor-grabbing"
+      >
+        <div class="absolute top-0 w-px h-16 bg-gradient-to-b from-transparent to-primary/40"></div>
+        
+        <!-- Puffer Container that Rotates in 3D -->
+        <div id="pufferOrbitCage" class="relative w-64 h-80 transition-transform duration-100 ease-out">
+          <div 
+            id="pufferImage"
+            class="w-full h-full bg-cover bg-center rounded-2xl shadow-2xl transition-all duration-500" 
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg')"
+          ></div>
+        </div>
+
+        <!-- Caustic Pedestal Glow Reflection -->
+        <div class="absolute bottom-6 w-48 h-6 bg-glow-pedestal/60 rounded-full blur-md"></div>
+        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm pointer-events-none">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-glow-pedestal animate-pulse"></span>
+            <span class="text-xs font-semibold text-text-primary">Drag to Orbit 360°</span>
+          </div>
+          <span class="text-xs text-text-muted">#FF7043 Peach Caustic</span>
+        </div>
+      </div>
+
+      <!-- Macro Fabric Texture Tiles (from product_focus_360_puffer_down_jacket) -->
+      <div class="w-full max-w-md mt-4 grid grid-cols-3 gap-2">
+        <div class="h-20 rounded-2xl bg-white/80 backdrop-blur-md border border-border-hairline overflow-hidden p-1 shadow-xs flex flex-col items-center justify-center text-center">
+          <div class="w-full h-12 rounded-xl bg-cover bg-center mb-1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpCqQiYvQhA2nZy0aWROVtKhfgmDSl7_SFgB1ffPlez0whQMop9g1Ka8RBQZyON6G0Whbis_nAwCE2ZJR_xdIGwvzVlrSk_ztjwECshzONgUAfp-IuHfMKCs4wrChXA7G1erF9uapjUthOP9imK0VYqvQOmUN3g5-UTQIdz6cilDvGmoWThW1eO1ifLCXeX8jGmQ1CsFCETh5_lwjf4gw0MJApQR9uoFvxqHIoGxqzSwTrMROkvbTtcw')"></div>
+          <span class="text-[10px] font-bold text-text-primary">Ripstop Weave</span>
+        </div>
+        <div class="h-20 rounded-2xl bg-white/80 backdrop-blur-md border border-border-hairline overflow-hidden p-1 shadow-xs flex flex-col items-center justify-center text-center">
+          <div class="w-full h-12 rounded-xl bg-cover bg-center mb-1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOolCGn_Cgk1rNm2VOrL0y3yPiS002bu8IUQ3OsIlXWjs63x0EbQvSnmZfcVCWDXCKolIZaw3n6trLQPAzw_bHu0Zzl78sbkqP_IMuMsqDw3oMobqUupC4aj8pH_UiN43JzxhaCMKGDlwR-AwKGWRdyYQ1MEScraXp7JDGrXt3HsmoyFIUudePunD7fhm4ziMPqo86mOhFV8dW63CCc3vl9U_QF_nlUDz7o_yN0q8C46ee7tngRdpKDQ')"></div>
+          <span class="text-[10px] font-bold text-text-primary">800 FP Clusters</span>
+        </div>
+        <div class="h-20 rounded-2xl bg-white/80 backdrop-blur-md border border-border-hairline overflow-hidden p-1 shadow-xs flex flex-col items-center justify-center text-center">
+          <div class="w-full h-12 rounded-xl bg-cover bg-center mb-1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALrreX7Tmu5lwJl6l8ykVkS_2VjysgluULA-tTqhxmOd6UOKqnWZq1qlCpOARtslbfk4YJR3NHsVqmC0CIV6yPFqO6NZwaJusU-GR6i9zCv5622aZtkyzLo_T_3pEY6TaK01oHUFovQm5b-pvYqHVZ7fkpIB0iUY0e54947FHB3tGkp1cma3ilaMR8TwKJKEHN9hrJzxPHlVICjpa0e1QJIp0V5VQc21gT2L_UJ-FH_S_Fq-oVj1ch-A')"></div>
+          <span class="text-[10px] font-bold text-text-primary">Storm Collar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Technical Spec Sheet -->
+    <div class="w-full lg:w-[420px] bg-white rounded-3xl p-6 md:p-7 shadow-2xl border border-border-hairline flex flex-col gap-4 relative z-20">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-bg-tint text-text-primary text-[11px] font-bold border border-border-hairline">LIMITED DROP</span>
+        <span class="px-3 py-1 rounded-full bg-bg-tint text-text-primary text-[11px] font-bold border border-border-hairline">800 FILL POWER</span>
+        <span class="px-3 py-1 rounded-full bg-bg-tint text-text-primary text-[11px] font-bold border border-border-hairline">4K TURNTABLE</span>
+      </div>
+
+      <div>
+        <h1 class="text-2xl font-bold text-text-primary tracking-tight">Volumetric Down Puffer Jacket</h1>
+        <p class="text-lg font-bold text-accent-blue mt-1">₹4,999 <span class="text-xs font-normal text-text-muted">incl. taxes & COD</span></p>
+      </div>
+
+      <p class="text-xs text-text-muted leading-relaxed">
+        Ultralight water-repellent shell with articulated sleeves and magnetic draft collar. Engineered for spatial showroom immersion and extreme cold environments.
+      </p>
+
+      <!-- Colorway -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-text-muted">Colorway</span>
+          <span class="font-bold text-text-primary" id="pufferColorLabel">Obsidian Black</span>
+        </div>
+        <div class="flex items-center gap-3 py-1">
+          <button onclick="switchPufferColor('Obsidian Black', 'https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg', this)" class="puffer-color-swatch w-8 h-8 rounded-full bg-[#111111] ring-2 ring-accent-blue ring-offset-2 flex items-center justify-center transition-all cursor-pointer"><span class="w-2 h-2 rounded-full bg-white"></span></button>
+          <button onclick="switchPufferColor('Alpine Ghost White', 'https://lh3.googleusercontent.com/aida-public/AB6AXuAEooo2a61VWLRRVt2UHnntRP8_7OZIC-23blOuFrfPYgny7_tLnY8etH11Of7wbR05tk2SOWsw9YmqOOoT6C8n--FZ9lAiGIXzUAkGn9D0sAfSrBklaiI9bwerVmHYQeJoJ5jw58d8YkYW3K6PMj2SdHE3hojjtP9cGAprOcejwj4ASjOxHDdPM3jfBKj8C86SlO-FHDydNuTpXEhxLYiAhygmE2e3l3wPS6Dka7og6Gt10i5nSS6Ymg', this)" class="puffer-color-swatch w-8 h-8 rounded-full bg-white border border-border-hairline ring-1 ring-border-hairline flex items-center justify-center transition-all hover:ring-2 hover:ring-accent-blue cursor-pointer"></button>
+          <button onclick="switchPufferColor('Slate Blue Arctic', 'https://lh3.googleusercontent.com/aida-public/AB6AXuCTe2tqXJKIHTdOtdSFK7Zr1D7RfBYyQEAfknQCGZU07FuSByYTI8ii7vlfd5bc1KQzWHA8E-B624oZsqFAEQxMfH8ApQuw3RmPTjIfbi9TomUEVvZIE9lGQWWRYiRUmgV09AG00ACSyCMklIKtpTfs4C3WvreMZAvKSnn4yAlL3lnmof3hOdiWrsekHA6atlFH6ZK-CwZ7N7V9Z8xk85XPrnz6T0VQqQEaI2CqVdvAmqXDELuJUytjcg', this)" class="puffer-color-swatch w-8 h-8 rounded-full bg-slate-600 ring-1 ring-border-hairline flex items-center justify-center transition-all hover:ring-2 hover:ring-accent-blue cursor-pointer"></button>
+          <button onclick="switchPufferColor('Desert Sand', 'https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg', this)" class="puffer-color-swatch w-8 h-8 rounded-full bg-stone-300 ring-1 ring-border-hairline flex items-center justify-center transition-all hover:ring-2 hover:ring-accent-blue cursor-pointer"></button>
+        </div>
+      </div>
+
+      <!-- Size Selector -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-text-muted">Select size</span>
+          <button onclick="alert('Puffer Sizing: Fits true to size with room for layering.')" class="text-accent-blue cursor-pointer hover:underline">Size guide</button>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="selectPufferSize(this)" class="puffer-size-btn py-2 rounded-full border border-border-hairline text-xs font-semibold text-text-primary hover:border-primary transition-all text-center cursor-pointer">S</button>
+          <button onclick="selectPufferSize(this)" class="puffer-size-btn py-2 rounded-full bg-text-primary text-white text-xs font-semibold shadow-sm text-center cursor-pointer">M</button>
+          <button onclick="selectPufferSize(this)" class="puffer-size-btn py-2 rounded-full border border-border-hairline text-xs font-semibold text-text-primary hover:border-primary transition-all text-center cursor-pointer">L</button>
+          <button onclick="selectPufferSize(this)" class="puffer-size-btn py-2 rounded-full border border-border-hairline text-xs font-semibold text-text-primary hover:border-primary transition-all text-center cursor-pointer">XL</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-2 pt-2">
+        <button onclick="addPufferToBag()" class="w-full py-3 rounded-full bg-text-primary text-white font-bold text-xs shadow-xl hover:bg-accent-blue transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+          <span>Add to Bag — ₹4,999 Direct COD</span>
+        </button>
+        <button onclick="window.location.href='/3d-showroom?chamber=mirror-hall'" class="w-full py-3 rounded-full bg-white text-text-primary border border-border-hairline font-semibold text-xs hover:bg-bg-tint hover:border-accent-blue transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
+          <span>Try on in Mirror Hall</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  let activePufferImg = 'https://lh3.googleusercontent.com/aida-public/AB6AXuAU2je4IK_gmb67_nuQiPq_05v10I8YJu9ep-8L0XCN73tFfKsqACbnjb526m3_t-VYP0ToHZ4R1DzGoTeY5-NVUcikdQOVfmFw8K31rBF-shGTsOaeBrePrAOiNHRDxLOGB__0DYL2zOVMy32GQL6dUGi-GrEtA2y1fO1T7bpwBvWg11bjE5mlaT5KJnkOz_2DYeccd5NFedhLo-ghZSAWAuT9v4D5TuX5GwUy9UkXOAeerx1eIADRfg';
+
+  function switchPufferColor(name, imgUrl, btn) {
+    document.getElementById('pufferColorLabel').textContent = name;
+    activePufferImg = imgUrl;
+    const imgEl = document.getElementById('pufferImage');
+    if (imgEl) {
+      imgEl.style.backgroundImage = `url('${imgUrl}')`;
+    }
+    const swatches = document.querySelectorAll('.puffer-color-swatch');
+    swatches.forEach(s => {
+      s.className = 'puffer-color-swatch w-8 h-8 rounded-full ring-1 ring-border-hairline flex items-center justify-center transition-all hover:ring-2 hover:ring-accent-blue cursor-pointer';
+    });
+    if (btn) {
+      btn.className = 'puffer-color-swatch w-8 h-8 rounded-full ring-2 ring-accent-blue ring-offset-2 flex items-center justify-center transition-all cursor-pointer';
+    }
+  }
+
+  function selectPufferSize(btn) {
+    const btns = document.querySelectorAll('.puffer-size-btn');
+    btns.forEach(b => {
+      b.className = 'puffer-size-btn py-2 rounded-full border border-border-hairline text-xs font-semibold text-text-primary hover:border-primary transition-all text-center cursor-pointer';
+    });
+    btn.className = 'puffer-size-btn py-2 rounded-full bg-text-primary text-white text-xs font-semibold shadow-sm text-center cursor-pointer';
+  }
+
+  function addPufferToBag() {
+    if (typeof openSpatialCart === 'function') {
+      openSpatialCart('Volumetric Down Puffer Jacket', 4999, activePufferImg);
+    } else {
+      alert('Added Volumetric Down Puffer Jacket to Bag!');
+    }
+  }
+
+  // 360 Turntable Drag Orbit Simulation
+  document.addEventListener('DOMContentLoaded', () => {
+    const stage = document.getElementById('pufferLightboxStage');
+    const cage = document.getElementById('pufferOrbitCage');
+    if (!stage || !cage) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let currentDeg = 0;
+
+    stage.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - startX;
+      currentDeg += deltaX * 0.4;
+      cage.style.transform = `perspective(800px) rotateY(${currentDeg}deg) scale(1.05)`;
+      startX = e.clientX;
+    });
+
+    // Touch support for mobile
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const deltaX = e.touches[0].clientX - startX;
+      currentDeg += deltaX * 0.4;
+      cage.style.transform = `perspective(800px) rotateY(${currentDeg}deg) scale(1.05)`;
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+  });
+</script>

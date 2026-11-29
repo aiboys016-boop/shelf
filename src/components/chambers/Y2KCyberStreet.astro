@@ -1,0 +1,291 @@
+---
+// Y2KCyberStreet.astro - Chamber 07: Y2K Cyber Streetwear Capsule
+---
+
+<div class="relative w-full rounded-3xl overflow-hidden border border-border-hairline bg-studio-floor/30 shadow-xl">
+  <!-- Viewport Canvas Stage -->
+  <section class="relative w-full h-[680px] md:h-[760px] overflow-hidden select-none" id="y2kStage">
+    <!-- Studio 3D Canvas Background -->
+    <div 
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out" 
+      id="y2kViewportBg" 
+      style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6jKWZ1B9v0PZo9b0_UCWvfCvw5y6Ioj9ygBwUeLPfcZC_H4_dwis2kpVr0BE1_0bmTz82FkAEKmnE_J0LXTDiv1iWqGWBJ_skzjbhaXKhDi3r9OJY8IH3_Bwy3szwLiMxx3bMwnKdC1VRlLzoEcoVEgwQtTikhTHwXenszKxvVt0-SPTbeV0FcaDoJ7vut0h--JmvEF-QoaEpsPDZD5Em2YVGlZhnHR89c8WtjYWmw8YiJLk9MgQumA');"
+    >
+      <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/30 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-bg-tint/50 via-transparent to-bg-tint/50 pointer-events-none"></div>
+    </div>
+
+    <!-- Top HUD Telemetry -->
+    <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2">
+        <div class="luxe-card px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-2 text-xs font-semibold text-text-primary">
+          <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
+          <span>Chamber 07 · Y2K Cyber Street</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-border-hairline text-[11px] text-text-muted font-bold">
+          <span class="material-symbols-outlined text-[14px] text-accent-blue">view_in_ar</span>
+          <span>PBR Y2K-MESH 60FPS</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="rotateY2KStage()" class="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline text-xs font-bold text-text-primary hover:text-accent-blue transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <span class="material-symbols-outlined text-[15px]">rotate_right</span>
+          <span>Orbit 360°</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Spatial Hotspots Pinned on the Rack -->
+    <div class="absolute inset-0 pointer-events-none z-20">
+      <!-- Hotspot 1: Baggy Cross Denim -->
+      <div class="absolute top-[35%] left-[26%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectY2KItem(0)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-accent-blue hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Baggy Cross Denim · ₹3,899
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 2: Cherry Parachute Cargo -->
+      <div class="absolute top-[39%] left-[38%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectY2KItem(1)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-accent-blue hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Cherry Parachute Pants · ₹3,299
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 3: Pink Cargo & Cami Set -->
+      <div class="absolute top-[36%] left-[52%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectY2KItem(2)" class="w-8 h-8 rounded-full bg-accent-blue text-white shadow-lg flex items-center justify-center animate-pulse hover:scale-110 transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">star</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Pink Cargo & Cami Set · ₹3,499
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 4: Taurus Off-Shoulder Crop -->
+      <div class="absolute top-[37%] left-[64%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectY2KItem(3)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-accent-blue hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Taurus Crop Top · ₹2,199
+          </span>
+        </button>
+      </div>
+
+      <!-- Hotspot 5: Marl Grey Lounge Sweats -->
+      <div class="absolute top-[43%] left-[76%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+        <button onclick="selectY2KItem(4)" class="w-8 h-8 rounded-full bg-white text-text-primary shadow-lg border border-border-hairline flex items-center justify-center hover:scale-110 hover:bg-accent-blue hover:text-white transition-all cursor-pointer group">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap bg-text-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+            Marl Grey Sweats · ₹2,699
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Right Quick-Inspect Garment Drawer -->
+    <aside class="absolute top-18 right-4 md:right-8 z-30 w-[calc(100%-32px)] sm:w-[360px] luxe-card p-6 rounded-3xl shadow-2xl transition-all duration-300 bg-white/95" id="y2kDrawer">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+            <span class="text-[11px] font-bold text-text-muted" id="y2kSlotTag">Active Rack Slot 03</span>
+          </div>
+          <h3 class="text-base font-bold text-text-primary mt-0.5" id="y2kItemTitle">Pink Cargo & Cami Set</h3>
+        </div>
+        <button onclick="document.getElementById('y2kDrawer').classList.toggle('hidden')" class="w-7 h-7 rounded-full bg-studio-floor flex items-center justify-center text-text-muted hover:text-text-primary cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <!-- Macro Preview Card -->
+      <div class="relative w-full h-44 rounded-2xl overflow-hidden bg-studio-floor mb-3 group">
+        <img 
+          id="y2kPreviewImg"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYJilB96dvByVReE561xJGjelcfxCgYvos5l-dF1UU53MPYalgBxyI8WQcFjbjWfW2uIBeRh2y9ikgsP2g43d8hxmA54f2gJsytv1j5gekDzbLRJ6RLyyoRl4aGxZ4aVYmy9S2jCbrEF6KTFud8cKHYIdIVijOljRvI-f3Cryk88MaH5bXvEXghUAAio1jKJBZi-A6GYrFaGoFiyyNF6lqc2rQh61aTwaeo7BY4k0yG_z98PX3_rkbJA" 
+          alt="Pink Cargo & Cami Set" 
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-mono text-text-primary border border-border-hairline font-bold">
+          SKU: DRP-Y2K-03
+        </div>
+      </div>
+
+      <!-- Pricing & Metadata -->
+      <div class="flex items-baseline justify-between mb-3">
+        <div>
+          <div class="text-xl font-bold text-text-primary font-mono" id="y2kPrice">₹3,499</div>
+          <div class="text-[11px] text-text-muted">Wholesale Rate Inclusive</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] font-bold text-accent-blue">In Stock · 14 Left</div>
+          <div class="text-[10px] text-text-muted font-medium">420 GSM modal twill</div>
+        </div>
+      </div>
+
+      <!-- Color Swatches -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between text-xs mb-1.5 font-medium">
+          <span class="text-text-muted">Selected Finish</span>
+          <span class="text-text-primary font-bold" id="y2kColorLabel">Candy Pink</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setY2KColor('Candy Pink', '#F8BBD0')" class="w-6 h-6 rounded-full bg-[#F8BBD0] ring-2 ring-accent-blue ring-offset-2 transition-all cursor-pointer" title="Candy Pink"></button>
+          <button onclick="setY2KColor('Cherry Burgundy', '#880E4F')" class="w-6 h-6 rounded-full bg-[#880E4F] ring-1 ring-border-hairline ring-offset-1 hover:ring-accent-blue transition-all cursor-pointer" title="Cherry Burgundy"></button>
+          <button onclick="setY2KColor('Midnight Navy', '#1A237E')" class="w-6 h-6 rounded-full bg-[#1A237E] ring-1 ring-border-hairline ring-offset-1 hover:ring-accent-blue transition-all cursor-pointer" title="Midnight Navy"></button>
+          <button onclick="setY2KColor('Acid Wash Sky', '#90CAF9')" class="w-6 h-6 rounded-full bg-[#90CAF9] ring-1 ring-border-hairline ring-offset-1 hover:ring-accent-blue transition-all cursor-pointer" title="Acid Wash"></button>
+        </div>
+      </div>
+
+      <!-- Size Selection Chips -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-text-muted font-medium">Select Fit (Unisex)</span>
+          <span class="text-accent-blue text-[11px] font-bold">Size Guide</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button class="py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold hover:border-accent-blue transition-all cursor-pointer">XS</button>
+          <button class="py-1 rounded-lg bg-text-primary text-white text-center text-xs font-bold transition-all shadow-xs cursor-pointer">S</button>
+          <button class="py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold hover:border-accent-blue transition-all cursor-pointer">M</button>
+          <button class="py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold hover:border-accent-blue transition-all cursor-pointer">L</button>
+        </div>
+      </div>
+
+      <!-- CTA Actions -->
+      <div class="grid grid-cols-2 gap-2">
+        <button 
+          onclick="openSpatialCart(document.getElementById('y2kItemTitle').innerText, 3499, document.getElementById('y2kPreviewImg').src)" 
+          class="py-2.5 rounded-full bg-text-primary text-white text-xs font-bold hover:bg-accent-blue transition-all shadow-md cursor-pointer text-center"
+        >
+          Add to Bag
+        </button>
+        <a 
+          href="/3d-showroom?chamber=mirror" 
+          class="py-2.5 rounded-full bg-studio-floor text-text-primary text-xs font-bold hover:bg-white border border-border-hairline transition-all text-center"
+        >
+          Try On 3D
+        </a>
+      </div>
+    </aside>
+
+    <!-- Bottom Carousel Selector -->
+    <div class="absolute bottom-4 left-4 right-4 z-20 overflow-x-auto no-scrollbar flex items-center gap-3">
+      <button onclick="selectY2KItem(0)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[200px] bg-white/90 hover:border-accent-blue transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-accent-blue text-xs">01</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Baggy Cross Denim</div>
+          <div class="text-[11px] text-text-muted font-mono">₹3,899</div>
+        </div>
+      </button>
+      <button onclick="selectY2KItem(1)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[200px] bg-white/90 hover:border-accent-blue transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-accent-blue text-xs">02</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Cherry Parachute Cargo</div>
+          <div class="text-[11px] text-text-muted font-mono">₹3,299</div>
+        </div>
+      </button>
+      <button onclick="selectY2KItem(2)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[200px] bg-white/90 border-accent-blue transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-accent-blue/15 text-accent-blue flex items-center justify-center font-bold text-xs">03</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Pink Cargo & Cami Set</div>
+          <div class="text-[11px] text-accent-blue font-bold font-mono">₹3,499</div>
+        </div>
+      </button>
+      <button onclick="selectY2KItem(3)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[200px] bg-white/90 hover:border-accent-blue transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-accent-blue text-xs">04</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Taurus Crop Top</div>
+          <div class="text-[11px] text-text-muted font-mono">₹2,199</div>
+        </div>
+      </button>
+      <button onclick="selectY2KItem(4)" class="luxe-card p-3 rounded-2xl flex items-center gap-3 min-w-[200px] bg-white/90 hover:border-accent-blue transition-all cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-studio-floor flex items-center justify-center font-bold text-accent-blue text-xs">05</div>
+        <div class="text-left">
+          <div class="text-xs font-bold text-text-primary line-clamp-1">Marl Grey Sweats</div>
+          <div class="text-[11px] text-text-muted font-mono">₹2,699</div>
+        </div>
+      </button>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  const Y2K_ITEMS = [
+    { 
+      title: "Baggy Cross Denim", 
+      price: "₹3,899", 
+      priceNum: 3899, 
+      slot: "Slot 01", 
+      sku: "DRP-Y2K-01", 
+      color: "Light Acid Bleach", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBssBVXBHBTKrh2fjTzNhq-7Wo5fblBh1rzCA7EghuIOR7cQSNBQczhB6MMrwn3ZziSEpyuf3wHdsUJkzdWJWNmuf5Bu9MHGoVredAsnWVW6zNuEzKGti4BxwlQ99Zf4qr9z3q9_gNrVJUi746K0-0izo4Qg_9RITWZpojIvqjmYi0SJsPv1do9cPH2v4oiq6IeQpwdsoEdk0RDwYDiMMjBWSCtllFqaYz9qN_vAhAQYMG6igav4B3k-w" 
+    },
+    { 
+      title: "Cherry Parachute Cargo", 
+      price: "₹3,299", 
+      priceNum: 3299, 
+      slot: "Slot 02", 
+      sku: "DRP-Y2K-02", 
+      color: "Cherry Wine", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCXqqqSQkhH5l-vIdaV_-Z56TNT_VPcm_mkN5Pf1SR2G1EoCkC0bFBj5BUYiOLmRv30wwl6gzkOEA0Q_vB7BJRyCSnKDFcQh-aYjXIInQRosyIUQl3kaZOyJqSPX2c7RnB0wjIxxABJ34Y7KHfQvBtDhOM0AuY9qSdA_JZQlyYzTu5tegPJzP2Qju2OAhjUmBP_NXNbvsvmsJuVBx19-lDGsyUVse4Oav7-9Etcgp1ZgPhfBt7RJ0m8_w" 
+    },
+    { 
+      title: "Pink Cargo & Cami Set", 
+      price: "₹3,499", 
+      priceNum: 3499, 
+      slot: "Slot 03", 
+      sku: "DRP-Y2K-03", 
+      color: "Candy Pink", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBYJilB96dvByVReE561xJGjelcfxCgYvos5l-dF1UU53MPYalgBxyI8WQcFjbjWfW2uIBeRh2y9ikgsP2g43d8hxmA54f2gJsytv1j5gekDzbLRJ6RLyyoRl4aGxZ4aVYmy9S2jCbrEF6KTFud8cKHYIdIVijOljRvI-f3Cryk88MaH5bXvEXghUAAio1jKJBZi-A6GYrFaGoFiyyNF6lqc2rQh61aTwaeo7BY4k0yG_z98PX3_rkbJA" 
+    },
+    { 
+      title: "Taurus Off-Shoulder Crop", 
+      price: "₹2,199", 
+      priceNum: 2199, 
+      slot: "Slot 04", 
+      sku: "DRP-Y2K-04", 
+      color: "Bone White Rib", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB0bA7YuPiacyMaBjShO1y9mLp8qI1UmmwIwW8JOd8VeCes5rRY1jfJhATvlCDb4sPiFj7iEYqIfncMKHcfwr-Fe0MtSdOe3bY3ad1OQRdopwQ_AEc3jROa8gdIYQouQGsjIxuIedx5jsu-UnJqeJK8UT4ZeNLtuv5I5Qgojn-WAYklquACurLEYAWx7boBpIaFRGfjX9Arh7jQ4mPAd4rrqsz6DF9cBXQ2_VuNBohmvXoU1duNbSvY7Q" 
+    },
+    { 
+      title: "Marl Grey Lounge Sweats", 
+      price: "₹2,699", 
+      priceNum: 2699, 
+      slot: "Slot 05", 
+      sku: "DRP-Y2K-05", 
+      color: "Heather Marl Grey", 
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCDqtlwpsMFSWBoOU-40dOBm9gN8lbwLL5s-ltflL1cz06hmDIjkFM_7rH_KJCjqpG-FICDoOQHzbDIVcZ0iErHeDRAhBhvtKES4JhtSW4Gt6rS4DDnoCxDQQtyCdzhKINnr8rIhST4ktQJyj9D0H78yqY2BfZRFzIa6H44zerWg5MXgKf-iNTDfa2e4I_dXh37dkIuSk_uvwqFOBZGGW7CyYMVw7kcVcclaG3ZA-iiY_ezjwmKY51PFQ" 
+    }
+  ];
+
+  let currentY2KRot = 0;
+  function rotateY2KStage() {
+    currentY2KRot = (currentY2KRot + 45) % 360;
+    const bg = document.getElementById('y2kViewportBg');
+    if (bg) {
+      bg.style.transform = `scale(1.05) rotate(${currentY2KRot / 15}deg)`;
+    }
+  }
+
+  function selectY2KItem(idx) {
+    const item = Y2K_ITEMS[idx];
+    if (!item) return;
+    document.getElementById('y2kItemTitle').innerText = item.title;
+    document.getElementById('y2kPrice').innerText = item.price;
+    document.getElementById('y2kSlotTag').innerText = `Active Rack ${item.slot}`;
+    document.getElementById('y2kColorLabel').innerText = item.color;
+    document.getElementById('y2kPreviewImg').src = item.img;
+    const drawer = document.getElementById('y2kDrawer');
+    if (drawer) drawer.classList.remove('hidden');
+  }
+
+  function setY2KColor(name, hex) {
+    document.getElementById('y2kColorLabel').innerText = name;
+  }
+</script>

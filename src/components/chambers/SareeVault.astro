@@ -1,0 +1,236 @@
+---
+// SareeVault.astro - Haute Couture Saree Vault (Architectural 3D Draping)
+---
+
+<div class="relative w-full min-h-[85vh] overflow-hidden select-none flex flex-col justify-between rounded-3xl bg-studio-floor/40 border border-border-hairline shadow-2xl">
+  <!-- Viewport Background Canvas -->
+  <div class="absolute inset-0 z-0">
+    <img 
+      id="sareeStageCanvas"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFpbUe7jafTVMYwuuygmCEZVBEF42e4438L5jAS3MCb-75-IVLq16wR9s7C-9M5RUw-D5hHp6QfKUMroGlASYlxycirLwM5vlIY0kZZBFrEeTn2d1Lfx1kyBrFGRb4EvbsDxs_yl1_Iwnnsmo7nR_CGBMznCetjlKNCQ6KrFnctd0S3WiEsXfegCyrxLKm4DlZt1mzvEWfs_1gA71i1iYFPdm9J1-2ueGhQDEvKti2cappjSKFKWr_Ng"
+      alt="Architectural suspended circular halo rail displaying couture draped sarees"
+      class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/40 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-primary/10 pointer-events-none"></div>
+  </div>
+
+  <!-- Top Spatial HUD & Filters -->
+  <div class="relative z-20 w-full px-6 pt-5 flex flex-col gap-3 pointer-events-none">
+    <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
+      <!-- Status Indicator Pill -->
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-xs font-semibold text-text-primary tracking-wide">SPATIAL ENGINE 60FPS · COUTURE DRAPE v3.2</span>
+        </div>
+        <div class="hidden sm:flex items-center px-4 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline">
+          <span class="text-xs text-text-muted">CHAMBER 01 / HAUTE SAREE VAULT</span>
+        </div>
+      </div>
+
+      <!-- Live Ambience Pill -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button id="sareeAudioBtn" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-sm border border-border-hairline text-text-primary hover:text-accent-blue transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-[16px] text-accent-blue">graphic_eq</span>
+          <span class="text-xs font-medium">Binaural Temple Resonance</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spatial Hotspot Overlays (Interactive anchors on the architectural 3D rail) -->
+  <div class="absolute inset-0 z-10 pointer-events-none">
+    <!-- Hotspot 1: Champagne Gold -->
+    <div class="absolute top-[37%] left-[18%] md:left-[21%] pointer-events-auto group">
+      <div class="relative flex items-center">
+        <button onclick="selectSareeHotspot(0)" aria-label="inspect champagne gold saree" class="hotspot-pin w-9 h-9 rounded-full bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-accent-blue group-hover:text-white transition-all cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-glow-pedestal group-hover:bg-white"></span>
+        </button>
+        <div class="absolute left-12 whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center gap-2 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+          <span class="w-2 h-2 rounded-full bg-[#E6D3B3]"></span>
+          <span class="text-xs font-semibold text-text-primary">Champagne Crystal Mermaid · ₹18,499</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotspot 2: Dusty Mauve-Lilac -->
+    <div class="absolute top-[34%] left-[38%] md:left-[41%] pointer-events-auto group">
+      <div class="relative flex items-center">
+        <button onclick="selectSareeHotspot(1)" aria-label="inspect dusty mauve saree" class="hotspot-pin w-9 h-9 rounded-full bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-accent-blue group-hover:text-white transition-all cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-accent-blue group-hover:bg-white"></span>
+        </button>
+        <div class="absolute left-12 whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center gap-2 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+          <span class="w-2 h-2 rounded-full bg-[#BFA4B5]"></span>
+          <span class="text-xs font-semibold text-text-primary">Dusty Mauve Pearl Draped · ₹16,999</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotspot 3: Midnight Noir Fringe -->
+    <div class="absolute top-[39%] left-[58%] md:left-[61%] pointer-events-auto group">
+      <div class="relative flex items-center">
+        <button onclick="selectSareeHotspot(2)" aria-label="inspect midnight noir saree" class="hotspot-pin w-9 h-9 rounded-full bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-accent-blue group-hover:text-white transition-all cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-primary group-hover:bg-white"></span>
+        </button>
+        <div class="absolute left-12 whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center gap-2 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+          <span class="w-2 h-2 rounded-full bg-[#18181A]"></span>
+          <span class="text-xs font-semibold text-text-primary">Midnight Noir Fringe Pallu · ₹15,499</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotspot 4: Glacier Ice-Blue -->
+    <div class="absolute top-[35%] left-[78%] md:left-[79%] pointer-events-auto group">
+      <div class="relative flex items-center">
+        <button onclick="selectSareeHotspot(3)" aria-label="inspect glacier ice-blue saree" class="hotspot-pin w-9 h-9 rounded-full bg-white/95 backdrop-blur-md shadow-lg flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-accent-blue group-hover:text-white transition-all cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-cyan-400 group-hover:bg-white"></span>
+        </button>
+        <div class="absolute right-12 md:left-12 md:right-auto whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md flex items-center gap-2 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+          <span class="w-2 h-2 rounded-full bg-[#A8C8E8]"></span>
+          <span class="text-xs font-semibold text-text-primary">Glacier Ice-Blue Pre-Stitched · ₹17,299</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Inspection Sheet (Side Dossier Drawer) -->
+  <aside id="sareeInspectionSheet" class="absolute right-6 top-20 z-30 w-full max-w-[360px] bg-white/95 backdrop-blur-xl rounded-[28px] p-6 shadow-2xl border border-border-hairline flex flex-col gap-4 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3 pb-2 border-b border-border-hairline/60">
+      <div>
+        <span class="text-[11px] font-bold text-accent-blue tracking-wider uppercase">Bespoke Drape Dossier</span>
+        <h2 id="sareeTitle" class="text-lg font-bold text-text-primary tracking-tight mt-0.5 leading-snug">
+          Champagne Crystal Mermaid Draped Saree
+        </h2>
+        <p id="sareeFabric" class="text-xs text-text-muted mt-0.5">
+          Couture Gala Edition · 480 GSM Imported Shimmer Georgette
+        </p>
+      </div>
+      <button onclick="toggleSareeDrawer()" aria-label="close inspection drawer" class="w-7 h-7 rounded-full bg-surface-dim flex items-center justify-center text-text-primary hover:bg-text-primary hover:text-white transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+    </div>
+
+    <!-- Price Pill -->
+    <div class="flex items-baseline justify-between py-2 px-4 rounded-2xl bg-studio-floor/60">
+      <div class="flex flex-col">
+        <span id="sareePrice" class="text-xl font-bold text-text-primary">₹18,499</span>
+        <span class="text-[10px] text-text-muted">Taxes & couture finishing inclusive</span>
+      </div>
+      <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>6 Bespoke pieces left</span>
+      </div>
+    </div>
+
+    <!-- Finish Swatches -->
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-text-muted">Selected finish colorway</span>
+        <span class="font-semibold text-text-primary" id="sareeColorLabel">Champagne Gold</span>
+      </div>
+      <div class="flex items-center gap-3 pt-1">
+        <button onclick="switchSareeColor(0, 'Champagne Gold', '#E6D3B3', 18499)" class="saree-swatch w-7 h-7 rounded-full ring-2 ring-accent-blue transition-transform hover:scale-110" style="background-color: #E6D3B3;"></button>
+        <button onclick="switchSareeColor(1, 'Dusty Mauve', '#BFA4B5', 16999)" class="saree-swatch w-7 h-7 rounded-full ring-1 ring-border-hairline transition-transform hover:scale-110" style="background-color: #BFA4B5;"></button>
+        <button onclick="switchSareeColor(2, 'Midnight Noir', '#18181A', 15499)" class="saree-swatch w-7 h-7 rounded-full ring-1 ring-border-hairline transition-transform hover:scale-110" style="background-color: #18181A;"></button>
+        <button onclick="switchSareeColor(3, 'Glacier Ice-Blue', '#A8C8E8', 17299)" class="saree-swatch w-7 h-7 rounded-full ring-1 ring-border-hairline transition-transform hover:scale-110" style="background-color: #A8C8E8;"></button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col gap-2 pt-2">
+      <button onclick="window.location.href='/3d-showroom?chamber=mirror-hall'" class="w-full py-3 px-4 rounded-full bg-text-primary hover:bg-accent-blue text-white font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+        <span>Try on Mannequin in Mirror Hall</span>
+        <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+      </button>
+      <button onclick="openSpatialCart('Champagne Crystal Mermaid Saree', 18499, 'https://lh3.googleusercontent.com/aida-public/AB6AXuDx_WdUmuF9Xiu8lc6PKpBy9LYMsieUlTYS5nBMrULS780wKNFyRNYp2GVWzyf42oZoVYpxRdTXvceDVFMSljad27IUPpBizvvNZW534A3Q8NU9bLfbAx2RckNfXdyjw2KOe9t9p0sfbSRvnq2JsEe_Y2JL5-lQztczao695NZJsV1AF8_CyuZI5c522Ny2t4hCQEgDmTjkozB0RGCgubctNbOkGVVqLk9yAVffi2oWkOxQJ5gqOiM46k0hpbvhwUeKZ54')" class="w-full py-3 px-4 rounded-full bg-white hover:bg-studio-floor text-text-primary border border-border-hairline font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+        <span>Add to Bag — Direct COD</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Bottom Carousel Cards -->
+  <div class="relative z-20 w-full px-6 pb-6 pointer-events-none">
+    <div class="max-w-7xl mx-auto flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs text-text-muted font-semibold px-1">
+        <span>Curated Circular Rail Archive</span>
+        <span>4 Haute Couture Expressions</span>
+      </div>
+      <div class="flex items-center gap-3 overflow-x-auto pb-1 pointer-events-auto scrollbar-none">
+        <div onclick="selectSareeHotspot(0)" class="min-w-[210px] bg-white rounded-2xl p-3 shadow-md border border-border-hairline flex flex-col gap-2 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E6D3B3]"></span> Champagne</span>
+            <span class="font-bold text-text-primary">₹18,499</span>
+          </div>
+          <p class="text-xs text-text-muted font-medium truncate">Crystal Mermaid Saree</p>
+        </div>
+
+        <div onclick="selectSareeHotspot(1)" class="min-w-[210px] bg-white rounded-2xl p-3 shadow-md border border-border-hairline flex flex-col gap-2 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#BFA4B5]"></span> Mauve</span>
+            <span class="font-bold text-text-primary">₹16,999</span>
+          </div>
+          <p class="text-xs text-text-muted font-medium truncate">Pearl Draped Saree</p>
+        </div>
+
+        <div onclick="selectSareeHotspot(2)" class="min-w-[210px] bg-white rounded-2xl p-3 shadow-md border border-border-hairline flex flex-col gap-2 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#18181A]"></span> Noir</span>
+            <span class="font-bold text-text-primary">₹15,499</span>
+          </div>
+          <p class="text-xs text-text-muted font-medium truncate">Fringe Pallu Saree</p>
+        </div>
+
+        <div onclick="selectSareeHotspot(3)" class="min-w-[210px] bg-white rounded-2xl p-3 shadow-md border border-border-hairline flex flex-col gap-2 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#A8C8E8]"></span> Glacier</span>
+            <span class="font-bold text-text-primary">₹17,299</span>
+          </div>
+          <p class="text-xs text-text-muted font-medium truncate">Pre-Stitched Saree</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const sareeData = [
+    { title: 'Champagne Crystal Mermaid Draped Saree', price: '₹18,499', color: 'Champagne Gold', fabric: 'Couture Gala Edition · 480 GSM Shimmer Georgette' },
+    { title: 'Dusty Mauve Pearl Draped Saree', price: '₹16,999', color: 'Dusty Mauve', fabric: 'Artisanal Pearl Beads · 420 GSM Flowing Crepe' },
+    { title: 'Midnight Noir Fringe Pallu Saree', price: '₹15,499', color: 'Midnight Noir', fabric: 'Crystallized Fringe · Velvet Georgette Weave' },
+    { title: 'Glacier Ice-Blue Pre-Stitched Saree', price: '₹17,299', color: 'Glacier Ice-Blue', fabric: 'Micro-Pleated Metallic Lurex Blend' }
+  ];
+
+  function selectSareeHotspot(idx) {
+    const item = sareeData[idx];
+    if (!item) return;
+    document.getElementById('sareeTitle').textContent = item.title;
+    document.getElementById('sareePrice').textContent = item.price;
+    document.getElementById('sareeColorLabel').textContent = item.color;
+    document.getElementById('sareeFabric').textContent = item.fabric;
+    const sheet = document.getElementById('sareeInspectionSheet');
+    if (sheet.classList.contains('hidden')) sheet.classList.remove('hidden');
+  }
+
+  function switchSareeColor(idx, name, hex, price) {
+    selectSareeHotspot(idx);
+    const swatches = document.querySelectorAll('.saree-swatch');
+    swatches.forEach((s, i) => {
+      if (i === idx) {
+        s.className = 'saree-swatch w-7 h-7 rounded-full ring-2 ring-accent-blue transition-transform hover:scale-110';
+      } else {
+        s.className = 'saree-swatch w-7 h-7 rounded-full ring-1 ring-border-hairline transition-transform hover:scale-110';
+      }
+    });
+  }
+
+  function toggleSareeDrawer() {
+    const sheet = document.getElementById('sareeInspectionSheet');
+    sheet.classList.toggle('hidden');
+  }
+</script>

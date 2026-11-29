@@ -1,0 +1,475 @@
+---
+// MirrorHallTryOn.astro - Chamber 06: Spatial 3D Mirror Hall Virtual Try-On Chamber
+// Reverse re-engineered from reference_3d_showroom/mirror_hall_3d_virtual_try_on_chamber
+---
+
+<div class="relative w-full min-h-[90vh] overflow-hidden select-none flex flex-col justify-between rounded-3xl bg-studio-floor/40 border border-border-hairline shadow-2xl">
+  <!-- Scenic Backdrop Render: Warm blush peach architectural cyclorama studio -->
+  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <img 
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2HGxDCSYBD5TBi-FG-RK8-mc-4vH9Oa-FRKQ_1KxEbU1kGZhXPnrTaGJjbVjhbjPQg69AKaCf2__VoAgHFoEjxvHk7MhfjM_oBvW-vSfYmhlxlkUFqub1Qb-MOBfKakeZkSxZ5bDB5L18Q-1Gh8QhxCTHfU5gdF_Lf5-_QzxhdxXVmVJf9OaczI6MaGCnb_RtH1Xs12ed-fyxgKvFktra200zAOXcJNPClUGMWS1dwETp0q0irlHMyA" 
+      alt="Cinematic 8k Octane 3D render of a luxury architectural studio interior in soft warm blush-peach"
+      class="w-full h-full object-cover object-center filter saturate-[1.04] brightness-[0.98] transition-transform duration-1000 scale-[1.01]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-stone-900/10 via-transparent to-stone-900/20"></div>
+  </div>
+
+  <!-- Top Navigation & Stage HUD -->
+  <div class="relative z-20 w-full px-6 pt-5 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-border-hairline">
+        <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
+        <span class="text-xs font-bold text-text-primary tracking-wide">CHAMBER 06 / DUAL ASPECT REFLECTION</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-md shadow-sm border border-border-hairline">
+        <span class="w-2 h-2 rounded-full bg-glow-pedestal"></span>
+        <span class="text-xs text-text-muted font-medium">180° Rear Drape Sync Active</span>
+      </div>
+    </div>
+
+    <!-- View Angle Switcher Tabs -->
+    <div class="flex items-center p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm pointer-events-auto" id="mirror-view-tabs">
+      <button onclick="switchMirrorAngle('front', this)" class="mirror-tab-btn px-3 py-1 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer">Front 0°</button>
+      <button onclick="switchMirrorAngle('side', this)" class="mirror-tab-btn px-3 py-1 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer">Side 45°</button>
+      <button onclick="switchMirrorAngle('back', this)" class="mirror-tab-btn px-3 py-1 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer">Back 180°</button>
+    </div>
+  </div>
+
+  <!-- Main Viewport Grid (12 cols) -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start my-auto">
+    
+    <!-- Left Stage: 3D Architectural Mirror Viewport (7 Cols) -->
+    <div class="lg:col-span-7 flex flex-col items-center relative rounded-3xl overflow-hidden bg-white/50 backdrop-blur-xl p-4 sm:p-6 shadow-xl border border-white/60">
+      
+      <!-- Top Stage Calipers -->
+      <div class="w-full flex items-center justify-between z-20 mb-3">
+        <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md shadow-xs border border-border-hairline">
+          <span class="w-2 h-2 rounded-full bg-accent-blue animate-ping"></span>
+          <span class="text-[11px] font-bold text-accent-blue tracking-wide uppercase">Native WebGL Raytraced 4K</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md shadow-xs border border-border-hairline">
+          <span class="material-symbols-outlined text-[15px] text-text-muted">camera</span>
+          <span class="text-[11px] font-mono text-text-muted">85mm · f/2.4 Aperture</span>
+        </div>
+      </div>
+
+      <!-- Main Photographic 3D Canvas Showcase with Drag Rotation -->
+      <div 
+        id="mirror-chamber-stage"
+        class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden flex items-center justify-center select-none group cursor-grab active:cursor-grabbing border border-border-hairline/60 bg-studio-floor/40 shadow-inner"
+      >
+        <!-- Active Garment Render in Mirror Arch -->
+        <img 
+          id="stage-visual"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4rEXJwAcIYoPnEQvIfSvvKbGWIUMM2Gq4m8NZpWvefJqdFQUABr-u0J7DxK-4jld7iYwmm3OsLOcrZHtPfJ7UZDDkqGrUASrZQmzcF9LuAKsono8T7OuYVaEmqfNb6-LztXz9-WmwpJgwcVP2YcJWZZImVPDDuRv2qQmyUr3c-k3-jqcufbaloUyNr71xHfJfAcVM3d0P7twI46wcZ5P0d61E38wRZuPN9e_WOiQfpjKigYn6v20VRw" 
+          alt="Virtual Try-On Mirror Chamber showing dual aspect front and rear reflection"
+          class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        />
+
+        <!-- Ambient Warm Floor Glow Under Podium -->
+        <div class="absolute bottom-4 sm:bottom-8 w-48 sm:w-72 h-8 sm:h-12 bg-glow-pedestal/35 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- Dual Surface Reflection Vector Badge (Arch Pin) -->
+        <div class="absolute top-4 right-4 pointer-events-none hidden md:flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm border border-border-hairline">
+          <span class="material-symbols-outlined text-[16px] text-accent-blue animate-spin">cached</span>
+          <span class="text-xs font-semibold text-text-primary">Dual Optical Parity Sync</span>
+        </div>
+
+        <!-- Interactive Drag Rotation Guidance Pill -->
+        <div class="absolute bottom-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md border border-border-hairline pointer-events-none">
+          <span class="material-symbols-outlined text-[16px] text-accent-blue">sync</span>
+          <span class="text-xs font-semibold text-text-primary">Drag horizontally to rotate mannequin (reflection syncs in real-time)</span>
+        </div>
+      </div>
+
+      <!-- Quick Stage Specs Footer -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-border-hairline/60 text-text-muted text-xs">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-1.5 font-medium text-text-primary">
+            <span class="material-symbols-outlined text-[16px] text-accent-blue">view_in_ar</span>
+            <span>Volumetric drape match</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">balance</span>
+            <span id="loft-spec">True-to-weight loft 700 FP</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 font-mono text-[11px]">
+          <span>Optic ray-traced:</span>
+          <span class="text-accent-blue font-bold">Native WebGL 2.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Floating Control Deck & Garment Customizer (5 Cols) -->
+    <div class="lg:col-span-5 flex flex-col gap-4">
+      
+      <!-- Primary Customization Panel -->
+      <div class="w-full bg-white/95 backdrop-blur-xl rounded-[28px] p-6 shadow-xl border border-border-hairline flex flex-col gap-5">
+        
+        <!-- Header & Catalog Cycling Row -->
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-border-hairline/60">
+          <button onclick="cycleGarment(-1)" class="w-10 h-10 rounded-full flex items-center justify-center bg-studio-floor hover:bg-accent-blue hover:text-white transition-all cursor-pointer shadow-xs" title="Previous garment">
+            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+          </button>
+          
+          <div class="flex-1 text-center">
+            <span class="text-[11px] font-bold text-accent-blue tracking-wider uppercase block">Selected Garment Look</span>
+            <h2 id="garment-title" class="text-lg md:text-xl font-bold text-text-primary tracking-tight mt-0.5">Volumetric Down Puffer</h2>
+            <div class="flex items-center justify-center gap-2 mt-0.5">
+              <span id="garment-price" class="text-base font-bold text-accent-blue">₹4,999</span>
+              <span class="text-[11px] text-text-muted">Tax & duty inclusive</span>
+            </div>
+          </div>
+
+          <button onclick="cycleGarment(1)" class="w-10 h-10 rounded-full flex items-center justify-center bg-studio-floor hover:bg-accent-blue hover:text-white transition-all cursor-pointer shadow-xs" title="Next garment">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Customizer Modules: Silhouette Proportion & Colorway -->
+        <div class="flex flex-col gap-4">
+          
+          <!-- Proportion Selectors -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-text-primary">Silhouette proportion</span>
+              <span class="text-[11px] text-accent-blue font-medium" id="silhouette-label">Relaxed drape profile</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2" id="silhouette-group">
+              <button onclick="selectSilhouette(this, 'Slim architectural profile')" class="sil-btn py-2 px-3 rounded-full text-center text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer">Slim</button>
+              <button onclick="selectSilhouette(this, 'Relaxed drape profile')" class="sil-btn py-2 px-3 rounded-full text-center text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer">Regular</button>
+              <button onclick="selectSilhouette(this, 'Oversized boxy drape')" class="sil-btn py-2 px-3 rounded-full text-center text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer">Broad</button>
+            </div>
+          </div>
+
+          <!-- Color Swatch Palette -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-text-primary">Palette essence</span>
+              <span class="text-[11px] text-text-muted" id="selected-color-label">Blush Peach (Stage Matched)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="selectColor(this, 'Blush Peach (Stage Matched)', '#E5B5A5')" class="swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-2 ring-accent-blue transition-all cursor-pointer" title="Blush Peach">
+                <span class="w-6 h-6 rounded-full bg-[#E5B5A5] block"></span>
+              </button>
+              <button onclick="selectColor(this, 'Obsidian Black', '#111111')" class="swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-1 ring-border-hairline transition-all hover:scale-110 cursor-pointer" title="Obsidian Black">
+                <span class="w-6 h-6 rounded-full bg-[#111111] block"></span>
+              </button>
+              <button onclick="selectColor(this, 'Snow White', '#FFFFFF')" class="swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-1 ring-border-hairline transition-all hover:scale-110 cursor-pointer" title="Snow White">
+                <span class="w-6 h-6 rounded-full bg-white block shadow-inner border border-border-hairline"></span>
+              </button>
+              <button onclick="selectColor(this, 'Electric Blue', '#2F6BFF')" class="swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-1 ring-border-hairline transition-all hover:scale-110 cursor-pointer" title="Electric Blue">
+                <span class="w-6 h-6 rounded-full bg-[#2F6BFF] block"></span>
+              </button>
+              <button onclick="selectColor(this, 'Sunset Orange', '#FF7043')" class="swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-1 ring-border-hairline transition-all hover:scale-110 cursor-pointer" title="Sunset Orange">
+                <span class="w-6 h-6 rounded-full bg-[#FF7043] block"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scale & Dimension Size Chips -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-text-primary">Scale & dimension</span>
+              <button onclick="alert('Digital Fit Calibration: 99.2% accuracy against Indian volumetric standard sizes.')" class="text-[11px] text-text-muted underline hover:text-accent-blue cursor-pointer">Digital fit guide</button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="selectSize(this)" class="size-btn py-2 rounded-full text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer">S</button>
+              <button onclick="selectSize(this)" class="size-btn py-2 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer">M</button>
+              <button onclick="selectSize(this)" class="size-btn py-2 rounded-full text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer">L</button>
+              <button onclick="selectSize(this)" class="size-btn py-2 rounded-full text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer">XL</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Cluster -->
+        <div class="flex flex-col gap-2.5 pt-2">
+          <button id="add-to-bag-btn" onclick="addCurrentGarmentToBag()" class="w-full py-3.5 px-6 rounded-full bg-text-primary hover:bg-accent-blue text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer active:scale-[0.99]">
+            <span class="material-symbols-outlined text-[18px]">local_mall</span>
+            <span id="bag-btn-text">Add to bag — ₹4,999 Direct COD</span>
+          </button>
+          
+          <div class="flex items-center gap-2">
+            <button onclick="window.location.href='/3d-showroom?chamber=hoodie'" class="flex-1 py-2.5 px-4 rounded-full bg-studio-floor text-text-primary font-medium text-xs flex items-center justify-center gap-1.5 hover:bg-studio-floor/80 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">view_comfy</span>
+              <span>All Racks</span>
+            </button>
+            <button onclick="saveTryOnSnap()" class="flex-1 py-2.5 px-4 rounded-full bg-studio-floor text-text-primary font-medium text-xs flex items-center justify-center gap-1.5 hover:bg-studio-floor/80 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+              <span>Save Snap</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tailored Fitting Guarantee Stamp -->
+        <div class="p-3.5 rounded-2xl bg-studio-floor/60 flex items-center gap-3 border border-border-hairline">
+          <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent-blue shadow-xs">
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-text-primary truncate">Virtual drape fidelity verified</p>
+            <p class="text-[11px] text-text-muted truncate">99.2% sizing accuracy with spatial body scan</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Micro-Showcase Bento Card -->
+      <div class="w-full bg-white/90 backdrop-blur-md rounded-[24px] p-4 shadow-sm border border-border-hairline flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-studio-floor overflow-hidden flex-shrink-0 border border-border-hairline">
+            <img 
+              id="micro-swatch-img"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-RohkoEC4xNbDU4BY3PG2Sc0msOrUv-_KMGCe__eyhqwtd2S_4SjNaD8yihOmzYaqZje2pw-wxUAl0rxZFo8wY2h3kXpw7HoQ9-0lP1zBtmbA0t0SgtlxcpD85mUnVhcJyiqcTCC-1AxHFWMTw2jNIqlA4VqkXprujYcV6a_c6oD0rfHjcg4iLgN23AW_kcsI0a6KaBhMYKIYJ9kdgj3V2vPDXdK1FLLYJH6ch8MOKTUxLwyFiqr-Lg" 
+              alt="Macro weave detail"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <span id="micro-swatch-title" class="text-xs font-bold text-text-primary block">Micro-ripstop nylon</span>
+            <span id="micro-swatch-desc" class="text-[11px] text-text-muted">Water-repellent • Recycled down fill</span>
+          </div>
+        </div>
+        <div class="text-right flex flex-col items-end">
+          <span class="text-[11px] font-bold text-accent-blue">Batch 04</span>
+          <span class="text-[10px] text-text-muted">Limited run of 120</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const MIRROR_LOOKS = [
+    {
+      id: 'look-puffer',
+      title: 'Volumetric Down Puffer',
+      price: 4999,
+      formattedPrice: '₹4,999',
+      loftSpec: 'True-to-weight loft 700 FP',
+      imgFront: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB4rEXJwAcIYoPnEQvIfSvvKbGWIUMM2Gq4m8NZpWvefJqdFQUABr-u0J7DxK-4jld7iYwmm3OsLOcrZHtPfJ7UZDDkqGrUASrZQmzcF9LuAKsono8T7OuYVaEmqfNb6-LztXz9-WmwpJgwcVP2YcJWZZImVPDDuRv2qQmyUr3c-k3-jqcufbaloUyNr71xHfJfAcVM3d0P7twI46wcZ5P0d61E38wRZuPN9e_WOiQfpjKigYn6v20VRw',
+      swatchImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC-RohkoEC4xNbDU4BY3PG2Sc0msOrUv-_KMGCe__eyhqwtd2S_4SjNaD8yihOmzYaqZje2pw-wxUAl0rxZFo8wY2h3kXpw7HoQ9-0lP1zBtmbA0t0SgtlxcpD85mUnVhcJyiqcTCC-1AxHFWMTw2jNIqlA4VqkXprujYcV6a_c6oD0rfHjcg4iLgN23AW_kcsI0a6KaBhMYKIYJ9kdgj3V2vPDXdK1FLLYJH6ch8MOKTUxLwyFiqr-Lg',
+      swatchTitle: 'Micro-ripstop nylon',
+      swatchDesc: 'Water-repellent • 800 Fill Goose Down'
+    },
+    {
+      id: 'look-saree',
+      title: 'Haute Couture Mermaid Saree',
+      price: 18499,
+      formattedPrice: '₹18,499',
+      loftSpec: '48 micro-knife pleats / memory silk',
+      imgFront: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBLD-BDSskV_K-yGHziiDvfFxsBBbkcryoEDoy9wb33rkZki-hr_FNT-w8s6kVMbT2U4l-qKn1BJLqB0XIeidwtCanY3XkBR6tUwpCM_Q3uXydY1hFKgmHxKPG4m5gDJC-fjOqCf7ioSfLLDit5UNjTbj60mBw9UBskKQZDoyqQoo6sn1nPJxwVwqnQyRwghA82I9EIwQUYPblxqkYQk4cw-k6iGmTjZWN5p_LrFqTsnTsSInqqUXXkNg',
+      swatchImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDx_WdUmuF9Xiu8lc6PKpBy9LYMsieUlTYS5nBMrULS780wKNFyRNYp2GVWzyf42oZoVYpxRdTXvceDVFMSljad27IUPpBizvvNZW534A3Q8NU9bLfbAx2RckNfXdyjw2KOe9t9p0sfbSRvnq2JsEe_Y2JL5-lQztczao695NZJsV1AF8_CyuZI5c522Ny2t4hCQEgDmTjkozB0RGCgubctNbOkGVVqLk9yAVffi2oWkOxQJ5gqOiM46k0hpbvhwUeKZ54',
+      swatchTitle: 'Zari-woven tissue silk',
+      swatchDesc: '1,850g hand-set glass bugle beads'
+    },
+    {
+      id: 'look-y2k',
+      title: 'Y2K Cyber Bolero & Cargo Set',
+      price: 6499,
+      formattedPrice: '₹6,499',
+      loftSpec: 'Deep knife-pleat parachute nylon',
+      imgFront: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA5XYnDkaC_gQ3WYgOFtJZIlAZ2tKTUq9d_b5BcA99ArvV1nned4ftYV9uarZdQB_URBeisdmDaMMsIkBsybIXE9clsXGdYYh9YJcllaKxWdaP_dZWmx9fm603kvbD7jDlAh0165nEVCOG0K1i7LQ1ParA98_hfCOZLi1Y0ttWcZZVFRPq-GG_w_tozGSzcM2FeHtgLA25xQZXgnD0HNOtqrbjFGrcWW-nApyPC5HEK9TGWT5OEIKw-4g',
+      swatchImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDkLjrDN9_5t0NkcsTwvVQD4JUsMAlQ5xQ1N-zVgSUPcDhFPspeIWM35lSyAzA2omBnNPvwRXMZ-I7SNeV1Og5E8NSaIe6Ss6ZovmMaBSQDoE8ucWnSa9dsMqKPxa3Q5rMmKEMX-6-_NTSoZ76YtIzZpzyBx7_0sGd5JF8421Cl_p8X4bRBOV3sfgIqKpQTjVRxnnnGX32JNBBpD90uCDZz-v-LulvQpKdE4IxDnyK0ekSL4dX5oNzs1g',
+      swatchTitle: 'Parachute nylon & rib knit',
+      swatchDesc: 'Snap closures • Drawstring hem'
+    }
+  ];
+
+  let currentLookIdx = 0;
+  let currentRotationDeg = 0;
+  let activeAnglePreset = 0;
+
+  function updateLookView() {
+    const look = MIRROR_LOOKS[currentLookIdx];
+    if (!look) return;
+
+    const titleEl = document.getElementById('garment-title');
+    const priceEl = document.getElementById('garment-price');
+    const loftEl = document.getElementById('loft-spec');
+    const visual = document.getElementById('stage-visual');
+    const bagBtnText = document.getElementById('bag-btn-text');
+    const swatchImg = document.getElementById('micro-swatch-img');
+    const swatchTitle = document.getElementById('micro-swatch-title');
+    const swatchDesc = document.getElementById('micro-swatch-desc');
+
+    if (titleEl) titleEl.textContent = look.title;
+    if (priceEl) priceEl.textContent = look.formattedPrice;
+    if (loftEl) loftEl.textContent = look.loftSpec;
+    if (visual) visual.src = look.imgFront;
+    if (bagBtnText) bagBtnText.textContent = `Add to bag — ${look.formattedPrice} Direct COD`;
+    if (swatchImg) swatchImg.src = look.swatchImg;
+    if (swatchTitle) swatchTitle.textContent = look.swatchTitle;
+    if (swatchDesc) swatchDesc.textContent = look.swatchDesc;
+
+    // Reset filters
+    if (visual) visual.style.filter = 'none';
+  }
+
+  function cycleGarment(delta) {
+    currentLookIdx = (currentLookIdx + delta + MIRROR_LOOKS.length) % MIRROR_LOOKS.length;
+    updateLookView();
+  }
+
+  function switchMirrorAngle(angle, btn) {
+    const tabs = document.querySelectorAll('.mirror-tab-btn');
+    tabs.forEach(t => {
+      t.className = 'mirror-tab-btn px-3 py-1 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer';
+    });
+    btn.className = 'mirror-tab-btn px-3 py-1 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer';
+
+    const visual = document.getElementById('stage-visual');
+    if (!visual) return;
+
+    if (angle === 'front') {
+      currentRotationDeg = 0;
+      visual.style.transform = 'perspective(1000px) rotateY(0deg) scale(1)';
+    } else if (angle === 'side') {
+      currentRotationDeg = 15;
+      visual.style.transform = 'perspective(1000px) rotateY(15deg) scale(1.02)';
+    } else if (angle === 'back') {
+      currentRotationDeg = -15;
+      visual.style.transform = 'perspective(1000px) rotateY(-15deg) scale(1.04)';
+    }
+  }
+
+  let currentScaleX = 1;
+  let currentScaleY = 1;
+
+  function selectSilhouette(btn, label) {
+    const btns = document.querySelectorAll('.sil-btn');
+    btns.forEach(b => {
+      b.className = 'sil-btn py-2 px-3 rounded-full text-center text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer';
+    });
+    btn.className = 'sil-btn py-2 px-3 rounded-full text-center text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer';
+    const labelEl = document.getElementById('silhouette-label');
+    if (labelEl) labelEl.textContent = label;
+
+    const visual = document.getElementById('stage-visual');
+    if (!visual) return;
+    if (label.includes('Slim')) {
+      currentScaleX = 0.95;
+      currentScaleY = 1.02;
+    } else if (label.includes('Oversized') || label.includes('Broad')) {
+      currentScaleX = 1.06;
+      currentScaleY = 0.98;
+    } else {
+      currentScaleX = 1;
+      currentScaleY = 1;
+    }
+    visual.style.transform = `perspective(1000px) rotateY(${currentRotationDeg}deg) scale(${currentScaleX}, ${currentScaleY})`;
+  }
+
+  function selectColor(btn, name, hex) {
+    const swatches = document.querySelectorAll('.swatch-btn');
+    swatches.forEach(s => {
+      s.className = 'swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-1 ring-border-hairline transition-all hover:scale-110 cursor-pointer';
+    });
+    btn.className = 'swatch-btn relative w-8 h-8 rounded-full flex items-center justify-center ring-2 ring-accent-blue transition-all cursor-pointer';
+    const label = document.getElementById('selected-color-label');
+    if (label) label.textContent = name;
+
+    const visual = document.getElementById('stage-visual');
+    if (!visual) return;
+    if (name.includes('Obsidian')) {
+      visual.style.filter = 'brightness(0.75) contrast(1.2) saturate(0.8)';
+    } else if (name.includes('Snow White')) {
+      visual.style.filter = 'brightness(1.2) contrast(0.95) saturate(0.9)';
+    } else if (name.includes('Electric Blue')) {
+      visual.style.filter = 'hue-rotate(185deg) saturate(1.4)';
+    } else if (name.includes('Sunset Orange')) {
+      visual.style.filter = 'hue-rotate(25deg) saturate(1.3) brightness(1.05)';
+    } else {
+      visual.style.filter = 'none';
+    }
+  }
+
+  function selectSize(btn) {
+    const btns = document.querySelectorAll('.size-btn');
+    btns.forEach(b => {
+      b.className = 'size-btn py-2 rounded-full text-xs font-medium bg-studio-floor text-text-primary hover:bg-studio-floor/80 transition-all cursor-pointer';
+    });
+    btn.className = 'size-btn py-2 rounded-full text-xs font-bold bg-text-primary text-white shadow-xs transition-all cursor-pointer';
+  }
+
+  function addCurrentGarmentToBag() {
+    const look = MIRROR_LOOKS[currentLookIdx];
+    if (!look) return;
+    if (typeof openSpatialCart === 'function') {
+      openSpatialCart(look.title, look.price, look.imgFront);
+    } else {
+      alert(`Added "${look.title}" to bag!`);
+    }
+  }
+
+  function saveTryOnSnap() {
+    const look = MIRROR_LOOKS[currentLookIdx];
+    alert(`Snapshot of ${look.title} (Dual aspect reflection) saved to your SHELF closet!`);
+  }
+
+  // Interactive 3D Parallax & Drag Rotation on Mirror Chamber Stage
+  document.addEventListener('DOMContentLoaded', () => {
+    const stage = document.getElementById('mirror-chamber-stage');
+    const visual = document.getElementById('stage-visual');
+    if (!stage || !visual) return;
+
+    let isDragging = false;
+    let startX = 0;
+
+    stage.addEventListener('mousemove', (e) => {
+      if (isDragging) {
+        const deltaX = e.clientX - startX;
+        currentRotationDeg += deltaX * 0.08;
+        currentRotationDeg = Math.max(-25, Math.min(25, currentRotationDeg));
+        visual.style.transform = `perspective(1000px) rotateY(${currentRotationDeg}deg) scale(${currentScaleX * 1.02}, ${currentScaleY * 1.02})`;
+        startX = e.clientX;
+      } else {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        visual.style.transform = `perspective(1200px) rotateY(${currentRotationDeg + x * 8}deg) rotateX(${-y * 5}deg) scale(${currentScaleX * 1.01}, ${currentScaleY * 1.01})`;
+      }
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      if (!isDragging) {
+        visual.style.transform = `perspective(1000px) rotateY(${currentRotationDeg}deg) scale(${currentScaleX}, ${currentScaleY})`;
+      }
+    });
+
+    stage.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      stage.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        stage.style.cursor = 'grab';
+      }
+    });
+
+    // Touch support for mobile
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const deltaX = e.touches[0].clientX - startX;
+      currentRotationDeg += deltaX * 0.08;
+      currentRotationDeg = Math.max(-25, Math.min(25, currentRotationDeg));
+      visual.style.transform = `perspective(1000px) rotateY(${currentRotationDeg}deg) scale(${currentScaleX * 1.02}, ${currentScaleY * 1.02})`;
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+  });
+</script>

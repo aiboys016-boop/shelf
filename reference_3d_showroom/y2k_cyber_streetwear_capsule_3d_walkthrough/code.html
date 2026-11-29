@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Drape — Architectural Fashion Studio &amp; Capsule Showroom</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base { 
+      html, body { margin: 0; padding: 0; } 
+      body { overscroll-behavior: none; } 
+      main > :first-child { margin-top: 0 !important; } 
+      main > :last-child { margin-bottom: 0 !important; } 
+    } 
+    ::-webkit-scrollbar { display: none; }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.04); }
+    }
+    @keyframes soundwave {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .animate-glow { animation: pulseGlow 6s ease-in-out infinite; }
+    .bar-1 { animation: soundwave 1.1s ease-in-out infinite; }
+    .bar-2 { animation: soundwave 0.8s ease-in-out 0.2s infinite; }
+    .bar-3 { animation: soundwave 1.3s ease-in-out 0.4s infinite; }
+    .bar-4 { animation: soundwave 0.9s ease-in-out 0.1s infinite; }
+
+    .hud-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "studio-floor": "#F4EAE7",
+            "tertiary-fixed": "#ffdbd0",
+            "outline-variant": "#c4c7c7",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "pedestal-light": "#FF8A65",
+            "border-hairline": "rgba(201, 206, 216, 0.45)",
+            "glow-pedestal": "#FF7043",
+            "primary": "#000000",
+            "primary-fixed": "#e5e2e1",
+            "surface-variant": "#ece0de",
+            "surface-container": "#f8ebe9",
+            "outline": "#747878",
+            "text-disabled": "#9CA3AF",
+            "on-tertiary-container": "#df592e",
+            "secondary": "#004fda",
+            "inverse-on-surface": "#fbeeec",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#2b69fd",
+            "on-primary-fixed": "#1c1b1b",
+            "secondary-fixed-dim": "#b5c4ff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#000000",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fff8f7",
+            "on-primary-container": "#858383",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#c8c6c5",
+            "secondary-fixed": "#dbe1ff",
+            "dunes-slate": "#7E879E",
+            "bg-tint": "#FCEFED",
+            "surface-container-high": "#f2e5e3",
+            "on-background": "#201a19",
+            "on-secondary-fixed-variant": "#003cac",
+            "text-muted": "#6B7380",
+            "surface-container-highest": "#ece0de",
+            "on-surface-variant": "#444748",
+            "surface-tint": "#5f5e5e",
+            "background": "#fff8f7",
+            "on-tertiary-fixed-variant": "#852300",
+            "inverse-primary": "#c8c6c5",
+            "tertiary-fixed-dim": "#ffb59f",
+            "inverse-surface": "#362f2e",
+            "on-surface": "#201a19",
+            "surface": "#fff8f7",
+            "on-secondary-fixed": "#00174d",
+            "primary-container": "#1c1b1b",
+            "on-secondary-container": "#fefbff",
+            "surface-dim": "#e4d7d5",
+            "on-primary-fixed-variant": "#474646",
+            "surface-white": "#FFFFFF",
+            "surface-container-low": "#fef1ef",
+            "tertiary-container": "#3a0a00",
+            "on-tertiary-fixed": "#3a0a00"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter-lg": "1.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.375rem",
+            "margin-md": "1.5rem"
+          },
+          fontFamily: {
+            "label-sm": ["Bricolage Grotesque"],
+            "headline-lg": ["Bricolage Grotesque"],
+            "title-md": ["Bricolage Grotesque"],
+            "body-md": ["Bricolage Grotesque"],
+            "headline-lg-mobile": ["Bricolage Grotesque"],
+            "title-sm": ["Bricolage Grotesque"]
+          },
+          fontSize: {
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-bg-tint text-on-surface font-body-md text-body-md min-h-screen relative selection:bg-secondary selection:text-on-secondary antialiased">
+<!-- Header: Floating glass pill bar with back button, capsule breadcrumbs & live bag pill -->
+<header class="fixed top-0 left-0 right-0 z-50 px-gutter md:px-margin-md pt-space-sm pointer-events-none">
+<div class="pointer-events-auto h-16 max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between hud-glass rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-border-hairline">
+<!-- Left: Logo, Back Button & Breadcrumbs Navigation -->
+<div class="flex items-center gap-3">
+<button aria-label="Go back to previous room" class="w-8 h-8 rounded-full bg-surface-white border border-border-hairline flex items-center justify-center text-primary hover:border-secondary hover:text-secondary transition-colors cursor-pointer" onclick="history.back()">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</button>
+<a class="flex items-center gap-2 group" data-path="drape-master-command-omniverse-dashboard-elevated-3d-atrium" href="#">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold tracking-tighter text-sm group-hover:bg-secondary transition-colors">
+            D
+          </div>
+<span class="font-headline-lg text-lg text-primary tracking-tight font-bold lowercase">drape</span>
+</a>
+<span class="text-dunes-slate text-xs font-mono hidden sm:inline">/</span>
+<nav class="hidden sm:flex items-center gap-1.5" data-active-classes="bg-primary text-on-primary shadow-xs font-semibold">
+<a class="px-3 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-on-surface font-medium text-xs hover:border-secondary hover:text-secondary transition-colors whitespace-nowrap" data-path="y2k-streetwear-capsule-3d-walkthrough" href="#">y2k streetwear capsule · 3d walkthrough</a>
+<a class="px-3 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-on-surface font-medium text-xs hover:border-secondary hover:text-secondary transition-colors whitespace-nowrap" data-path="y2k-streetwear-mirror-hall-outfit-builder" href="#">mirror hall outfit builder</a>
+</nav>
+</div>
+<!-- Center: Spatial Telemetry & Soundscape -->
+<div class="hidden lg:flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-xs font-medium text-text-muted">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span>spatial engine 60fps · pbr studio</span>
+</div>
+<button aria-label="Toggle ambient spatial sound" class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white/90 border border-border-hairline text-xs font-medium text-on-surface hover:border-secondary transition-all cursor-pointer" id="soundToggle" onclick="toggleAudio()">
+<span class="material-symbols-outlined text-[15px] text-secondary">graphic_eq</span>
+<span>cyber soundscape</span>
+<div class="flex items-end gap-0.5 h-3 ml-0.5">
+<span class="w-[2px] bg-secondary rounded-full bar-1"></span>
+<span class="w-[2px] bg-secondary rounded-full bar-2"></span>
+<span class="w-[2px] bg-secondary rounded-full bar-3"></span>
+<span class="w-[2px] bg-secondary rounded-full bar-4"></span>
+</div>
+</button>
+</div>
+<!-- Right: Live Cart Bag Pill & Profile -->
+<div class="flex items-center gap-2.5">
+<button class="h-9 px-4 rounded-full bg-primary text-on-primary hover:bg-secondary transition-all flex items-center gap-2 shadow-xs group cursor-pointer">
+<span class="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform">shopping_bag</span>
+<span class="font-title-sm text-xs font-semibold">Bag (2 items) · ₹8,898</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-white border border-border-hairline flex items-center justify-center text-primary hover:border-secondary transition-colors cursor-pointer" title="Spatial identity">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Viewport -->
+<main class="w-full pt-16 min-h-screen bg-bg-tint pb-36"><div class="flex flex-col w-full relative">
+<!-- Interactive 3D Cyclorama Canvas Viewport -->
+<section class="relative w-full h-[760px] md:h-[840px] overflow-hidden select-none">
+<!-- Studio 3D Canvas Background with Hanger Rig Reference -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Photorealistic 3D virtual fashion showroom interior with warm diffused peach cyclorama backdrop, polished concrete floor with subtle floor reflections, and suspended matte black industrial tubular metal clothing rack loaded with Y2K aesthetic streetwear garments including light washed baggy cross jeans, burgundy ruched trackpants, navy athletic pants, and ribbed baby pink crop tops under soft editorial gallery spotlighting." id="viewportStage" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6jKWZ1B9v0PZo9b0_UCWvfCvw5y6Ioj9ygBwUeLPfcZC_H4_dwis2kpVr0BE1_0bmTz82FkAEKmnE_J0LXTDiv1iWqGWBJ_skzjbhaXKhDi3r9OJY8IH3_Bwy3szwLiMxx3bMwnKdC1VRlLzoEcoVEgwQtTikhTHwXenszKxvVt0-SPTbeV0FcaDoJ7vut0h--JmvEF-QoaEpsPDZD5Em2YVGlZhnHR89c8WtjYWmw8YiJLk9MgQumA')">
+<!-- Diffused Atmospheric Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/40 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-bg-tint/60 via-transparent to-bg-tint/60 pointer-events-none"></div>
+</div>
+<!-- HUD Control Pills Overlay: Top Center Spatial Metrology -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-2 pointer-events-auto px-4 w-full max-w-xl">
+<div class="hud-glass px-3.5 py-1.5 rounded-full shadow-sm border border-border-hairline flex items-center gap-2 text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-pedestal-light animate-ping"></span>
+<span class="font-label-sm text-label-sm tracking-tight text-text-muted">elevation 14.5° · 50mm telephoto</span>
+</div>
+<div class="hud-glass px-3.5 py-1.5 rounded-full shadow-sm border border-border-hairline flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-secondary">view_in_ar</span>
+<span class="font-label-sm text-label-sm text-on-surface">pbr y2k-mesh v2.4</span>
+</div>
+<button class="hud-glass px-3 py-1.5 rounded-full shadow-sm border border-border-hairline flex items-center gap-1.5 text-on-surface hover:text-secondary hover:border-secondary transition-all cursor-pointer" onclick="toggleCameraAngle()" title="Reset Stage Angle">
+<span class="material-symbols-outlined text-[14px]">rotate_right</span>
+<span class="font-label-sm text-label-sm">orbit 360°</span>
+</button>
+</div>
+<!-- Spatial Garment Hotspots Pinned to the 3D Rack -->
+<div class="absolute inset-0 pointer-events-none z-20">
+<!-- Hotspot 1: Baggy Cross Denim Jeans -->
+<div class="absolute top-[34%] left-[28%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+<div class="relative group cursor-pointer" onclick="selectGarment(2)">
+<div class="w-7 h-7 rounded-full bg-surface-white/90 shadow-md border border-border-hairline flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-secondary group-hover:text-secondary transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-all pointer-events-none whitespace-nowrap bg-primary text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full shadow-lg">
+            baggy cross denim · ₹3,899
+          </div>
+</div>
+</div>
+<!-- Hotspot 2: Cherry Ruched Parachute Cargo -->
+<div class="absolute top-[38%] left-[39%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+<div class="relative group cursor-pointer" onclick="selectGarment(1)">
+<div class="w-7 h-7 rounded-full bg-surface-white/90 shadow-md border border-border-hairline flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-secondary group-hover:text-secondary transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-all pointer-events-none whitespace-nowrap bg-primary text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full shadow-lg">
+            cherry parachute pants · ₹3,299
+          </div>
+</div>
+</div>
+<!-- Hotspot 3: Boston Ribbed Baby Pink Tube Top -->
+<div class="absolute top-[35%] left-[53%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+<div class="relative group cursor-pointer" onclick="selectGarment(0)">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-[17px]">arrow_back_ios_new</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-10 whitespace-nowrap bg-surface-white/95 text-primary border border-border-hairline font-label-sm text-label-sm px-2.5 py-1 rounded-full shadow-md flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-pedestal-light"></span>
+            pink cargo &amp; cami set · ₹3,499
+          </div>
+</div>
+</div>
+<!-- Hotspot 4: Taurus Off-Shoulder Crop Top -->
+<div class="absolute top-[36%] left-[61%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+<div class="relative group cursor-pointer" onclick="selectGarment(3)">
+<div class="w-7 h-7 rounded-full bg-surface-white/90 shadow-md border border-border-hairline flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-secondary group-hover:text-secondary transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-all pointer-events-none whitespace-nowrap bg-primary text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full shadow-lg">
+            taurus off-shoulder crop · ₹2,199
+          </div>
+</div>
+</div>
+<!-- Hotspot 5: Marl Grey Lounge Sweats -->
+<div class="absolute top-[42%] left-[72%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+<div class="relative group cursor-pointer" onclick="selectGarment(4)">
+<div class="w-7 h-7 rounded-full bg-surface-white/90 shadow-md border border-border-hairline flex items-center justify-center text-primary group-hover:scale-110 group-hover:border-secondary group-hover:text-secondary transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-9 opacity-0 group-hover:opacity-100 transition-all pointer-events-none whitespace-nowrap bg-primary text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full shadow-lg">
+            oversized marl sweats · ₹2,699
+          </div>
+</div>
+</div>
+</div>
+<!-- Center Drag Orbit Indicator Prompt -->
+<div class="absolute bottom-40 md:bottom-36 left-1/2 -translate-x-1/2 z-10 pointer-events-none flex items-center gap-2 hud-glass px-4 py-1.5 rounded-full border border-border-hairline shadow-sm opacity-80">
+<span class="material-symbols-outlined text-[15px] text-text-muted animate-bounce">pan_tool</span>
+<span class="font-label-sm text-label-sm text-on-surface">drag horizontally to inspect rack suspension</span>
+</div>
+<!-- Floating Filter Segmented Pill Bar -->
+<div class="absolute top-16 md:top-6 left-4 md:left-8 z-20 flex items-center gap-1.5 p-1 hud-glass rounded-full border border-border-hairline shadow-sm overflow-x-auto max-w-[calc(100vw-32px)]">
+<button class="px-3.5 py-1 rounded-full bg-primary text-on-primary font-body-md text-xs font-semibold whitespace-nowrap">all pieces (8)</button>
+<button class="px-3.5 py-1 rounded-full hover:bg-surface-white text-on-surface-variant hover:text-secondary font-body-md text-xs font-medium transition-all whitespace-nowrap">oversized bottoms</button>
+<button class="px-3.5 py-1 rounded-full hover:bg-surface-white text-on-surface-variant hover:text-secondary font-body-md text-xs font-medium transition-all whitespace-nowrap">crop tops &amp; boleros</button>
+<button class="px-3.5 py-1 rounded-full hover:bg-surface-white text-on-surface-variant hover:text-secondary font-body-md text-xs font-medium transition-all whitespace-nowrap">sneakers &amp; bags</button>
+</div>
+<!-- Floating Right Quick-Inspect Garment Drawer -->
+<aside class="absolute top-20 md:top-6 right-4 md:right-8 z-30 w-[calc(100%-32px)] sm:w-[350px] md:w-[370px] hud-glass p-5 rounded-[24px] shadow-[0_12px_32px_-4px_rgba(17,17,17,0.12),0_4px_12px_rgba(17,17,17,0.06)] border border-border-hairline backdrop-blur-xl transition-all duration-300" id="quickDrawer">
+<!-- Drawer Header & Close Pill -->
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-pedestal-light"></span>
+<span class="font-label-sm text-label-sm text-text-muted" id="drawerFocusTag">active focus: studio rack slot 04</span>
+</div>
+<h2 class="font-title-md text-title-md text-primary mt-0.5" id="drawerTitle">soft pink cargo &amp; cami set</h2>
+</div>
+<button aria-label="Minimize drawer view" class="w-7 h-7 rounded-full bg-surface-white/90 border border-border-hairline flex items-center justify-center text-text-muted hover:text-primary transition-colors cursor-pointer" onclick="toggleDrawer()">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Macro Preview Card -->
+<div class="relative w-full h-44 rounded-2xl overflow-hidden bg-surface-container mb-3.5 group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Editorial close-up studio shot of a pastel pink baggy cargo pant with deep side knife-pleats, silver snap hardware, and drawstring waist paired with a white fitted micro ribbed cami and pale pink bolero sleeves against neutral architectural background." id="drawerPreviewImage" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkLjrDN9_5t0NkcsTwvVQD4JUsMAlQ5xQ1N-zVgSUPcDhFPspeIWM35lSyAzA2omBnNPvwRXMZ-I7SNeV1Og5E8NSaIe6Ss6ZovmMaBSQDoE8ucWnSa9dsMqKPxa3Q5rMmKEMX-6-_NTSoZ76YtIzZpzyBx7_0sGd5JF8421Cl_p8X4bRBOV3sfgIqKpQTjVRxnnnGX32JNBBpD90uCDZz-v-LulvQpKdE4IxDnyK0ekSL4dX5oNzs1g')"></div>
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full hud-glass text-[10px] font-mono text-on-surface border border-border-hairline">
+          sku: drp-y2k-019
+        </div>
+<button class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-primary/80 text-on-primary flex items-center justify-center backdrop-blur hover:bg-secondary transition-colors" title="Zoom macro texture">
+<span class="material-symbols-outlined text-[15px]">zoom_in</span>
+</button>
+</div>
+<!-- Pricing & Garment Fabric Metadata -->
+<div class="flex items-baseline justify-between mb-3">
+<div>
+<div class="font-headline-lg text-lg text-primary font-bold" id="drawerPrice">₹3,499</div>
+<div class="font-label-sm text-label-sm text-text-muted">duty &amp; luxury tax inclusive</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-secondary font-semibold">in stock · 14 remaining</div>
+<div class="font-label-sm text-label-sm text-text-muted">420 gsm custom modal twill</div>
+</div>
+</div>
+<!-- Interactive Swatch Selector -->
+<div class="mb-3">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-text-muted font-label-sm">selected finish</span>
+<span class="font-body-md font-semibold text-on-surface" id="selectedColorName">soft candy pink</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-[#F8BBD0] ring-2 ring-secondary ring-offset-2 transition-all cursor-pointer" onclick="changeColor('soft candy pink', '#F8BBD0', this)" title="Candy Pink"></button>
+<button class="w-6 h-6 rounded-full bg-[#880E4F] ring-1 ring-border-hairline ring-offset-1 hover:ring-secondary transition-all cursor-pointer" onclick="changeColor('cherry wine burgundy', '#880E4F', this)" title="Cherry Wine"></button>
+<button class="w-6 h-6 rounded-full bg-[#1A237E] ring-1 ring-border-hairline ring-offset-1 hover:ring-secondary transition-all cursor-pointer" onclick="changeColor('midnight navy', '#1A237E', this)" title="Midnight Navy"></button>
+<button class="w-6 h-6 rounded-full bg-[#90CAF9] ring-1 ring-border-hairline ring-offset-1 hover:ring-secondary transition-all cursor-pointer" onclick="changeColor('light acid wash', '#90CAF9', this)" title="Acid Wash"></button>
+</div>
+</div>
+<!-- Size Selection Chips -->
+<div class="mb-4">
+<div class="flex items-center justify-between text-xs mb-1.5">
+<span class="text-text-muted font-label-sm">select fit (unisex draped)</span>
+<a class="font-label-sm text-label-sm text-secondary underline hover:opacity-80" href="#">mannequin size guide</a>
+</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold hover:border-secondary transition-all cursor-pointer" onclick="selectSize(this)">xs</button>
+<button class="py-1 rounded-lg bg-primary text-on-primary text-center text-xs font-semibold shadow-xs" onclick="selectSize(this)">s</button>
+<button class="py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold hover:border-secondary transition-all cursor-pointer" onclick="selectSize(this)">m</button>
+<button class="py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold text-text-disabled cursor-not-allowed bg-surface-container/40" title="Out of stock">l</button>
+</div>
+</div>
+<!-- Action Call to Actions -->
+<div class="flex flex-col gap-2">
+<a class="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary hover:bg-secondary font-title-sm text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm text-center" data-path="y2k-streetwear-mirror-hall-outfit-builder" href="#">
+<span>try on mannequin in mirror hall</span>
+<span class="material-symbols-outlined text-[16px]">north_east</span>
+</a>
+<button class="w-full py-2 px-4 rounded-full bg-surface-white/90 border border-border-hairline text-primary hover:border-secondary hover:text-secondary font-title-sm text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer" id="bagButton" onclick="quickAddToBag()">
+<span class="material-symbols-outlined text-[16px]">keyboard_double_arrow_left</span>
+<span>quick add to bag — <span id="quickAddPrice">₹3,499</span></span>
+</button>
+</div>
+</aside>
+</section>
+<!-- Horizontal Capsule Rack Carousel (Curated Editorial Bottom Shelf) -->
+<section class="w-full px-4 md:px-8 -mt-24 md:-mt-20 z-30 mb-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-glow-pedestal"></span>
+<h3 class="font-title-sm text-title-sm text-primary">capsule pieces suspended on rack</h3>
+<span class="text-xs text-text-muted font-mono hidden sm:inline">· 8 items indexed</span>
+</div>
+<div class="flex items-center gap-1 text-xs text-text-muted">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span class="font-label-sm">scroll to inspect details</span>
+</div>
+</div>
+<!-- Horizontal Cards Scroll Track -->
+<div class="flex items-center gap-3.5 overflow-x-auto pb-4 pt-1 snap-x no-scrollbar" id="rackCarousel">
+<!-- Card 1: Soft Pink Cargo -->
+<div class="shrink-0 w-[210px] p-3.5 rounded-[20px] bg-surface-white/95 border-2 border-secondary shadow-md snap-start cursor-pointer hover:-translate-y-1 transition-all group" onclick="selectGarment(0)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#F8BBD0]"></span>
+<span class="font-label-sm text-label-sm text-text-muted">candy pink</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-secondary opacity-100">check_circle</span>
+</div>
+<div class="h-28 rounded-xl bg-surface-container overflow-hidden mb-2.5">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform" data-alt="Studio catalog cut of soft pastel pink drawstring wide leg balloon cargo sweatpants with snap buttons and white pull cords." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBYJilB96dvByVReE561xJGjelcfxCgYvos5l-dF1UU53MPYalgBxyI8WQcFjbjWfW2uIBeRh2y9ikgsP2g43d8hxmA54f2gJsytv1j5gekDzbLRJ6RLyyoRl4aGxZ4aVYmy9S2jCbrEF6KTFud8cKHYIdIVijOljRvI-f3Cryk88MaH5bXvEXghUAAio1jKJBZi-A6GYrFaGoFiyyNF6lqc2rQh61aTwaeo7BY4k0yG_z98PX3_rkbJA')"></div>
+</div>
+<div class="font-title-sm text-title-sm text-primary truncate">pink cargo pants</div>
+<div class="flex items-center justify-between mt-1 text-xs">
+<span class="font-semibold text-primary">₹3,499</span>
+<span class="text-secondary font-medium group-hover:underline">inspect fit →</span>
+</div>
+</div>
+<!-- Card 2: Wine Parachute Pants -->
+<div class="shrink-0 w-[210px] p-3.5 rounded-[20px] bg-surface-white/95 border border-border-hairline shadow-sm hover:border-secondary snap-start cursor-pointer hover:-translate-y-1 transition-all group" onclick="selectGarment(1)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#880E4F]"></span>
+<span class="font-label-sm text-label-sm text-text-muted">cherry wine</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-disabled group-hover:text-secondary transition-colors">arrow_outward</span>
+</div>
+<div class="h-28 rounded-xl bg-surface-container overflow-hidden mb-2.5">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform" data-alt="Deep cherry burgundy nylon parachute pants with ruching running down the side seams and loose oversized street silhouette on white background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXqqqSQkhH5l-vIdaV_-Z56TNT_VPcm_mkN5Pf1SR2G1EoCkC0bFBj5BUYiOLmRv30wwl6gzkOEA0Q_vB7BJRyCSnKDFcQh-aYjXIInQRosyIUQl3kaZOyJqSPX2c7RnB0wjIxxABJ34Y7KHfQvBtDhOM0AuY9qSdA_JZQlyYzTu5tegPJzP2Qju2OAhjUmBP_NXNbvsvmsJuVBx19-lDGsyUVse4Oav7-9Etcgp1ZgPhfBt7RJ0m8_w')"></div>
+</div>
+<div class="font-title-sm text-title-sm text-primary truncate">cherry parachute pants</div>
+<div class="flex items-center justify-between mt-1 text-xs">
+<span class="font-semibold text-primary">₹3,299</span>
+<span class="text-text-muted group-hover:text-secondary font-medium">inspect fit →</span>
+</div>
+</div>
+<!-- Card 3: Ultra Baggy Cross Denim -->
+<div class="shrink-0 w-[210px] p-3.5 rounded-[20px] bg-surface-white/95 border border-border-hairline shadow-sm hover:border-secondary snap-start cursor-pointer hover:-translate-y-1 transition-all group" onclick="selectGarment(2)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#90CAF9]"></span>
+<span class="font-label-sm text-label-sm text-text-muted">acid bleach</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-disabled group-hover:text-secondary transition-colors">arrow_outward</span>
+</div>
+<div class="h-28 rounded-xl bg-surface-container overflow-hidden mb-2.5">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform" data-alt="Rear view of light acid washed vintage denim jeans with oversized flared legs and gothic cross embroidered back pockets." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBssBVXBHBTKrh2fjTzNhq-7Wo5fblBh1rzCA7EghuIOR7cQSNBQczhB6MMrwn3ZziSEpyuf3wHdsUJkzdWJWNmuf5Bu9MHGoVredAsnWVW6zNuEzKGti4BxwlQ99Zf4qr9z3q9_gNrVJUi746K0-0izo4Qg_9RITWZpojIvqjmYi0SJsPv1do9cPH2v4oiq6IeQpwdsoEdk0RDwYDiMMjBWSCtllFqaYz9qN_vAhAQYMG6igav4B3k-w')"></div>
+</div>
+<div class="font-title-sm text-title-sm text-primary truncate">baggy cross denim</div>
+<div class="flex items-center justify-between mt-1 text-xs">
+<span class="font-semibold text-primary">₹3,899</span>
+<span class="text-text-muted group-hover:text-secondary font-medium">inspect fit →</span>
+</div>
+</div>
+<!-- Card 4: Off-Shoulder Taurus Crop -->
+<div class="shrink-0 w-[210px] p-3.5 rounded-[20px] bg-surface-white/95 border border-border-hairline shadow-sm hover:border-secondary snap-start cursor-pointer hover:-translate-y-1 transition-all group" onclick="selectGarment(3)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#FAFAFA] border border-border-hairline"></span>
+<span class="font-label-sm text-label-sm text-text-muted">bone white</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-disabled group-hover:text-secondary transition-colors">arrow_outward</span>
+</div>
+<div class="h-28 rounded-xl bg-surface-container overflow-hidden mb-2.5">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform" data-alt="Off the shoulder ribbed long-sleeve crop top in optic white with black cyber gothic Taurus graphic typography across front chest." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0bA7YuPiacyMaBjShO1y9mLp8qI1UmmwIwW8JOd8VeCes5rRY1jfJhATvlCDb4sPiFj7iEYqIfncMKHcfwr-Fe0MtSdOe3bY3ad1OQRdopwQ_AEc3jROa8gdIYQouQGsjIxuIedx5jsu-UnJqeJK8UT4ZeNLtuv5I5Qgojn-WAYklquACurLEYAWx7boBpIaFRGfjX9Arh7jQ4mPAd4rrqsz6DF9cBXQ2_VuNBohmvXoU1duNbSvY7Q')"></div>
+</div>
+<div class="font-title-sm text-title-sm text-primary truncate">taurus off-shoulder crop</div>
+<div class="flex items-center justify-between mt-1 text-xs">
+<span class="font-semibold text-primary">₹2,199</span>
+<span class="text-text-muted group-hover:text-secondary font-medium">inspect fit →</span>
+</div>
+</div>
+<!-- Card 5: Slouchy Marl Grey Sweats -->
+<div class="shrink-0 w-[210px] p-3.5 rounded-[20px] bg-surface-white/95 border border-border-hairline shadow-sm hover:border-secondary snap-start cursor-pointer hover:-translate-y-1 transition-all group" onclick="selectGarment(4)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#B0BEC5]"></span>
+<span class="font-label-sm text-label-sm text-text-muted">heather marl</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-disabled group-hover:text-secondary transition-colors">arrow_outward</span>
+</div>
+<div class="h-28 rounded-xl bg-surface-container overflow-hidden mb-2.5">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform" data-alt="Heavyweight heather grey oversized sweatpants with slouchy puddle hem, elasticated drawstring waistband, and deep back pocket." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDqtlwpsMFSWBoOU-40dOBm9gN8lbwLL5s-ltflL1cz06hmDIjkFM_7rH_KJCjqpG-FICDoOQHzbDIVcZ0iErHeDRAhBhvtKES4JhtSW4Gt6rS4DDnoCxDQQtyCdzhKINnr8rIhST4ktQJyj9D0H78yqY2BfZRFzIa6H44zerWg5MXgKf-iNTDfa2e4I_dXh37dkIuSk_uvwqFOBZGGW7CyYMVw7kcVcclaG3ZA-iiY_ezjwmKY51PFQ')"></div>
+</div>
+<div class="font-title-sm text-title-sm text-primary truncate">oversized marl sweats</div>
+<div class="flex items-center justify-between mt-1 text-xs">
+<span class="font-semibold text-primary">₹2,699</span>
+<span class="text-text-muted group-hover:text-secondary font-medium">inspect fit →</span>
+</div>
+</div>
+<!-- Card 6: Platform Wave Runners -->
+<div class="shrink-0 w-[210px] p-3.5 rounded-[20px] bg-surface-white/95 border border-border-hairline shadow-sm hover:border-secondary snap-start cursor-pointer hover:-translate-y-1 transition-all group" onclick="selectGarment(5)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#FFFFFF] border border-border-hairline"></span>
+<span class="font-label-sm text-label-sm text-text-muted">alabaster</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-disabled group-hover:text-secondary transition-colors">arrow_outward</span>
+</div>
+<div class="h-28 rounded-xl bg-surface-container overflow-hidden mb-2.5">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform" data-alt="Ultra chunky Y2K futuristic white platform runners with fluid wave sole geometry, mesh inserts, and reflective silver piping." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZNzmk8EqyjrGceMNj9nnlmQkJX3Qn-HXMltGCwIRHqOBZUJBcT9BQeWMQHiarSWYBupNxUjwNQf1Gk3pjVUBladcYnOuCfB33XuISfrLpvMLjh-c1W6j6ruYDK9Pv90M_0uSDbiiTaCFHr7OxdboHGNtub3LYvujDDwSNDn2T9Xryn-RaIKhBtt_g4tn9Gb-jKJPCsHl8KLGHNz0oAQyGUwhzs5LjNppfp4DsWvEq1uSHDYCG2tClaw')"></div>
+</div>
+<div class="font-title-sm text-title-sm text-primary truncate">wave platform runner</div>
+<div class="flex items-center justify-between mt-1 text-xs">
+<span class="font-semibold text-primary">₹4,899</span>
+<span class="text-text-muted group-hover:text-secondary font-medium">inspect fit →</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Materiality & 3D Spatial Rig Details -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 w-full mt-4 mb-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Spec Card 1: Suspended Modular Rigging -->
+<div class="bg-surface-white/80 p-5 rounded-[24px] border border-border-hairline shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">01 / spatial rigging</span>
+<span class="material-symbols-outlined text-[18px] text-dunes-slate">hvac</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary">matte black overhead industrial rack</h4>
+<p class="font-body-md text-xs text-text-muted mt-1.5 leading-relaxed">
+            Custom engineered architectural steel conduit suspended from the studio cyclorama ceiling. Allows real-time physics-based hanger sway and weight distribution rendering.
+          </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-[11px] font-mono text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>rig tension: 120n · neutral gravity</span>
+</div>
+</div>
+<!-- Spec Card 2: Fabric Simulation Engine -->
+<div class="bg-surface-white/80 p-5 rounded-[24px] border border-border-hairline shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">02 / textile physics</span>
+<span class="material-symbols-outlined text-[18px] text-dunes-slate">waves</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary">pbr drape &amp; parachute gathers</h4>
+<p class="font-body-md text-xs text-text-muted mt-1.5 leading-relaxed">
+            Every garment features high-density micro-polygonal meshes reflecting accurate wrinkle behavior, double-stitch ruched tensions, and heavy hem puddle pooling.
+          </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-[11px] font-mono text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-pedestal-light"></span>
+<span>subsurface scatter: 0.18 · peach sheen</span>
+</div>
+</div>
+<!-- Spec Card 3: Mirror Hall Bridge -->
+<div class="bg-surface-white/80 p-5 rounded-[24px] border border-border-hairline shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">03 / avatar fit trial</span>
+<span class="material-symbols-outlined text-[18px] text-dunes-slate">accessibility_new</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary">seamless mirror hall transition</h4>
+<p class="font-body-md text-xs text-text-muted mt-1.5 leading-relaxed">
+            Move any garment from this showroom rack directly onto the 3D high-gloss digital mannequin to experiment with layering boleros, tube tops, and stacked denim.
+          </p>
+</div>
+<div class="pt-4">
+<a class="font-title-sm text-xs text-secondary hover:underline flex items-center gap-1" data-path="y2k-streetwear-mirror-hall-outfit-builder" href="#">
+            launch mirror hall outfit builder
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Logic Script for Stage Orbiting & Drawer Updates -->
+<script>
+    const garmentData = [
+      {
+        title: "soft pink cargo & cami set",
+        focusTag: "active focus: studio rack slot 04",
+        price: "₹3,499",
+        color: "soft candy pink",
+        sku: "drp-y2k-019"
+      },
+      {
+        title: "cherry parachute pants",
+        focusTag: "active focus: studio rack slot 02",
+        price: "₹3,299",
+        color: "cherry wine burgundy",
+        sku: "drp-y2k-012"
+      },
+      {
+        title: "baggy cross denim jeans",
+        focusTag: "active focus: studio rack slot 01",
+        price: "₹3,899",
+        color: "light acid bleach",
+        sku: "drp-y2k-007"
+      },
+      {
+        title: "taurus off-shoulder crop",
+        focusTag: "active focus: studio rack slot 05",
+        price: "₹2,199",
+        color: "bone white rib",
+        sku: "drp-y2k-031"
+      },
+      {
+        title: "oversized marl sweats",
+        focusTag: "active focus: studio rack slot 06",
+        price: "₹2,699",
+        color: "heather marl grey",
+        sku: "drp-y2k-024"
+      },
+      {
+        title: "wave platform runner",
+        focusTag: "active focus: pedestal accessory",
+        price: "₹4,899",
+        color: "optic alabaster",
+        sku: "drp-y2k-099"
+      }
+    ];
+
+    let currentAngleIndex = 0;
+    const angles = [0, 4, -4, 2];
+
+    function toggleCameraAngle() {
+      currentAngleIndex = (currentAngleIndex + 1) % angles.length;
+      const stage = document.getElementById('viewportStage');
+      if (stage) {
+        stage.style.transform = `scale(1.02) rotate(${angles[currentAngleIndex]}deg)`;
+      }
+    }
+
+    function selectGarment(index) {
+      const item = garmentData[index];
+      if (!item) return;
+
+      const titleEl = document.getElementById('drawerTitle');
+      const tagEl = document.getElementById('drawerFocusTag');
+      const priceEl = document.getElementById('drawerPrice');
+      const quickAddPriceEl = document.getElementById('quickAddPrice');
+      const colorNameEl = document.getElementById('selectedColorName');
+      const drawer = document.getElementById('quickDrawer');
+
+      if (titleEl) titleEl.innerText = item.title;
+      if (tagEl) tagEl.innerText = item.focusTag;
+      if (priceEl) priceEl.innerText = item.price;
+      if (quickAddPriceEl) quickAddPriceEl.innerText = item.price;
+      if (colorNameEl) colorNameEl.innerText = item.color;
+
+      if (drawer) {
+        drawer.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+        drawer.classList.add('opacity-100', 'scale-100');
+      }
+
+      // Highlight active carousel card
+      const carousel = document.getElementById('rackCarousel');
+      if (carousel) {
+        const cards = carousel.children;
+        for (let i = 0; i < cards.length; i++) {
+          if (i === index) {
+            cards[i].classList.add('border-2', 'border-secondary', 'shadow-md');
+            cards[i].classList.remove('border-border-hairline', 'shadow-sm');
+          } else {
+            cards[i].classList.remove('border-2', 'border-secondary', 'shadow-md');
+            cards[i].classList.add('border-border-hairline', 'shadow-sm');
+          }
+        }
+      }
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById('quickDrawer');
+      if (drawer) {
+        drawer.classList.toggle('opacity-0');
+        drawer.classList.toggle('pointer-events-none');
+        drawer.classList.toggle('scale-95');
+      }
+    }
+
+    function changeColor(name, hex, btn) {
+      const colorLabel = document.getElementById('selectedColorName');
+      if (colorLabel) colorLabel.innerText = name;
+      
+      const parent = btn.parentElement;
+      const buttons = parent.querySelectorAll('button');
+      buttons.forEach(b => {
+        b.classList.remove('ring-2', 'ring-secondary', 'ring-offset-2');
+        b.classList.add('ring-1', 'ring-border-hairline', 'ring-offset-1');
+      });
+      btn.classList.remove('ring-1', 'ring-border-hairline', 'ring-offset-1');
+      btn.classList.add('ring-2', 'ring-secondary', 'ring-offset-2');
+    }
+
+    function selectSize(btn) {
+      const parent = btn.parentElement;
+      const buttons = parent.querySelectorAll('button:not([disabled])');
+      buttons.forEach(b => {
+        b.className = 'py-1 rounded-lg border border-border-hairline text-center text-xs font-semibold hover:border-secondary transition-all cursor-pointer';
+      });
+      btn.className = 'py-1 rounded-lg bg-primary text-on-primary text-center text-xs font-semibold shadow-xs';
+    }
+
+    function quickAddToBag() {
+      const bagBtn = document.getElementById('bagButton');
+      if (!bagBtn) return;
+      const originalHTML = bagBtn.innerHTML;
+      bagBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-emerald-600">check</span><span class="text-emerald-700">added to drape bag</span>';
+      setTimeout(() => {
+        bagBtn.innerHTML = originalHTML;
+      }, 2000);
+    }
+  </script>
+</div></main>
+<!-- FLOATING BOTTOM DOCK: CAPSULE CATEGORY SWITCHER & TRY-ON -->
+<aside class="fixed bottom-6 left-0 right-0 z-40 flex justify-center px-gutter pointer-events-none">
+<div class="pointer-events-auto hud-glass p-1.5 rounded-full shadow-[0_16px_40px_-8px_rgba(17,17,17,0.16)] border border-border-hairline overflow-x-auto max-w-full flex items-center gap-1.5">
+<!-- Capsule Tag Pill -->
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 ml-1">
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span>
+</div>
+<!-- Category Navigation Pills -->
+<nav class="flex items-center gap-1" data-active-classes="bg-primary text-on-primary shadow-xs font-semibold">
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="y2k-streetwear-capsule-3d-walkthrough" href="#">y2k streetwear</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room" href="#">all garments</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room-bodysuits" href="#">bodysuits</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room-cyber-jerseys" href="#">cyber jerseys</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-rack-room-helmets-accessories" href="#">helmets &amp; accessories</a>
+<a class="px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap text-xs font-medium text-on-surface-variant hover:text-secondary hover:bg-surface-white/60" data-path="spider-verse-mirror-hall" href="#">mirror hall try-on</a>
+</nav>
+<!-- Audio Ambiance Quick Toggle -->
+<button class="w-8 h-8 rounded-full bg-surface-white border border-border-hairline text-on-surface hover:text-secondary flex items-center justify-center shrink-0 mr-1 ml-1 cursor-pointer" onclick="toggleAudio()" title="Toggle audio ambiance">
+<span class="material-symbols-outlined text-[15px]" id="bottomAudioIcon">volume_up</span>
+</button>
+</div>
+</aside>
+<!-- Studio Footer: 2026 Drape Spatial Engine -->
+<footer class="w-full bg-studio-floor/60 py-6 border-t border-border-hairline">
+<div class="max-w-7xl mx-auto px-gutter md:px-margin-md flex flex-col md:flex-row items-center justify-between gap-3 text-text-muted font-label-sm text-xs">
+<div>© 2026 Drape Architectural Fashion Studio. Spatial Engine &amp; Cyber Athletic Capsule.</div>
+<div class="flex flex-wrap items-center gap-4">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-glow-pedestal"></span>
+          drape spatial engine 60fps
+        </span>
+<span>studio cyclorama #FCEFED</span>
+<span>pbr cyber radiance v2.6</span>
+</div>
+</div>
+</footer>
+<script>
+    let isAudioActive = true;
+    function toggleAudio() {
+      isAudioActive = !isAudioActive;
+      const bottomIcon = document.getElementById('bottomAudioIcon');
+      if (bottomIcon) {
+        bottomIcon.innerText = isAudioActive ? 'volume_up' : 'volume_off';
+      }
+    }
+  </script>
+</body></html>

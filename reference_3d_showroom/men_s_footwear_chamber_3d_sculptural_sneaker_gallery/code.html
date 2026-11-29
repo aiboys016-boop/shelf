@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-variant":"#ece0de","glow-pedestal":"#FF7043","surface-container-high":"#f2e5e3","tertiary-fixed":"#ffdbd0","on-surface-variant":"#444748","on-tertiary-fixed":"#3a0a00","on-tertiary-container":"#df592e","on-secondary-container":"#fefbff","on-secondary":"#ffffff","border-hairline":"rgba(201, 206, 216, 0.45)","outline-variant":"#c4c7c7","secondary":"#004fda","secondary-fixed-dim":"#b5c4ff","on-primary-container":"#858383","background":"#fff8f7","surface-container-low":"#fef1ef","studio-floor":"#F4EAE7","dunes-slate":"#7E879E","primary-container":"#1c1b1b","primary-fixed-dim":"#c8c6c5","secondary-fixed":"#dbe1ff","on-primary-fixed-variant":"#474646","inverse-primary":"#c8c6c5","tertiary-container":"#3a0a00","surface-container-highest":"#ece0de","inverse-surface":"#362f2e","on-error-container":"#93000a","text-muted":"#6B7380","primary":"#000000","on-primary":"#ffffff","text-disabled":"#9CA3AF","on-tertiary":"#ffffff","outline":"#747878","surface-container-lowest":"#ffffff","on-background":"#201a19","surface-bright":"#fff8f7","bg-tint":"#FCEFED","surface-dim":"#e4d7d5","surface-container":"#f8ebe9","surface-white":"#FFFFFF","inverse-on-surface":"#fbeeec","pedestal-light":"#FF8A65","error-container":"#ffdad6","on-tertiary-fixed-variant":"#852300","surface-tint":"#5f5e5e","secondary-container":"#2b69fd","tertiary-fixed-dim":"#ffb59f","on-secondary-fixed":"#00174d","on-secondary-fixed-variant":"#003cac","tertiary":"#000000","on-primary-fixed":"#1c1b1b","primary-fixed":"#e5e2e1","on-error":"#ffffff","on-surface":"#201a19","error":"#ba1a1a","surface":"#fff8f7"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"gutter":"1rem","margin":"1rem","gutter-lg":"1.5rem","space-lg":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-xl":"2rem","space-xs":"0.375rem","margin-md":"1.5rem"},fontFamily:{"label-sm":["Bricolage Grotesque"],"headline-lg-mobile":["Bricolage Grotesque"],"title-md":["Bricolage Grotesque"],"headline-lg":["Bricolage Grotesque"],"title-sm":["Bricolage Grotesque"],"body-md":["Bricolage Grotesque"]},fontSize:{"label-sm":["11px",{lineHeight:"14px",fontWeight:"500"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.03em",fontWeight:"700"}],"title-sm":["14px",{lineHeight:"20px",fontWeight:"600"}],"body-md":["13px",{lineHeight:"18px",fontWeight:"500"}]}}}}</script></head><body class="bg-bg-tint font-body-md text-body-md text-on-surface antialiased min-h-screen relative selection:bg-secondary selection:text-on-secondary"><header class="fixed top-0 left-0 right-0 z-50 pointer-events-none px-gutter md:px-gutter-lg pt-space-md"><div class="h-14 max-w-7xl mx-auto flex items-center justify-between pointer-events-auto"><div class="flex items-center gap-space-sm"><button aria-label="go back" class="w-10 h-10 rounded-full bg-surface-white/85 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center justify-center text-on-surface hover:text-secondary hover:bg-surface-white transition-colors"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><nav aria-label="Breadcrumb" class="flex items-center px-space-md py-space-xs rounded-full bg-surface-white/85 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.04)]"><span class="font-title-md text-title-md tracking-tight text-primary font-bold lowercase">drape studio</span><span class="mx-space-xs text-text-disabled font-body-md text-body-md">/</span><span class="font-body-md text-body-md text-on-surface-variant font-medium lowercase">showroom</span></nav></div><nav class="hidden lg:flex items-center gap-space-xs bg-surface-white/85 backdrop-blur-md p-space-xs rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.04)]" data-active-classes="bg-primary text-on-primary shadow-[0_2px_8px_rgba(0,0,0,0.08)]"><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="streetwear" href="#">streetwear</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="hoodies" href="#">hoodies</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="sarees" href="#">sarees</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="footwear" href="#">footwear</a><a class="px-space-md py-space-xs rounded-full font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="mirror-hall" href="#">mirror hall</a></nav><div class="flex items-center gap-space-sm"><a aria-label="Shopping bag" class="flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-primary text-on-primary hover:bg-secondary transition-all shadow-[0_4px_12px_rgba(17,17,17,0.06)]" data-path="bag-checkout" href="#"><span class="font-title-sm text-title-sm lowercase">bag</span><span class="w-1.5 h-1.5 rounded-full bg-pedestal-light animate-pulse"></span><span class="font-body-md text-body-md text-surface-container-high">$1,420</span><span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm font-semibold">2</span></a><button aria-label="User account" class="w-10 h-10 rounded-full bg-surface-white/85 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center justify-center text-on-surface hover:text-secondary hover:bg-surface-white transition-colors"><span class="material-symbols-outlined text-[20px]">person</span></button></div></div></header><main class="w-full pt-14 pb-28 min-h-screen bg-bg-tint"><div class="flex flex-col w-full relative select-none overflow-hidden" id="interactive-chamber">
+<!-- Custom Interactive Magnetic Cursor -->
+<div class="pointer-events-none fixed z-[90] rounded-full transition-all duration-150 ease-out -translate-x-1/2 -translate-y-1/2 w-[30px] h-[30px] bg-secondary/0 shadow-sm" id="cursor-ring" style="box-shadow: 0 0 0 1px #000000; left: -100px; top: -100px;"></div>
+<div class="pointer-events-none fixed z-[91] rounded-full -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-primary transition-transform duration-75" id="cursor-dot" style="left: -100px; top: -100px;"></div>
+<!-- 3D Spatial Canvas Viewport Area -->
+<div class="relative w-full h-[901px] md:h-[942px] overflow-hidden flex items-stretch">
+<!-- Spatial Canvas Photographic Environment -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out scale-100" data-alt="A tranquil architectural footwear showroom with classical terracotta arches, curved sand plaster walls, fluted columns, and warm peach glow lighting. Glowing frosted glass circular plinths on a saturated peach carpet showcase luxury chunky futuristic sneakers and archival athletic shoes. In the background a black technical hoodie and cargo pants hang on a minimalist wall rail." id="spatial-canvas-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZOq0lHMAk498NT6l1oqQfsrg6TibVPX7gBL03uRIvFeyni8-POZbya-tae3FHyHuO2Js0PhzQOfAS6MXO6rJmz57Rl7mTfyUVx3m9Jvan9c05JzbHPMZYXgwuHvNW5Rv5SgK0qk-RxOCDSr0jvyVsfKRgCYUv6npef8Mtb77-_0rg4ZBl5fcfLZyf_6YxqthdWzvOuX8mvsfaCzc6d5jRNlHv4eVsSDkdqcjyTdbogoxV1B8W1FTjVg')"></div>
+<!-- Ambient Studio Lighting & Vignette Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-bg-tint via-transparent to-bg-tint/40 pointer-events-none"></div>
+<div class="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-primary/10 pointer-events-none"></div>
+<!-- HUD Overlay Top Bar Contextual Badges -->
+<div class="absolute top-space-md left-space-md md:left-space-lg flex flex-col gap-space-xs z-30 pointer-events-none">
+<div class="pointer-events-auto inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white/90 backdrop-blur-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-glow-pedestal animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary tracking-wide lowercase">chamber 06 / men's footwear pavilion · ray-traced spatial tracking</span>
+</div>
+<div class="pointer-events-auto flex items-center gap-space-xs">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white/75 backdrop-blur-md shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">orbit</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant lowercase">interactive 3d cursor orbit enabled</span>
+</div>
+<!-- Seasonal Chamber Portal Switcher -->
+<div class="relative group">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-white/85 hover:bg-surface-white backdrop-blur-md text-primary hover:text-secondary shadow-sm transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span class="font-label-sm text-label-sm lowercase font-semibold">chamber portal</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<div class="absolute left-0 mt-space-xs w-48 p-space-xs bg-surface-white/95 backdrop-blur-xl rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-all pointer-events-none group-hover:pointer-events-auto flex flex-col gap-1 z-50">
+<a class="px-space-md py-space-xs rounded-full text-on-surface hover:bg-studio-floor font-label-sm text-label-sm transition-colors lowercase" href="#">winter alpine chamber</a>
+<a class="px-space-md py-space-xs rounded-full text-on-surface hover:bg-studio-floor font-label-sm text-label-sm transition-colors lowercase" href="#">monsoon techwear</a>
+<a class="px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm lowercase" href="#">summer dunes pavilion</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Spatial Hotspots Mounted on Plinths in 3D Space -->
+<!-- Hotspot 01: Cybernetic Chunky Sole Runner (Center Active) -->
+<div class="absolute top-[68%] left-[52%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group plinth-node" data-target="0">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 rounded-full bg-secondary/20 animate-ping"></div>
+<div class="w-7 h-7 rounded-full bg-surface-white shadow-lg flex items-center justify-center transition-transform group-hover:scale-125">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+</div>
+<!-- Floating Interactive Tag -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 px-space-md py-space-xs bg-surface-white/95 backdrop-blur-md rounded-full shadow-lg whitespace-nowrap opacity-90 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-primary font-semibold lowercase">plinth 01 · cybernetic chunky</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">₹6,499</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 02: Sand Dune YZY Sculpt (Left Plinth) -->
+<div class="absolute top-[64%] left-[28%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group plinth-node" data-target="1">
+<div class="relative flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-surface-white/90 backdrop-blur-sm shadow-md flex items-center justify-center transition-transform group-hover:scale-125">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<div class="absolute bottom-7 left-1/2 -translate-x-1/2 px-space-sm py-1 bg-surface-white/90 backdrop-blur-md rounded-full shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-primary lowercase">plinth 02 · sand dune sculpt</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 03: Archival Retro Trainer (Right Low Plinth) -->
+<div class="absolute top-[67%] left-[71%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group plinth-node" data-target="2">
+<div class="relative flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-surface-white/90 backdrop-blur-sm shadow-md flex items-center justify-center transition-transform group-hover:scale-125">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<div class="absolute bottom-7 left-1/2 -translate-x-1/2 px-space-sm py-1 bg-surface-white/90 backdrop-blur-md rounded-full shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-primary lowercase">plinth 03 · archival retro</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 04: Technical Trail Runner (Center Back Plinth) -->
+<div class="absolute top-[59%] left-[45%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group plinth-node" data-target="3">
+<div class="relative flex items-center justify-center">
+<div class="w-5 h-5 rounded-full bg-surface-white/90 backdrop-blur-sm shadow-md flex items-center justify-center transition-transform group-hover:scale-125">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="absolute bottom-7 left-1/2 -translate-x-1/2 px-space-sm py-1 bg-surface-white/90 backdrop-blur-md rounded-full shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-primary lowercase">plinth 04 · technical trail</span>
+</div>
+</div>
+</div>
+<!-- Hotspot: Wall Apparel Rack Pairing -->
+<div class="absolute top-[32%] left-[36%] -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group">
+<div class="relative flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-surface-white/90 backdrop-blur-md shadow-md flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[13px]">checkroom</span>
+</div>
+<div class="absolute top-7 left-1/2 -translate-x-1/2 px-space-md py-1 bg-surface-white/95 backdrop-blur-md rounded-full shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary font-medium lowercase">pair with washed graphite hoodie &amp; cargo</span>
+</div>
+</div>
+</div>
+<!-- Spatial Camera Viewport Controls (Bottom Left) -->
+<div class="absolute bottom-32 left-space-md md:left-space-lg z-30 hidden sm:flex items-center gap-space-xs bg-surface-white/80 backdrop-blur-md p-space-xs rounded-full shadow-sm">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-studio-floor transition-colors" id="cam-reset" title="Reset View">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+</button>
+<div class="w-px h-4 bg-outline-variant"></div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-studio-floor transition-colors" id="cam-rotate-left" title="Rotate Orbit Left">
+<span class="material-symbols-outlined text-[16px]">rotate_left</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-studio-floor transition-colors" id="cam-rotate-right" title="Rotate Orbit Right">
+<span class="material-symbols-outlined text-[16px]">rotate_right</span>
+</button>
+<div class="w-px h-4 bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-space-xs lowercase">plinth perspective 104°</span>
+</div>
+<!-- Floating Product Focus Deck (Right Side Floating Sheet) -->
+<aside class="absolute top- space-md right-space-md md:right-space-lg top-space-md z-40 w-full sm:w-[380px] max-h-[calc(100%-80px)] overflow-y-auto no-scrollbar rounded-lg bg-surface-white/95 backdrop-blur-2xl shadow-2xl p-space-lg flex flex-col justify-between transition-all duration-300">
+<div class="flex flex-col gap-space-md">
+<!-- Sheet Header with Status -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold lowercase">plinth focus · 01 of 05</span>
+</div>
+<button aria-label="Minimize focus panel" class="w-7 h-7 rounded-full bg-studio-floor flex items-center justify-center text-on-surface hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[16px]">unfold_less</span>
+</button>
+</div>
+<!-- Product Identity -->
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight lowercase" id="active-title">cybernetic chunky sole runner</h1>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-title-md text-title-md text-primary font-bold lowercase" id="active-price">₹6,499</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">tax &amp; duty inclusive</span>
+</div>
+</div>
+<!-- Sole Elevation Profile Chips -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant lowercase">sculptural profile</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">58mm elevation</span>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="sole-chip px-space-md py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all lowercase">low profile</button>
+<button class="sole-chip px-space-md py-space-xs rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all lowercase">chunky platform</button>
+<button class="sole-chip px-space-md py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all lowercase">hyper-sculpt</button>
+</div>
+</div>
+<!-- Colorway Selector -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant lowercase">colorway</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold lowercase" id="colorway-label">obsidian &amp; electric blue</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<!-- Active Swatch: Obsidian & Electric Blue -->
+<button class="color-swatch relative w-7 h-7 rounded-full p-[2px] transition-all bg-secondary" data-name="obsidian &amp; electric blue">
+<span class="block w-full h-full rounded-full bg-primary"></span>
+</button>
+<!-- Swatch: Sand Dune -->
+<button class="color-swatch relative w-7 h-7 rounded-full p-[2px] hover:scale-105 transition-all bg-transparent" data-name="sand dune sculpt">
+<span class="block w-full h-full rounded-full bg-studio-floor"></span>
+</button>
+<!-- Swatch: Ghost White -->
+<button class="color-swatch relative w-7 h-7 rounded-full p-[2px] hover:scale-105 transition-all bg-transparent" data-name="ghost white retro">
+<span class="block w-full h-full rounded-full bg-surface-white shadow-inner"></span>
+</button>
+<!-- Swatch: Carbon Noir -->
+<button class="color-swatch relative w-7 h-7 rounded-full p-[2px] hover:scale-105 transition-all bg-transparent" data-name="carbon noir trail">
+<span class="block w-full h-full rounded-full bg-on-surface-variant"></span>
+</button>
+</div>
+</div>
+<!-- Men's UK / EU Sizing -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant lowercase">men's uk / eu sizing</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline lowercase" href="#">digital fit guide</a>
+</div>
+<div class="grid grid-cols-6 gap-space-xs text-center">
+<button class="size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all">40</button>
+<button class="size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all">41</button>
+<button class="size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-bold shadow-sm transition-all">42</button>
+<button class="size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all">43</button>
+<button class="size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all">44</button>
+<button class="size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-text-disabled cursor-not-allowed line-through" disabled="">45</button>
+</div>
+</div>
+<!-- Outfit Pairing Suggested Module -->
+<div class="p-space-md rounded-DEFAULT bg-studio-floor/70 flex flex-col gap-space-xs transition-colors hover:bg-studio-floor">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold lowercase">curated chamber pair</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">wall rack 03</span>
+</div>
+<p class="font-body-md text-body-md text-primary lowercase">oversized washed graphite hoodie + tapered cargo (+₹5,999)</p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant lowercase">matte black heavy cotton</span>
+</div>
+<button class="px-space-md py-1 rounded-full font-label-sm text-label-sm bg-surface-white text-primary hover:bg-secondary hover:text-on-secondary shadow-sm transition-colors lowercase cursor-pointer">
+              + add to outfit
+            </button>
+</div>
+</div>
+</div>
+<!-- Action Buttons Block -->
+<div class="flex flex-col gap-space-xs mt-space-md pt-space-xs">
+<button class="w-full py-space-sm px-space-lg rounded-full bg-primary hover:bg-secondary text-on-primary font-title-sm text-title-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-space-sm lowercase cursor-pointer" id="add-to-bag-btn">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>add to bag — ₹6,499</span>
+</button>
+<a class="w-full py-space-xs px-space-md rounded-full bg-surface-white hover:bg-studio-floor text-primary font-body-md text-body-md shadow-sm transition-colors flex items-center justify-center gap-1.5 lowercase" href="#">
+<span>transfer to mannequin (mirror hall)</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+</a>
+</div>
+</aside>
+</div>
+<!-- Floating Bottom Sneaker Carousel (Architectural Plinth Row) -->
+<div class="w-full max-w-7xl mx-auto px-gutter md:px-gutter-lg -mt-20 md:-mt-24 z-30 pb-4">
+<div class="flex items-center justify-between mb-space-xs px-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-sm text-title-sm text-primary lowercase">sculptural chamber lineup</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">(select plinth to focus)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="scroll left" class="w-8 h-8 rounded-full bg-surface-white shadow-sm flex items-center justify-center text-primary hover:text-secondary transition-colors" id="carousel-left">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button aria-label="scroll right" class="w-8 h-8 rounded-full bg-surface-white shadow-sm flex items-center justify-center text-primary hover:text-secondary transition-colors" id="carousel-right">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Swipe Carousel -->
+<div class="flex items-stretch gap-space-md overflow-x-auto no-scrollbar py-2 px-1 scroll-smooth" id="plinth-carousel">
+<!-- Card 01: Active Cybernetic Chunky Runner -->
+<div class="carousel-card min-w-[210px] md:min-w-[230px] p-space-md rounded-lg bg-surface-white shadow-xl flex flex-col justify-between cursor-pointer transition-all duration-300 transform -translate-y-1 relative" data-color="obsidian &amp; electric blue" data-index="0" data-price="₹6,499" data-title="cybernetic chunky sole runner">
+<div class="absolute top-space-md right-space-md">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary font-semibold lowercase">plinth 01</span>
+<span class="font-title-sm text-title-sm text-primary lowercase">cybernetic chunky runner</span>
+</div>
+<div class="h-20 my-space-xs flex items-center justify-center relative">
+<div class="w-16 h-16 rounded-full bg-glow-pedestal/20 absolute blur-lg"></div>
+<span class="material-symbols-outlined text-[42px] text-primary">sprint</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-sm text-title-sm text-primary font-bold lowercase">₹6,499</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium lowercase">in focus</span>
+</div>
+</div>
+<!-- Card 02: Sand Dune YZY Sculpt -->
+<div class="carousel-card min-w-[210px] md:min-w-[230px] p-space-md rounded-lg bg-surface-white/90 hover:bg-surface-white shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer transition-all duration-300" data-color="sand dune sculpt" data-index="1" data-price="₹7,199" data-title="sand dune yzy sculpt">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium lowercase">plinth 02</span>
+<span class="font-title-sm text-title-sm text-primary lowercase">sand dune yzy sculpt</span>
+</div>
+<div class="h-20 my-space-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-[42px] text-dunes-slate">steps</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-sm text-title-sm text-primary font-bold lowercase">₹7,199</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">chamber 06</span>
+</div>
+</div>
+<!-- Card 03: Archival Retro Trainer -->
+<div class="carousel-card min-w-[210px] md:min-w-[230px] p-space-md rounded-lg bg-surface-white/90 hover:bg-surface-white shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer transition-all duration-300" data-color="ghost white retro" data-index="2" data-price="₹5,299" data-title="archival retro trainer">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium lowercase">plinth 03</span>
+<span class="font-title-sm text-title-sm text-primary lowercase">archival retro trainer</span>
+</div>
+<div class="h-20 my-space-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-[42px] text-on-surface-variant">directions_walk</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-sm text-title-sm text-primary font-bold lowercase">₹5,299</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">milano archive</span>
+</div>
+</div>
+<!-- Card 04: Technical Trail Runner -->
+<div class="carousel-card min-w-[210px] md:min-w-[230px] p-space-md rounded-lg bg-surface-white/90 hover:bg-surface-white shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer transition-all duration-300" data-color="carbon noir trail" data-index="3" data-price="₹5,899" data-title="technical trail runner">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium lowercase">plinth 04</span>
+<span class="font-title-sm text-title-sm text-primary lowercase">technical trail runner</span>
+</div>
+<div class="h-20 my-space-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-[42px] text-on-surface-variant">hiking</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-sm text-title-sm text-primary font-bold lowercase">₹5,899</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">vibram sole</span>
+</div>
+</div>
+<!-- Card 05: Monolith Knit Slip-On -->
+<div class="carousel-card min-w-[210px] md:min-w-[230px] p-space-md rounded-lg bg-surface-white/90 hover:bg-surface-white shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer transition-all duration-300" data-color="carbon noir" data-index="4" data-price="₹4,799" data-title="monolith knit slip-on">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium lowercase">plinth 05</span>
+<span class="font-title-sm text-title-sm text-primary lowercase">monolith knit slip-on</span>
+</div>
+<div class="h-20 my-space-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-[42px] text-on-surface-variant">roller_skating</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-sm text-title-sm text-primary font-bold lowercase">₹4,799</span>
+<span class="font-label-sm text-label-sm text-text-muted lowercase">seamless 3d</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initChamberShowroom() {
+    const ring = document.getElementById('cursor-ring');
+    const dot = document.getElementById('cursor-dot');
+    const container = document.getElementById('interactive-chamber');
+    const canvasBg = document.getElementById('spatial-canvas-bg');
+    
+    // Magnetic Cursor Physics Simulation
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = `${mouseX}px`;
+      dot.style.top = `${mouseY}px`;
+    });
+
+    function renderCursor() {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      ring.style.left = `${ringX}px`;
+      ring.style.top = `${ringY}px`;
+      requestAnimationFrame(renderCursor);
+    }
+    renderCursor();
+
+    // Hover states for interactive elements
+    const hoverables = document.querySelectorAll('button, a, .plinth-node, .carousel-card');
+    hoverables.forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '54px';
+        ring.style.height = '54px';
+        ring.style.backgroundColor = 'rgba(0, 79, 218, 0.12)';
+        ring.style.boxShadow = '0 0 24px rgba(0, 79, 218, 0.45)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '30px';
+        ring.style.height = '30px';
+        ring.style.backgroundColor = 'transparent';
+        ring.style.boxShadow = '0 0 0 1px #000000';
+      });
+    });
+
+    // 3D Canvas Micro-Parallax Orbit
+    let panOffset = 0;
+    container.addEventListener('mousemove', (e) => {
+      const rect = container.getBoundingClientRect();
+      const xRatio = (e.clientX - rect.left) / rect.width - 0.5;
+      const yRatio = (e.clientY - rect.top) / rect.height - 0.5;
+      canvasBg.style.transform = `scale(1.04) translate(${(-xRatio * 18) + panOffset}px, ${-yRatio * 12}px)`;
+    });
+
+    // Camera perspective orbit buttons
+    const btnLeft = document.getElementById('cam-rotate-left');
+    const btnRight = document.getElementById('cam-rotate-right');
+    const btnReset = document.getElementById('cam-reset');
+
+    if (btnLeft && btnRight && btnReset) {
+      btnLeft.addEventListener('click', () => {
+        panOffset += 24;
+        canvasBg.style.transform = `scale(1.04) translate(${panOffset}px, 0px)`;
+      });
+      btnRight.addEventListener('click', () => {
+        panOffset -= 24;
+        canvasBg.style.transform = `scale(1.04) translate(${panOffset}px, 0px)`;
+      });
+      btnReset.addEventListener('click', () => {
+        panOffset = 0;
+        canvasBg.style.transform = `scale(1) translate(0px, 0px)`;
+      });
+    }
+
+    // Carousel & Focus Deck Reactive Sync
+    const cards = document.querySelectorAll('.carousel-card');
+    const titleEl = document.getElementById('active-title');
+    const priceEl = document.getElementById('active-price');
+    const colorLabelEl = document.getElementById('colorway-label');
+    const bagBtn = document.getElementById('add-to-bag-btn');
+
+    function selectProduct(card) {
+      cards.forEach(c => {
+        c.classList.remove('-translate-y-1', 'shadow-xl');
+        c.classList.add('shadow-sm');
+        const focusBadge = c.querySelector('.text-secondary');
+        if (focusBadge && focusBadge.textContent.includes('in focus')) {
+          focusBadge.textContent = 'chamber 06';
+          focusBadge.className = 'font-label-sm text-label-sm text-text-muted lowercase';
+        }
+      });
+
+      card.classList.add('-translate-y-1', 'shadow-xl');
+      card.classList.remove('shadow-sm');
+
+      const title = card.getAttribute('data-title');
+      const price = card.getAttribute('data-price');
+      const color = card.getAttribute('data-color');
+
+      titleEl.textContent = title;
+      priceEl.textContent = price;
+      colorLabelEl.textContent = color;
+      bagBtn.querySelector('span:last-child').textContent = `add to bag — ${price}`;
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => selectProduct(card));
+    });
+
+    // Plinth 3D Hotspot Clicks
+    const plinths = document.querySelectorAll('.plinth-node');
+    plinths.forEach(plinth => {
+      plinth.addEventListener('click', () => {
+        const targetIdx = plinth.getAttribute('data-target');
+        const targetCard = document.querySelector(`.carousel-card[data-index="${targetIdx}"]`);
+        if (targetCard) {
+          selectProduct(targetCard);
+          targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    });
+
+    // Carousel buttons
+    const carousel = document.getElementById('plinth-carousel');
+    document.getElementById('carousel-left')?.addEventListener('click', () => {
+      carousel.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    document.getElementById('carousel-right')?.addEventListener('click', () => {
+      carousel.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+
+    // Size chip selection
+    const sizeChips = document.querySelectorAll('.size-chip:not([disabled])');
+    sizeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        sizeChips.forEach(c => {
+          c.className = 'size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all';
+        });
+        chip.className = 'size-chip py-space-xs rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-bold shadow-sm transition-all';
+      });
+    });
+
+    // Sole profile chip selection
+    const soleChips = document.querySelectorAll('.sole-chip');
+    soleChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        soleChips.forEach(c => {
+          c.className = 'sole-chip px-space-md py-space-xs rounded-full font-label-sm text-label-sm bg-studio-floor text-on-surface hover:bg-surface-container transition-all lowercase';
+        });
+        chip.className = 'sole-chip px-space-md py-space-xs rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all lowercase';
+      });
+    });
+
+    // Color Swatch Selection
+    const swatches = document.querySelectorAll('.color-swatch');
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        swatches.forEach(s => s.classList.replace('bg-secondary', 'bg-transparent'));
+        swatch.classList.replace('bg-transparent', 'bg-secondary');
+        colorLabelEl.textContent = swatch.getAttribute('data-name');
+      });
+    });
+  })();
+</script></main><div class="fixed bottom-space-lg left-0 right-0 z-40 pointer-events-none flex justify-center px-margin"><nav aria-label="Category switcher" class="pointer-events-auto flex items-center gap-space-xs bg-surface-white/85 backdrop-blur-xl p-space-xs rounded-full shadow-[0_12px_32px_-4px_rgba(17,17,17,0.12),0_4px_12px_rgba(17,17,17,0.06)] border border-border-hairline" data-active-classes="bg-primary text-on-primary shadow-[0_2px_8px_rgba(0,0,0,0.08)]"><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="streetwear" href="#">streetwear</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="hoodies" href="#">hoodies</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="sarees" href="#">sarees</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="footwear" href="#">footwear</a><a class="px-space-md py-space-xs rounded-full font-title-sm text-title-sm text-on-surface-variant hover:text-secondary transition-colors lowercase" data-path="mirror-hall" href="#">mirror hall</a></nav></div><footer class="w-full bg-studio-floor/60 py-space-xl"><div class="max-w-7xl mx-auto px-gutter md:px-gutter-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-space-md"><span>© drape studio architectural fashion</span><span>contemporary archives</span></div><div class="flex items-center gap-space-lg font-body-md text-body-md lowercase"><span>milan</span><span>paris</span><span>kyoto</span></div></div></footer></body></html>
