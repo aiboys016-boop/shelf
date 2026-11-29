@@ -54,16 +54,54 @@ const catalogJSON = JSON.stringify(
 ).replace(/</g, '\\u003c');
 ---
 
-<Layout title="Wishlink Drops — Curated Instagram Fashion Finds | SHEF." activeNav="wishlink"
+<Layout title="Wishlink Drops — Curated Instagram Fashion Finds | SHEF." activeNav="wishlink" hideNavbar={true}
   description="Explore trending fashion pieces as seen on Instagram Reels. Curated daily, verified low prices, 1-tap direct marketplace purchase via Meesho with Free COD.">
 
   <!-- ── Top ticker: Pink Rain clean announcement style ── -->
-  <div class="bg-stone-900 text-stone-300 py-2.5 px-4 text-center border-b border-stone-800">
-    <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.22em] font-medium">
+  <aside class="bg-stone-900 text-stone-300 py-2.5 px-4 text-center border-b border-stone-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
       <span>Curated Reel Outfits · Verified Lowest Market Prices · 100% Free COD Pan-India</span>
     </div>
-  </div>
+  </aside>
+
+  <!-- ── Dedicated Pink Rain-Style Streetwear Header ── -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-xl border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
+        <!-- Wordmark -->
+        <div class="flex items-baseline gap-2.5">
+          <a href="/wishlink" class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink">
+            SHEF<span class="text-gold">.</span>
+          </a>
+          <span class="text-[9px] uppercase tracking-[0.28em] font-semibold text-stone-400 bg-stone-100 px-2.5 py-0.5 rounded-full border border-stone-200/80">
+            Reel Drops
+          </span>
+        </div>
+
+        <!-- Desktop Category Quick Links (Pink Rain Style) -->
+        <nav class="hidden md:flex items-center gap-6 text-[11px] uppercase tracking-[0.2em] font-medium text-stone-500">
+          <a href="#wishlinkGrid" data-nav-chip="all" class="text-ink font-semibold hover:text-gold-dark transition-colors">All Items</a>
+          <a href="#wishlinkGrid" data-nav-chip="hoodies" class="hover:text-ink transition-colors">Hoodies</a>
+          <a href="#wishlinkGrid" data-nav-chip="tees" class="hover:text-ink transition-colors">Tees</a>
+          <a href="#wishlinkGrid" data-nav-chip="outerwear" class="hover:text-ink transition-colors">Jackets</a>
+          <a href="#wishlinkGrid" data-nav-chip="kurtis" class="hover:text-ink transition-colors">Kurtis</a>
+          <a href="#wishlinkGrid" data-nav-chip="dresses" class="hover:text-ink transition-colors">Dresses</a>
+          <a href="#wishlinkGrid" data-nav-chip="u499" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Under ₹499</a>
+        </nav>
+
+        <!-- Right: Boutique Switcher -->
+        <div class="flex items-center gap-3">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 hover:border-ink text-stone-600 hover:text-ink text-[10px] uppercase tracking-[0.18em] font-semibold transition-colors"
+          >
+            <span>← Main Boutique</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <main class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-24">
 
@@ -287,6 +325,14 @@ const catalogJSON = JSON.stringify(
           applyFilters();
         });
       }
+
+      document.querySelectorAll('[data-nav-chip]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const key = a.getAttribute('data-nav-chip');
+          const btn = document.querySelector(`[data-category-filter="${key}"]`);
+          if (btn) btn.click();
+        });
+      });
     });
   </script>
 

@@ -20,6 +20,8 @@ const {
   title = 'SHEF. — Elevate Your Everyday',
   description = 'SHEF is a premium fashion reseller & creator affiliate collective. Curated drops, verified lowest prices, COD via WhatsApp.',
   activeNav = '',
+  hideNavbar = false,
+  hideFooter = false,
 } = Astro.props;
 ---
 
@@ -254,13 +256,13 @@ const {
   <body class="min-h-screen flex flex-col bg-cream text-ink font-sans">
     <!-- route progress bar: gold line across the top on every soft navigation -->
     <div id="routeBar" aria-hidden="true" class="fixed top-0 left-0 h-[2.5px] z-[999] w-0 opacity-0 pointer-events-none" style="background: linear-gradient(90deg, #b49b67, #e3d3a8, #b49b67); transition: width 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease;"></div>
-    <Navbar activeNav={activeNav} />
+    {!hideNavbar && <Navbar activeNav={activeNav} />}
 
     <main class="flex-1 w-full">
       <slot />
     </main>
 
-    <Footer />
+    {!hideFooter && <Footer />}
 
     <!-- Floating studio hotline (WhatsApp) + back-to-top -->
     <div class="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-2.5">
