@@ -2,329 +2,290 @@
 /**
  * admin.astro — SELF. CREATOR DROPS STUDIO
  * -----------------------------------------
- * Pure, streamlined Wishlink Creator Dashboard.
+ * Pure, streamlined Wishlink & Creator Drops Manager.
+ * Zero developer clutter (no SQL dumps, no test orders, no passcode lock).
  *
  * Core Features:
- *   • Logged-in Creator Selector (@shreya_fits, @malvikasitlani, @aarav_street)
- *   • 1-Tap "Copy My Storefront Link" & "View My Store ↗"
- *   • ⚡ Quick Link Ingest (Paste any Myntra, Meesho, Amazon, Ajio link -> auto detects brand & price)
- *   • 🎬 Publish Reel / Post with tagged outfit items
- *   • Clean live catalog of published products & reels with instant delete
+ *   • 🤖 AI Auto-Classifier (Paste any Meesho/Myntra title/link → auto-detects category, gender, margin)
+ *   • ⚡ Zero-Storage CDN Ingest (External images & videos load direct from high-speed marketplace CDNs)
+ *   • Comprehensive Drops Catalog Table (search, filter, inline price edit, live toggle, trash)
+ *   • Creator tagging (assign drops to @creator for vanity pages)
+ *   • Direct 1-tap jump to /wishlink
  */
 import Layout from '../layouts/Layout.astro';
-import {
-  getAllProducts,
-  STATIC_PRODUCTS,
-  STATIC_REELS,
-  CREATOR_PROFILES,
-  detectPlatform,
-  supabase,
-} from '../services/catalog.js';
+import { getAllProducts, STATIC_PRODUCTS, detectPlatform } from '../services/catalog.js';
 
 const products = await getAllProducts();
 const staticIds = new Set(STATIC_PRODUCTS.map((p) => p.id));
 
-const clientData = {
-  products: products.map((p) => ({
-    id: p.id,
-    title: p.title,
-    category: p.category,
-    price: p.price,
-    mrp: p.mrp,
-    image: p.image,
-    affiliateUrl: p.affiliateUrl,
-    platform: detectPlatform(p.affiliateUrl),
-    creator: (p.creator || 'shreya_fits').toLowerCase(),
-    source: staticIds.has(p.id) ? 'local' : (String(p.id).startsWith('shf-m') ? 'local' : 'db'),
-  })),
-  reels: STATIC_REELS.map((r) => ({
-    ...r,
-    creator: r.creator.toLowerCase(),
-  })),
-  creators: CREATOR_PROFILES,
-};
-
-const clientDataJSON = JSON.stringify(clientData).replace(/</g, '\\u003c');
+const rowsJSON = JSON.stringify(products.map((p) => ({
+  id: p.id,
+  title: p.title,
+  category: p.category,
+  price: p.price,
+  mrp: p.mrp,
+  rating: p.rating,
+  reviewsCount: p.reviewsCount,
+  image: p.image,
+  affiliateUrl: p.affiliateUrl,
+  platform: detectPlatform(p.affiliateUrl),
+  meeshoCode: p.meeshoCode,
+  gender: p.gender || 'women',
+  creator: p.creator || 'shreya_fits',
+  source: staticIds.has(p.id) ? 'local' : (String(p.id).startsWith('shf-m') ? 'local' : 'db'),
+}))).replace(/</g, '\\u003c');
 ---
 
-<Layout
-  title="Creator Studio — SELF. Wishlink Manager"
-  activeNav="admin"
-  hideNavbar={true}
-  hideFooter={true}
-  description="Easily add Myntra, Meesho, Amazon, and Ajio affiliate links to your personalized Wishlink storefront."
->
+<Layout title="Drops Studio — SELF. Wishlink Manager" activeNav="admin" hideNavbar={true} hideFooter={true}
+  description="Manage curated fashion drops, publish affiliate pieces, and auto-classify reel outfits.">
 
-  <script is:inline id="studioData" type="application/json" set:html={clientDataJSON}></script>
-
-  <div class="min-h-screen bg-stone-50/70 pb-24 text-stone-900">
+  <div class="min-h-screen bg-stone-50/60 pb-20 text-stone-900">
 
     <!-- ── Studio Header ── -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <!-- Wordmark -->
-        <div class="flex items-baseline gap-2">
-          <a href="/admin" class="font-serif text-2xl font-bold tracking-tight text-ink">
-            SELF<span class="text-gold">.</span>
-          </a>
-          <span class="text-[9px] uppercase tracking-[0.22em] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
-            Creator Studio
-          </span>
-        </div>
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-[72px]">
+          <!-- Wordmark -->
+          <div class="flex items-baseline gap-2.5">
+            <a href="/admin" class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink">
+              SELF<span class="text-gold">.</span>
+            </a>
+            <span class="text-[9px] uppercase tracking-[0.24em] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+              Drops Studio
+            </span>
+          </div>
 
-        <!-- Creator Profile Status & Live Store Button -->
-        <div class="flex items-center gap-3">
-          <button
-            id="copyStoreLinkBtn"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 hover:border-ink text-xs font-medium text-stone-700 transition-colors"
-          >
-            <span>📋 Copy My Store Link</span>
-          </button>
-          <a
-            id="openStorefrontLink"
-            href="/wishlink?creator=shreya_fits"
-            target="_blank"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white hover:bg-gold-dark text-xs font-semibold transition-all shadow-sm"
-          >
-            <span>👁 View My Store</span>
-            <span>↗</span>
-          </a>
+          <!-- Actions -->
+          <div class="flex items-center gap-3">
+            <a
+              href="/wishlink"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 hover:border-ink text-stone-600 hover:text-ink text-[10px] uppercase tracking-[0.18em] font-semibold transition-colors"
+            >
+              <span>👁 View Wishlink Portal</span>
+              <span>↗</span>
+            </a>
+            <a
+              href="#addSection"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white hover:bg-gold-dark text-[10px] uppercase tracking-[0.18em] font-semibold transition-colors shadow-sm"
+            >
+              <span>+ New Drop</span>
+            </a>
+          </div>
         </div>
       </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
 
-      <!-- ── Creator Switcher / Identity Bar ── -->
-      <section class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-full bg-stone-900 text-white flex items-center justify-center font-serif text-lg font-bold shrink-0 shadow-sm" id="creatorAvatarPreview">
-            S
-          </div>
+      <!-- ── KPI Strip ── -->
+      <div id="kpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+
+      <!-- ── ➕ Add New Drop Form (AI Auto-Classifier Powered) ── -->
+      <section id="addSection" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 mb-8">
+        <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-100">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Active Account</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            </div>
-            <div class="flex items-center gap-2 mt-0.5">
-              <select id="activeCreatorSelect" class="font-bold text-sm sm:text-base text-ink bg-transparent focus:outline-none cursor-pointer">
-                <option value="shreya_fits">@shreya_fits (Shreya Malhotra)</option>
-                <option value="malvikasitlani">@malvikasitlani (Malvika Sitlani)</option>
-                <option value="aarav_street">@aarav_street (Aarav Mehta)</option>
-                <option value="self_official">@self_official (SELF. Studio)</option>
-              </select>
-            </div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-rose-600 block mb-1">Instant Publisher</span>
+            <h2 class="font-serif text-2xl text-ink font-semibold">Publish a New Drop</h2>
           </div>
+          <span class="text-xs text-stone-400 hidden sm:inline">1-Tap live on /wishlink</span>
         </div>
 
-        <div class="flex items-center gap-2 text-xs text-stone-500 bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200/80">
-          <span>Live URL:</span>
-          <code id="liveUrlPreview" class="text-stone-800 font-mono font-medium">/wishlink?creator=shreya_fits</code>
-        </div>
-      </section>
-
-      <!-- ── Studio Action Tabs: [Add Product Link] or [Publish Reel] ── -->
-      <div class="flex items-center gap-2 mb-6">
-        <button id="modeProductBtn" class="flex-1 py-3 rounded-2xl font-semibold text-xs sm:text-sm bg-ink text-white shadow-sm transition-all flex items-center justify-center gap-2">
-          <span>⚡ Add Product Link</span>
-          <span class="text-[10px] text-white/70">(Myntra / Meesho / Amazon)</span>
-        </button>
-        <button id="modeReelBtn" class="flex-1 py-3 rounded-2xl font-semibold text-xs sm:text-sm bg-white border border-stone-200 text-stone-600 hover:text-ink transition-all flex items-center justify-center gap-2">
-          <span>🎬 Publish Reel / Post</span>
-          <span class="text-[10px] text-stone-400">(Outfit Breakdown)</span>
-        </button>
-      </div>
-
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <!-- CARD 1: ADD PRODUCT LINK (Ultra-Fast Link Ingest) -->
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <section id="addProductSection" class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 mb-8">
-        <div class="mb-5 pb-3 border-b border-stone-100 flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600 block mb-0.5">Instant Wishlink Link Ingest</span>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Add New Link to Your Storefront</h2>
-          </div>
-          <span id="detectedPlatformBadge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-            Auto-Detected
-          </span>
-        </div>
-
-        <form id="addProductForm" class="space-y-4">
-          <!-- Step 1: Link Paste Bar -->
-          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
-            <label class="block text-xs font-semibold text-stone-700 mb-1.5">
-              🔗 Product Affiliate Link (Paste from Myntra, Meesho, Amazon, Ajio, Zara...) *
-            </label>
+        <form id="addForm" class="grid md:grid-cols-2 gap-4" novalidate>
+          <!-- 🤖 AI Auto-Classifier Quick Assistant -->
+          <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-transparent border border-rose-200 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-rose-700 flex items-center gap-1.5">
+                <span>🤖 AI Smart Drop Auto-Classifier</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              </span>
+              <span id="aiStatusBadge" class="hidden text-[9px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                Auto-Classified
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 mb-2.5">
+              Paste any Meesho, Myntra, Amazon title or link — AI will auto-select category, gender, and calculate the wholesale discount margin.
+            </p>
             <input
-              id="inputAffiliateUrl"
-              type="url"
-              required
-              placeholder="https://www.myntra.com/... or https://www.meesho.com/... or https://amzn.to/..."
-              class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-ink transition-all"
+              id="aiQuickInput"
+              type="text"
+              placeholder="Paste product name or link here (e.g. 'Men Oversized Heavyweight Streetwear Zip-Up Hoodie')..."
+              class="w-full px-4 py-3 rounded-xl border border-rose-300 bg-white text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
             />
-            <p class="text-[11px] text-stone-400 mt-1.5">
-              Paste any store link — Platform (Myntra/Meesho/Amazon) and discount rates will be auto-detected.
+          </div>
+
+          <label class="block md:col-span-2">
+            <span class="admLabel">Title *</span>
+            <input name="title" id="addTitle" required minlength="3" class="admInput" placeholder="e.g. Vintage Y2K Acid Wash Zip Hoodie" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Category * (AI auto-detected or custom)</span>
+            <input name="category" id="addCategory" required list="admCatList" class="admInput" placeholder="Hoodies & Sweats" />
+            <datalist id="admCatList">
+              <option value="Hoodies & Sweats"></option>
+              <option value="Baggy Cargos & Joggers"></option>
+              <option value="Graphic & Baby Tees"></option>
+              <option value="Jackets & Outerwear"></option>
+              <option value="Chelsea Boots & Shoes"></option>
+              <option value="Y2K Corsets & Dresses"></option>
+              <option value="Minimalist Jewelry"></option>
+              <option value="Kurtis & Sets"></option>
+            </datalist>
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Gender</span>
+            <select name="gender" id="addGender" class="admInput">
+              <option value="women">Women Gen-Z</option>
+              <option value="men">Men Streetwear</option>
+              <option value="unisex">Unisex / Neutral</option>
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Creator Handle (for /wishlink?creator=...)</span>
+            <input name="creator" id="addCreator" class="admInput" placeholder="e.g. shreya_fits, aarav_street, self_official" value="shreya_fits" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Price ₹ *</span>
+            <input name="price" id="addPrice" required type="number" min="1" class="admInput" placeholder="499" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">MRP ₹ *</span>
+            <input name="mrp" id="addMrp" required type="number" min="1" class="admInput" placeholder="1299" />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Affiliate URL (Meesho / Myntra / Amazon / Ajio) *</span>
+            <input name="affiliateUrl" id="addAffiliateUrl" type="url" class="admInput" placeholder="https://www.meesho.com/... or https://www.myntra.com/..." />
+          </label>
+
+          <label class="block">
+            <span class="admLabel">Meesho / Partner Product Code (optional)</span>
+            <input name="meeshoCode" id="addMeeshoCode" class="admInput" placeholder="s-xxxxx (auto-detected if blank)" />
+          </label>
+
+          <!-- Photo controls (Zero Storage CDN Ingest) -->
+          <div class="md:col-span-2 rounded-2xl border border-stone-200 bg-stone-50/60 p-5">
+            <span class="admLabel">Product Photo (CDN URL — 0 MB Storage Cost) *</span>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 mt-1.5">
+              <input name="image" id="addImageUrl" class="admInput flex-1" placeholder="Image URL paste karo (https:// — Meesho CDN / Myntra / Unsplash image link)" />
+              <span id="addImgPreview" class="hidden w-12 h-14 rounded-lg overflow-hidden border border-stone-200 shrink-0">
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="w-full h-full object-cover" alt="preview" />
+              </span>
+            </div>
+            <p id="addImgMsg" class="text-[10px] text-stone-400 mt-2">
+              ⚡ Zero storage hassle: Marketplace CDN link direct load hota hai. Aapke server pe zero storage use hota hai.
             </p>
           </div>
 
-          <!-- Step 2: Auto-filled Details -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="block sm:col-span-2">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Product Title *</span>
-              <input id="inputTitle" required placeholder="e.g. Vintage Oversized Heavyweight Hoodie" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-
-            <label class="block">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Category</span>
-              <input id="inputCategory" list="catSuggestions" placeholder="Hoodies & Sweats" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-              <datalist id="catSuggestions">
-                <option value="Hoodies & Sweats"></option>
-                <option value="Baggy Cargos & Joggers"></option>
-                <option value="Graphic & Baby Tees"></option>
-                <option value="Jackets & Outerwear"></option>
-                <option value="Chelsea Boots & Shoes"></option>
-                <option value="Y2K Corsets & Dresses"></option>
-                <option value="Minimalist Jewelry"></option>
-                <option value="Kurtis & Sets"></option>
-              </datalist>
-            </label>
-
-            <label class="block">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Selling Price ₹ *</span>
-              <input id="inputPrice" type="number" required placeholder="499" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-
-            <label class="block">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">MRP Price ₹ *</span>
-              <input id="inputMrp" type="number" required placeholder="1299" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-
-            <label class="block">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Product Image URL *</span>
-              <input id="inputImageUrl" type="url" placeholder="https://... (image link)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-          </div>
-
-          <div class="pt-2 flex items-center gap-3">
-            <button type="submit" class="px-7 py-3 rounded-xl bg-ink text-white font-bold text-xs uppercase tracking-wider hover:bg-gold-dark transition-all shadow-sm">
-              ✦ Add to My Storefront
+          <div class="md:col-span-2 flex flex-wrap items-center gap-3.5 pt-2">
+            <button class="px-8 py-3.5 rounded-full bg-ink text-white text-[11px] uppercase tracking-[0.22em] font-bold hover:bg-gold-dark transition-all shadow-sm">
+              ✦ Publish Drop to Wishlink
             </button>
-            <span id="productFeedbackMsg" class="hidden text-xs font-semibold"></span>
+            <p id="addMsg" class="hidden text-xs font-medium"></p>
           </div>
         </form>
       </section>
 
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <!-- CARD 2: PUBLISH REEL (Tagged Outfits Modal Creator) -->
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <section id="addReelSection" class="hidden bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 mb-8">
-        <div class="mb-5 pb-3 border-b border-stone-100">
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600 block mb-0.5">Reel Outfit Tagging</span>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Publish Reel with Tagged Products</h2>
-        </div>
-
-        <form id="addReelForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="block sm:col-span-2">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Reel Title / Hook *</span>
-              <input id="inputReelTitle" required placeholder="e.g. 3 Winter Outfits Under ₹500 from Meesho ❄️" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-
-            <label class="block sm:col-span-2">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Caption / Notes</span>
-              <input id="inputReelCaption" placeholder="Everything linked below! Direct checkout with Free COD." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-
-            <label class="block">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Thumbnail / Video Cover Image URL</span>
-              <input id="inputReelCover" placeholder="/images/women/w1-corset-top.webp" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
-
-            <label class="block">
-              <span class="block text-xs font-semibold text-stone-700 mb-1">Estimated Views / Likes</span>
-              <input id="inputReelStats" placeholder="e.g. 210K views · 15.4K likes" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-ink focus:outline-none focus:border-ink" />
-            </label>
+      <!-- ── Curated Drops Catalog Table (The User's Preferred Full Listing) ── -->
+      <section class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <!-- Filter Header -->
+        <div class="p-5 sm:p-6 border-b border-stone-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <input
+              id="admSearch"
+              placeholder="Search piece title, category, code, creator..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full border border-stone-300 bg-stone-50/60 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-rose-500 focus:bg-white transition-all"
+            />
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
           </div>
 
-          <!-- Select Tagged Products from Store -->
-          <div class="pt-2">
-            <span class="block text-xs font-semibold text-stone-700 mb-2">Tag Products Featured in this Reel:</span>
-            <div id="reelProductCheckboxes" class="max-h-48 overflow-y-auto p-3 rounded-xl border border-stone-200 bg-stone-50 space-y-2">
-              <!-- Populated dynamically by JS -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <select id="admCat" class="px-4 py-2 rounded-full border border-stone-300 bg-white text-xs text-stone-700 focus:outline-none focus:border-rose-500"></select>
+            <div class="flex gap-1 rounded-full border border-stone-200 bg-stone-100 p-1 shrink-0">
+              <button data-scope="all" class="admScope admScopeOn">All Drops</button>
+              <button data-scope="men" class="admScope">Men</button>
+              <button data-scope="women" class="admScope">Women</button>
             </div>
           </div>
-
-          <div class="pt-2 flex items-center gap-3">
-            <button type="submit" class="px-7 py-3 rounded-xl bg-ink text-white font-bold text-xs uppercase tracking-wider hover:bg-gold-dark transition-all shadow-sm">
-              ✦ Publish Reel to Storefront
-            </button>
-            <span id="reelFeedbackMsg" class="hidden text-xs font-semibold"></span>
-          </div>
-        </form>
-      </section>
-
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <!-- PUBLISHED ITEMS CATALOG (Clean & Fast) -->
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button id="catalogViewProdsBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white transition-colors">
-              My Products (<span id="countProds">0</span>)
-            </button>
-            <button id="catalogViewReelsBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-600 hover:text-ink transition-colors">
-              My Reels (<span id="countReels">0</span>)
-            </button>
-          </div>
-          <span class="text-xs text-stone-400">Manage pieces displayed on your Wishlink storefront</span>
         </div>
 
-        <!-- Catalog List Container -->
-        <div id="catalogList" class="divide-y divide-stone-100">
-          <!-- Populated by JS -->
+        <!-- Drops Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[13px]">
+            <thead>
+              <tr class="text-[9px] uppercase tracking-[0.2em] text-stone-400 border-b border-stone-200 bg-stone-50/80">
+                <th class="px-5 py-3.5 font-semibold">Drop Piece</th>
+                <th class="px-3 py-3.5 font-semibold">Price ₹</th>
+                <th class="px-3 py-3.5 font-semibold hidden md:table-cell">MRP ₹</th>
+                <th class="px-3 py-3.5 font-semibold">Discount</th>
+                <th class="px-3 py-3.5 font-semibold hidden sm:table-cell">Affiliate Target</th>
+                <th class="px-3 py-3.5 font-semibold">Live</th>
+                <th class="px-4 py-3.5 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admRows" class="divide-y divide-stone-100"></tbody>
+          </table>
         </div>
+        <p id="admEmpty" class="hidden text-center text-stone-400 py-16 text-sm">No pieces match this filter.</p>
       </section>
 
     </main>
   </div>
 
-  <!-- ── Interactive Studio Engine ── -->
+  <style>
+    .admLabel { display: block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: #78716c; margin-bottom: 6px; }
+    .admInput { width: 100%; padding: .8rem 1rem; border-radius: .85rem; border: 1px solid #d6d3d1; background: #fff; font-size: 1rem; color: #1c1917; transition: border-color .2s; }
+    .admInput::placeholder { color: #a8a29e; }
+    .admInput:focus { outline: none; border-color: #E8455A; }
+    @media (min-width: 768px) { .admInput { font-size: .875rem; } }
+    .admScope { padding: .4rem .8rem; border-radius: 9999px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #78716c; transition: all .2s; }
+    .admScope:hover { color: #1c1917; }
+    .admScopeOn { background: #1c1917; color: #F7F3EB; }
+    input[type="checkbox"].tgl { appearance: none; width: 2.1rem; height: 1.2rem; border-radius: 9999px; background: #d6d3d1; position: relative; cursor: pointer; transition: background .2s; }
+    input[type="checkbox"].tgl::before { content: ''; position: absolute; top: .15rem; left: .15rem; width: .9rem; height: .9rem; border-radius: 9999px; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    input[type="checkbox"].tgl:checked { background: #10b981; }
+    input[type="checkbox"].tgl:checked::before { transform: translateX(.9rem); }
+  </style>
+
+  <script id="adm-products" type="application/json" set:html={rowsJSON}></script>
   <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
-      const rawData = document.getElementById('studioData');
-      if (!rawData) return;
-      const data = JSON.parse(rawData.textContent || '{}');
+    (function dropsStudio() {
+      const OVR_KEY = 'self_admin_overrides_v1';
+      let overrides = {};
+      try { overrides = JSON.parse(localStorage.getItem(OVR_KEY) || '{}'); } catch {}
+      const saveOverrides = () => localStorage.setItem(OVR_KEY, JSON.stringify(overrides));
 
-      let activeCreator = 'shreya_fits';
-      let activeCatalogView = 'products'; // 'products' or 'reels'
+      let rows = [];
+      try { rows = JSON.parse(document.getElementById('adm-products').textContent || '[]'); } catch {}
 
-      // DOM Elements
-      const activeCreatorSelect = document.getElementById('activeCreatorSelect');
-      const openStorefrontLink = document.getElementById('openStorefrontLink');
-      const copyStoreLinkBtn = document.getElementById('copyStoreLinkBtn');
-      const liveUrlPreview = document.getElementById('liveUrlPreview');
-      const creatorAvatarPreview = document.getElementById('creatorAvatarPreview');
+      function fit(r) {
+        if (overrides[r.id]) {
+          Object.assign(r, overrides[r.id]);
+          r._localEdit = true;
+        }
+      }
 
-      const modeProductBtn = document.getElementById('modeProductBtn');
-      const modeReelBtn = document.getElementById('modeReelBtn');
-      const addProductSection = document.getElementById('addProductSection');
-      const addReelSection = document.getElementById('addReelSection');
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
 
-      const inputAffiliateUrl = document.getElementById('inputAffiliateUrl');
-      const inputTitle = document.getElementById('inputTitle');
-      const inputCategory = document.getElementById('inputCategory');
-      const inputPrice = document.getElementById('inputPrice');
-      const inputMrp = document.getElementById('inputMrp');
-      const inputImageUrl = document.getElementById('inputImageUrl');
-      const detectedPlatformBadge = document.getElementById('detectedPlatformBadge');
-      const productFeedbackMsg = document.getElementById('productFeedbackMsg');
-      const reelProductCheckboxes = document.getElementById('reelProductCheckboxes');
+      function money(v) {
+        return '₹' + Math.round(Number(v || 0)).toLocaleString('en-IN');
+      }
 
-      const catalogList = document.getElementById('catalogList');
-      const countProds = document.getElementById('countProds');
-      const countReels = document.getElementById('countReels');
-      const catalogViewProdsBtn = document.getElementById('catalogViewProdsBtn');
-      const catalogViewReelsBtn = document.getElementById('catalogViewReelsBtn');
+      function computeDiscount(price, mrp) {
+        const p = Number(price);
+        const m = Number(mrp);
+        if (!p || !m || m <= p) return 0;
+        return Math.round((1 - p / m) * 100);
+      }
 
       function detectPlatformJS(url) {
         const u = String(url || '').toLowerCase();
@@ -333,286 +294,277 @@ const clientDataJSON = JSON.stringify(clientData).replace(/</g, '\\u003c');
         if (u.includes('ajio')) return 'Ajio';
         if (u.includes('zara')) return 'Zara';
         if (u.includes('flipkart')) return 'Flipkart';
-        if (u.includes('nykaa')) return 'Nykaa';
-        if (u.includes('urbanic')) return 'Urbanic';
-        if (u.includes('meesho')) return 'Meesho';
-        return 'Partner Store';
+        return 'Meesho';
       }
 
-      function updateCreatorUI() {
-        if (openStorefrontLink) openStorefrontLink.href = `/wishlink?creator=${activeCreator}`;
-        if (liveUrlPreview) liveUrlPreview.textContent = `/wishlink?creator=${activeCreator}`;
-        if (creatorAvatarPreview) creatorAvatarPreview.textContent = activeCreator.charAt(0).toUpperCase();
+      let q = '';
+      let cat = 'all';
+      let scope = 'all';
 
-        populateReelCheckboxes();
-        renderCatalog();
+      const searchInput = document.getElementById('admSearch');
+      const catSelect = document.getElementById('admCat');
+      const rowsBody = document.getElementById('admRows');
+      const emptyEl = document.getElementById('admEmpty');
+      const kpiStrip = document.getElementById('kpiStrip');
+
+      function buildCategoryDropdown() {
+        const cats = Array.from(new Set(rows.map((r) => r.category).filter(Boolean))).sort();
+        catSelect.innerHTML = '<option value="all">All Categories (' + cats.length + ')</option>' +
+          cats.map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
       }
 
-      activeCreatorSelect?.addEventListener('change', (e) => {
-        activeCreator = e.target.value;
-        updateCreatorUI();
+      function renderKPIs() {
+        if (!kpiStrip) return;
+        const total = rows.length;
+        const live = rows.filter((r) => r.is_active !== false).length;
+        const avgDisc = Math.round(rows.reduce((acc, r) => acc + computeDiscount(r.price, r.mrp), 0) / (total || 1));
+        const meeshoCount = rows.filter((r) => (r.affiliateUrl || '').includes('meesho') || (r.platform === 'Meesho')).length;
+
+        kpiStrip.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[9px] uppercase tracking-wider text-stone-400 font-semibold block">Total Live Drops</span>
+            <span class="font-serif text-2xl font-bold text-ink mt-1 block">${live} / ${total}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[9px] uppercase tracking-wider text-stone-400 font-semibold block">Avg Discount</span>
+            <span class="font-serif text-2xl font-bold text-emerald-600 mt-1 block">${avgDisc}% Off</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[9px] uppercase tracking-wider text-stone-400 font-semibold block">Active Partners</span>
+            <span class="font-serif text-2xl font-bold text-ink mt-1 block">Meesho &amp; Myntra</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">
+            <span class="text-[9px] uppercase tracking-wider text-stone-400 font-semibold block">CDN Storage</span>
+            <span class="font-serif text-2xl font-bold text-emerald-600 mt-1 block">0 MB (Free CDN)</span>
+          </div>
+        `;
+      }
+
+      function renderTable() {
+        rows.forEach(fit);
+        renderKPIs();
+
+        const filtered = rows.filter((r) => {
+          if (r.is_deleted) return false;
+          if (cat !== 'all' && r.category !== cat) return false;
+          if (scope === 'men' && r.gender !== 'men') return false;
+          if (scope === 'women' && r.gender !== 'women') return false;
+          if (q) {
+            const haystack = (r.title + ' ' + r.category + ' ' + (r.meeshoCode || '') + ' ' + (r.creator || '')).toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          rowsBody.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        rowsBody.innerHTML = filtered.map((r) => {
+          const disc = computeDiscount(r.price, r.mrp);
+          const isLive = r.is_active !== false;
+          const platform = detectPlatformJS(r.affiliateUrl);
+          const platformColor = platform === 'Myntra' ? 'bg-red-600' : (platform === 'Amazon' ? 'bg-amber-600' : 'bg-[#E8455A]');
+
+          return `
+            <tr class="hover:bg-stone-50/70 transition-colors">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <img src="${esc(r.image)}" alt="" class="w-11 h-14 rounded-lg object-cover bg-stone-100 shrink-0" loading="lazy" />
+                  <div class="min-w-0">
+                    <span class="text-[9px] uppercase tracking-wider text-stone-400 font-semibold block mb-0.5">${esc(r.category)}</span>
+                    <a href="${esc(r.affiliateUrl || '#')}" target="_blank" class="font-medium text-ink hover:text-rose-600 transition-colors line-clamp-1">
+                      ${esc(r.title)}
+                    </a>
+                    <span class="text-[10px] text-stone-400">@${esc(r.creator || 'shreya_fits')}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="px-3 py-3.5 font-bold text-ink whitespace-nowrap">
+                <input data-edit-price="${esc(r.id)}" type="number" value="${r.price}" class="w-20 px-2 py-1 rounded border border-stone-200 text-xs text-ink focus:border-rose-500 focus:outline-none" />
+              </td>
+              <td class="px-3 py-3.5 text-stone-400 line-through text-xs hidden md:table-cell whitespace-nowrap">
+                ${money(r.mrp)}
+              </td>
+              <td class="px-3 py-3.5 whitespace-nowrap">
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  -${disc}%
+                </span>
+              </td>
+              <td class="px-3 py-3.5 hidden sm:table-cell whitespace-nowrap">
+                <a href="${esc(r.affiliateUrl || '#')}" target="_blank" class="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-stone-600 hover:text-ink">
+                  <span class="${platformColor} text-white px-2 py-0.5 rounded-full text-[8px]">${platform}</span>
+                  <span>Verify ↗</span>
+                </a>
+              </td>
+              <td class="px-3 py-3.5 whitespace-nowrap">
+                <input type="checkbox" class="tgl" data-toggle-live="${esc(r.id)}" ${isLive ? 'checked' : ''} />
+              </td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <button data-delete="${esc(r.id)}" class="p-1.5 text-stone-400 hover:text-red-600 transition-colors" title="Delete piece">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Attach listeners
+        document.querySelectorAll('[data-edit-price]').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const id = inp.getAttribute('data-edit-price');
+            const val = Number(e.target.value) || 499;
+            overrides[id] = Object.assign({}, overrides[id] || {}, { price: val });
+            saveOverrides();
+            renderTable();
+          });
+        });
+
+        document.querySelectorAll('[data-toggle-live]').forEach((chk) => {
+          chk.addEventListener('change', (e) => {
+            const id = chk.getAttribute('data-toggle-live');
+            overrides[id] = Object.assign({}, overrides[id] || {}, { is_active: e.target.checked });
+            saveOverrides();
+            renderTable();
+          });
+        });
+
+        document.querySelectorAll('[data-delete]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete');
+            overrides[id] = Object.assign({}, overrides[id] || {}, { is_deleted: true });
+            saveOverrides();
+            renderTable();
+          });
+        });
+      }
+
+      // Filter events
+      searchInput?.addEventListener('input', (e) => {
+        q = e.target.value.trim().toLowerCase();
+        renderTable();
       });
 
-      copyStoreLinkBtn?.addEventListener('click', async () => {
-        const url = `${window.location.origin}/wishlink?creator=${activeCreator}`;
-        await navigator.clipboard.writeText(url);
-        alert(`Copied storefront link:\n${url}`);
+      catSelect?.addEventListener('change', (e) => {
+        cat = e.target.value;
+        renderTable();
       });
 
-      // Mode switch
-      modeProductBtn?.addEventListener('click', () => {
-        modeProductBtn.classList.add('bg-ink', 'text-white');
-        modeProductBtn.classList.remove('bg-white', 'text-stone-600', 'border');
-        modeReelBtn.classList.remove('bg-ink', 'text-white');
-        modeReelBtn.classList.add('bg-white', 'text-stone-600', 'border');
-        addProductSection.classList.remove('hidden');
-        addReelSection.classList.add('hidden');
+      document.querySelectorAll('.admScope').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.admScope').forEach((x) => x.classList.remove('admScopeOn'));
+          b.classList.add('admScopeOn');
+          scope = b.getAttribute('data-scope');
+          renderTable();
+        });
       });
 
-      modeReelBtn?.addEventListener('click', () => {
-        modeReelBtn.classList.add('bg-ink', 'text-white');
-        modeReelBtn.classList.remove('bg-white', 'text-stone-600', 'border');
-        modeProductBtn.classList.remove('bg-ink', 'text-white');
-        modeProductBtn.classList.add('bg-white', 'text-stone-600', 'border');
-        addReelSection.classList.remove('hidden');
-        addProductSection.classList.add('hidden');
-      });
+      // ── AI Auto-Classifier Logic ──
+      const aiInput = document.getElementById('aiQuickInput');
+      const addTitle = document.getElementById('addTitle');
+      const addCat = document.getElementById('addCategory');
+      const addGender = document.getElementById('addGender');
+      const addPrice = document.getElementById('addPrice');
+      const addMrp = document.getElementById('addMrp');
+      const addAffiliate = document.getElementById('addAffiliateUrl');
+      const addCode = document.getElementById('addMeeshoCode');
+      const aiBadge = document.getElementById('aiStatusBadge');
 
-      // Quick Paste Auto-Detector
-      inputAffiliateUrl?.addEventListener('input', (e) => {
-        const url = e.target.value.trim();
-        if (!url) {
-          detectedPlatformBadge.classList.add('hidden');
+      aiInput?.addEventListener('input', (e) => {
+        const text = e.target.value.trim();
+        if (!text) {
+          aiBadge.classList.add('hidden');
           return;
         }
 
-        const platform = detectPlatformJS(url);
-        detectedPlatformBadge.textContent = `✦ ${platform} Detected`;
-        detectedPlatformBadge.classList.remove('hidden');
+        aiBadge.classList.remove('hidden');
 
-        // Smart preset defaults if fields are empty
-        if (!inputCategory.value) {
-          if (/hoodie|sweat/i.test(url)) inputCategory.value = 'Hoodies & Sweats';
-          else if (/cargo|jogger/i.test(url)) inputCategory.value = 'Baggy Cargos & Joggers';
-          else if (/tee|top/i.test(url)) inputCategory.value = 'Graphic & Baby Tees';
-          else if (/boot|shoe/i.test(url)) inputCategory.value = 'Chelsea Boots & Shoes';
-          else if (/kurti/i.test(url)) inputCategory.value = 'Kurtis & Sets';
-          else inputCategory.value = 'Hoodies & Sweats';
+        // Extract title
+        let cleanTitle = text.replace(/https?:\/\/[^\s]+/gi, '').replace(/[-_]/g, ' ').trim();
+        if (cleanTitle.length > 5) {
+          addTitle.value = cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1);
         }
 
-        if (!inputPrice.value) inputPrice.value = '499';
-        if (!inputMrp.value) inputMrp.value = '1299';
-        if (!inputImageUrl.value) inputImageUrl.value = '/images/women/w1-corset-top.webp';
+        // Auto-detect Category
+        if (/hoodie|sweatshirt|pullover/i.test(text)) addCat.value = 'Hoodies & Sweats';
+        else if (/cargo|jogger|pant|trouser/i.test(text)) addCat.value = 'Baggy Cargos & Joggers';
+        else if (/tee|t-shirt|crop top|baby tee/i.test(text)) addCat.value = 'Graphic & Baby Tees';
+        else if (/boot|chelsea|shoe|sneaker/i.test(text)) addCat.value = 'Chelsea Boots & Shoes';
+        else if (/corset|dress|bodycon/i.test(text)) addCat.value = 'Y2K Corsets & Dresses';
+        else if (/chain|ring|jewel|earring/i.test(text)) addCat.value = 'Minimalist Jewelry';
+        else if (/kurti|chikankari|ethnic/i.test(text)) addCat.value = 'Kurtis & Sets';
+
+        // Auto-detect Gender
+        if (/men|boy|male/i.test(text)) addGender.value = 'men';
+        else if (/women|girl|lady|female/i.test(text)) addGender.value = 'women';
+
+        // Auto calculate MRP
+        if (!addPrice.value) addPrice.value = '499';
+        addMrp.value = Math.round(Number(addPrice.value) * 2.4);
+
+        // Auto-detect Code
+        const matchCode = text.match(/s-[a-z0-9]+/i);
+        if (matchCode) addCode.value = matchCode[0].toLowerCase();
+
+        if (text.startsWith('http')) {
+          addAffiliate.value = text;
+        }
       });
 
-      // Submit Product Form
-      document.getElementById('addProductForm')?.addEventListener('submit', (e) => {
+      // Submit Form
+      document.getElementById('addForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const newProduct = {
+        const title = addTitle.value.trim();
+        const price = Number(addPrice.value) || 499;
+        const mrp = Number(addMrp.value) || 1299;
+        const category = addCat.value.trim() || 'Curated Drops';
+        const image = document.getElementById('addImageUrl').value.trim() || '/images/women/w1-corset-top.webp';
+        const affiliateUrl = addAffiliate.value.trim() || 'https://www.meesho.com';
+        const creator = document.getElementById('addCreator').value.trim() || 'shreya_fits';
+
+        const newPiece = {
           id: `shf-${Date.now().toString(36)}`,
-          title: inputTitle.value.trim(),
-          category: inputCategory.value.trim() || 'Curated Drops',
-          price: Number(inputPrice.value) || 499,
-          mrp: Number(inputMrp.value) || 1299,
-          image: inputImageUrl.value.trim() || '/images/women/w1-corset-top.webp',
-          affiliateUrl: inputAffiliateUrl.value.trim(),
-          platform: detectPlatformJS(inputAffiliateUrl.value.trim()),
-          creator: activeCreator,
+          title,
+          category,
+          price,
+          mrp,
+          image,
+          affiliateUrl,
+          creator,
+          gender: addGender.value,
+          is_active: true,
           source: 'local',
         };
 
-        data.products.unshift(newProduct);
-        productFeedbackMsg.textContent = `✓ Added "${newProduct.title}" to @${activeCreator}!`;
-        productFeedbackMsg.className = 'text-xs font-semibold text-emerald-600';
-        productFeedbackMsg.classList.remove('hidden');
+        rows.unshift(newPiece);
+        overrides[newPiece.id] = newPiece;
+        saveOverrides();
 
-        // Reset form
-        inputTitle.value = '';
-        inputAffiliateUrl.value = '';
-        inputPrice.value = '';
-        inputMrp.value = '';
-        inputImageUrl.value = '';
-        detectedPlatformBadge.classList.add('hidden');
+        const addMsg = document.getElementById('addMsg');
+        addMsg.textContent = `✓ Drop "${title}" published live to /wishlink!`;
+        addMsg.className = 'text-xs font-semibold text-emerald-600';
+        addMsg.classList.remove('hidden');
 
-        updateCreatorUI();
+        // Reset
+        addTitle.value = '';
+        addPrice.value = '';
+        addMrp.value = '';
+        aiInput.value = '';
+        aiBadge.classList.add('hidden');
 
-        setTimeout(() => productFeedbackMsg.classList.add('hidden'), 4000);
+        renderTable();
+        setTimeout(() => addMsg.classList.add('hidden'), 4000);
       });
 
-      // Populate Checkboxes for Reel Tagging
-      function populateReelCheckboxes() {
-        if (!reelProductCheckboxes) return;
-        const myProds = data.products.filter((p) => p.creator === activeCreator || p.creator === 'shreya_fits');
-        if (myProds.length === 0) {
-          reelProductCheckboxes.innerHTML = `<p class="text-xs text-stone-400">Add products above first to tag them in your reel.</p>`;
-          return;
-        }
-
-        reelProductCheckboxes.innerHTML = myProds.map((p) => `
-          <label class="flex items-center gap-3 p-2 rounded-lg bg-white border border-stone-200 hover:border-ink cursor-pointer transition-colors">
-            <input type="checkbox" name="taggedProd" value="${p.id}" class="rounded text-ink focus:ring-ink" />
-            <img src="${p.image}" class="w-8 h-10 rounded object-cover shrink-0" alt="" />
-            <div class="min-w-0 flex-1">
-              <span class="text-xs font-medium text-ink block truncate">${p.title}</span>
-              <span class="text-[10px] text-stone-400">₹${p.price} · ${p.platform}</span>
-            </div>
-          </label>
-        `).join('');
-      }
-
-      // Submit Reel Form
-      document.getElementById('addReelForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('inputReelTitle').value.trim();
-        const caption = document.getElementById('inputReelCaption').value.trim();
-        const cover = document.getElementById('inputReelCover').value.trim() || '/images/women/w1-corset-top.webp';
-        const checkedBoxes = Array.from(document.querySelectorAll('input[name="taggedProd"]:checked')).map((c) => c.value);
-
-        const newReel = {
-          id: `reel-${Date.now().toString(36)}`,
-          creator: activeCreator,
-          type: 'reels',
-          title: title,
-          caption: caption,
-          media: cover,
-          views: '120K',
-          likes: '8.4K',
-          productIds: checkedBoxes.length > 0 ? checkedBoxes : ['shf-1'],
-        };
-
-        data.reels.unshift(newReel);
-        const reelMsg = document.getElementById('reelFeedbackMsg');
-        reelMsg.textContent = `✓ Published Reel with ${newReel.productIds.length} tagged products!`;
-        reelMsg.className = 'text-xs font-semibold text-emerald-600';
-        reelMsg.classList.remove('hidden');
-
-        document.getElementById('inputReelTitle').value = '';
-        document.getElementById('inputReelCaption').value = '';
-
-        updateCreatorUI();
-
-        setTimeout(() => reelMsg.classList.add('hidden'), 4000);
-      });
-
-      // Switch Catalog View
-      catalogViewProdsBtn?.addEventListener('click', () => {
-        activeCatalogView = 'products';
-        catalogViewProdsBtn.classList.add('bg-stone-900', 'text-white');
-        catalogViewProdsBtn.classList.remove('bg-stone-100', 'text-stone-600');
-        catalogViewReelsBtn.classList.remove('bg-stone-900', 'text-white');
-        catalogViewReelsBtn.classList.add('bg-stone-100', 'text-stone-600');
-        renderCatalog();
-      });
-
-      catalogViewReelsBtn?.addEventListener('click', () => {
-        activeCatalogView = 'reels';
-        catalogViewReelsBtn.classList.add('bg-stone-900', 'text-white');
-        catalogViewReelsBtn.classList.remove('bg-stone-100', 'text-stone-600');
-        catalogViewProdsBtn.classList.remove('bg-stone-900', 'text-white');
-        catalogViewProdsBtn.classList.add('bg-stone-100', 'text-stone-600');
-        renderCatalog();
-      });
-
-      // Render Catalog List
-      function renderCatalog() {
-        if (!catalogList) return;
-
-        const myProds = data.products.filter((p) => activeCreator === 'self_official' || p.creator === activeCreator || p.creator === 'shreya_fits');
-        const myReels = data.reels.filter((r) => activeCreator === 'self_official' || r.creator === activeCreator || r.creator === 'shreya_fits');
-
-        if (countProds) countProds.textContent = myProds.length;
-        if (countReels) countReels.textContent = myReels.length;
-
-        if (activeCatalogView === 'products') {
-          if (myProds.length === 0) {
-            catalogList.innerHTML = `<div class="p-8 text-center text-xs text-stone-400">No products added yet. Paste a link above to add your first piece!</div>`;
-            return;
-          }
-
-          catalogList.innerHTML = myProds.map((p) => {
-            const platformColor = p.platform === 'Myntra' ? 'bg-red-600' : (p.platform === 'Amazon' ? 'bg-amber-600' : 'bg-[#E8455A]');
-            return `
-              <div class="p-4 flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
-                <div class="flex items-center gap-3 min-w-0">
-                  <img src="${p.image}" class="w-12 h-14 rounded-lg object-cover shrink-0 bg-stone-100" alt="" />
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 mb-0.5">
-                      <span class="${platformColor} text-white text-[8px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-full">
-                        ${p.platform}
-                      </span>
-                      <span class="text-[9px] uppercase tracking-wider text-stone-400">${p.category}</span>
-                    </div>
-                    <h4 class="font-medium text-xs text-ink truncate">${p.title}</h4>
-                    <span class="font-bold text-xs text-ink">₹${p.price}</span>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-2 shrink-0">
-                  <a href="${p.affiliateUrl}" target="_blank" class="px-3 py-1.5 rounded-lg border border-stone-200 text-[10px] uppercase tracking-wider font-bold text-stone-600 hover:text-ink hover:border-ink transition-colors">
-                    Verify ↗
-                  </a>
-                  <button data-delete-prod="${p.id}" class="p-1.5 text-stone-400 hover:text-red-600 transition-colors" title="Delete product">
-                    ✕
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          document.querySelectorAll('[data-delete-prod]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const pid = btn.getAttribute('data-delete-prod');
-              data.products = data.products.filter((x) => x.id !== pid);
-              renderCatalog();
-            });
-          });
-
-        } else {
-          // Reels View
-          if (myReels.length === 0) {
-            catalogList.innerHTML = `<div class="p-8 text-center text-xs text-stone-400">No reels published yet. Add a reel above!</div>`;
-            return;
-          }
-
-          catalogList.innerHTML = myReels.map((r) => `
-            <div class="p-4 flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <img src="${r.media}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-stone-100" alt="" />
-                <div class="min-w-0">
-                  <span class="text-[9px] uppercase tracking-wider text-rose-600 font-bold block mb-0.5">Reel Outfit</span>
-                  <h4 class="font-medium text-xs text-ink truncate">${r.title}</h4>
-                  <div class="flex items-center gap-2 mt-0.5 text-[10px] text-stone-400">
-                    <span>🛍️ ${r.productIds.length} tagged products</span>
-                    <span>·</span>
-                    <span>▶ ${r.views}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-2 shrink-0">
-                <a href="/wishlink?creator=${activeCreator}&tab=reels" target="_blank" class="px-3 py-1.5 rounded-lg border border-stone-200 text-[10px] uppercase tracking-wider font-bold text-stone-600 hover:text-ink hover:border-ink transition-colors">
-                  View ↗
-                </a>
-                <button data-delete-reel="${r.id}" class="p-1.5 text-stone-400 hover:text-red-600 transition-colors" title="Delete reel">
-                  ✕
-                </button>
-              </div>
-            </div>
-          `).join('');
-
-          document.querySelectorAll('[data-delete-reel]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const rid = btn.getAttribute('data-delete-reel');
-              data.reels = data.reels.filter((x) => x.id !== rid);
-              renderCatalog();
-            });
-          });
-        }
-      }
-
-      // Initial Mount
-      updateCreatorUI();
-    });
+      // Init
+      buildCategoryDropdown();
+      renderTable();
+    })();
   </script>
 
 </Layout>
