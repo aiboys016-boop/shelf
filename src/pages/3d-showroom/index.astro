@@ -31,11 +31,11 @@ import SculpturalBodycon from '../../components/chambers/SculpturalBodycon.astro
       <!-- Dedicated Route Quick Link Button for Current Chamber -->
       <a 
         id="open-dedicated-page-btn" 
-        href="/3d-showroom/saree-vault" 
+        href="/3d-showroom/showroom-rack" 
         class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-studio-floor border border-border-hairline shadow-xs text-xs font-bold text-text-primary transition-all hover:border-accent-blue cursor-pointer"
       >
         <span class="material-symbols-outlined text-[16px] text-accent-blue">open_in_new</span>
-        <span id="dedicated-btn-text">Open Dedicated Chamber Page</span>
+        <span id="dedicated-btn-text">Open 3D Clothes Room Page ↗</span>
       </a>
     </div>
 
@@ -45,19 +45,16 @@ import SculpturalBodycon from '../../components/chambers/SculpturalBodycon.astro
         All Chambers (10)
       </button>
       <button onclick="filterCategory('men', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
-        Men's Streetwear (02, 05)
+        3D Clothes Rack (01)
       </button>
       <button onclick="filterCategory('women', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
-        Women's Couture (01, 10)
+        Women's Couture (02, 10)
       </button>
       <button onclick="filterCategory('outerwear', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
         Outerwear & Alpine (03, 08)
       </button>
       <button onclick="filterCategory('footwear', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
         Footwear & Runners (04)
-      </button>
-      <button onclick="filterCategory('capsules', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
-        Capsules & Athletic (07, 09)
       </button>
       <button onclick="filterCategory('virtual', this)" class="category-pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-text-muted hover:text-text-primary border border-border-hairline transition-all cursor-pointer whitespace-nowrap">
         Virtual Try-On (06)
@@ -66,11 +63,11 @@ import SculpturalBodycon from '../../components/chambers/SculpturalBodycon.astro
 
     <!-- Chamber Switcher Pills (Horizontal Scroll on Mobile) -->
     <div class="p-1 rounded-full bg-white/90 backdrop-blur-md border border-border-hairline shadow-sm flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar">
-      <button onclick="switchChamber('saree')" id="tab-saree" data-category="women" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer whitespace-nowrap">
-        01: Saree Vault
+      <button onclick="switchChamber('hoodie')" id="tab-hoodie" data-category="men" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-text-primary text-white shadow-xs cursor-pointer whitespace-nowrap">
+        01: 3D Clothes Rack ✦
       </button>
-      <button onclick="switchChamber('hoodie')" id="tab-hoodie" data-category="men" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
-        02: Showroom Rack
+      <button onclick="switchChamber('saree')" id="tab-saree" data-category="women" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
+        02: Saree Vault
       </button>
       <button onclick="switchChamber('puffer')" id="tab-puffer" data-category="outerwear" class="chamber-tab px-3.5 py-1.5 rounded-full text-xs font-medium text-text-muted hover:text-text-primary transition-all cursor-pointer whitespace-nowrap">
         03: Puffer Lightbox
@@ -99,12 +96,12 @@ import SculpturalBodycon from '../../components/chambers/SculpturalBodycon.astro
     </div>
 
     <!-- Chamber Display Containers -->
-    <div id="chamber-saree-container" class="chamber-view block">
-      <SareeVault />
+    <div id="chamber-hoodie-container" class="chamber-view block">
+      <HoodieRack />
     </div>
 
-    <div id="chamber-hoodie-container" class="chamber-view hidden">
-      <HoodieRack />
+    <div id="chamber-saree-container" class="chamber-view hidden">
+      <SareeVault />
     </div>
 
     <div id="chamber-puffer-container" class="chamber-view hidden">

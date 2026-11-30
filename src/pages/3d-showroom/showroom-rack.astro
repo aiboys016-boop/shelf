@@ -1,40 +1,87 @@
 ---
-// 3d-showroom/showroom-rack.astro - Dedicated Chamber 02 Page: Architectural Showroom Rack
+/**
+ * 3d-showroom/showroom-rack.astro — Dedicated 3D Virtual Clothes Room
+ */
 import Layout from '../../layouts/Layout.astro';
 import ShowroomRack from '../../components/chambers/ShowroomRack.astro';
 ---
 
-<Layout title="Chamber 02: Architectural Showroom Rack — SHELF.STORE" activeNav="showroom">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
-    <!-- Breadcrumb & Category Header -->
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="/3d-showroom" class="flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-studio-floor border border-border-hairline shadow-xs transition-colors" title="Back to All Chambers">
-          <span class="material-symbols-outlined text-[20px] text-text-primary">arrow_back</span>
+<Layout
+  title="SHELF. — 3D Virtual Clothes Room & Spatial Rail"
+  activeNav="showroom"
+  description="Explore curated streetwear and couture on our interactive 3D hanging clothes rack with real-time orbit and direct affiliate checkout."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    
+    <!-- Clean Minimalist Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div class="flex items-center gap-3.5">
+        <a
+          href="/wishlink"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-stone-100 border border-stone-200 shadow-xs transition-colors text-ink"
+          title="Back to Wishlink Creator Drops"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
         </a>
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary text-[10px] font-bold uppercase tracking-wider">Category: Men / Streetwear Architecture</span>
-            <span class="text-xs text-text-muted">Chamber 02 of 10</span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-600 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full">
+              Spatial Boutique
+            </span>
+            <span class="text-xs text-stone-400">SHELF. Interactive 3D Stage</span>
           </div>
-          <h1 class="text-xl md:text-2xl font-bold text-text-primary tracking-tight mt-0.5">
-            Architectural Showroom Rack & 3D Walkthrough
+          <h1 class="font-serif text-2xl md:text-3xl font-bold text-ink tracking-tight mt-1">
+            Virtual Clothes Room &amp; Rolling Rail
           </h1>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a href="/3d-showroom/streetwear-stage" class="px-3 py-1.5 rounded-full bg-white hover:bg-studio-floor border border-border-hairline text-xs font-semibold text-text-muted hover:text-text-primary transition-all">
-          Chamber 05: Fitting Stage →
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/wishlink"
+          class="px-4 py-2 rounded-full border border-stone-200 bg-white text-xs font-semibold text-stone-700 hover:text-ink hover:border-stone-400 transition-colors shadow-2xs"
+        >
+          ← Creator Drops
         </a>
-        <a href="/3d-showroom/mirror-hall" class="px-3 py-1.5 rounded-full bg-text-primary hover:bg-accent-blue text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5">
-          <span>Try on Avatar</span>
-          <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+        <a
+          href="/"
+          class="px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-stone-800 transition-colors shadow-xs"
+        >
+          Main Storefront ↗
         </a>
       </div>
     </div>
 
-    <!-- Live Component Container -->
+    <!-- The 3D Clothes Room Component -->
     <ShowroomRack />
+
+    <!-- Explanatory Value Props -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+      <div class="p-5 rounded-2xl bg-white border border-stone-200/80 shadow-2xs">
+        <span class="text-lg">🔄</span>
+        <h3 class="font-serif text-sm font-bold text-ink mt-2">360° Drag Orbit</h3>
+        <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+          Drag horizontally with your mouse or swipe on touchscreens to orbit the physical rack in 3D.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-white border border-stone-200/80 shadow-2xs">
+        <span class="text-lg">🧥</span>
+        <h3 class="font-serif text-sm font-bold text-ink mt-2">Real Hanging Cloth Swing</h3>
+        <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+          Hover or tap any hanger to watch the fabric swing forward in 3D with realistic physics and floor reflections.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-white border border-stone-200/80 shadow-2xs">
+        <span class="text-lg">🛍️</span>
+        <h3 class="font-serif text-sm font-bold text-ink mt-2">1-Tap Direct Checkout</h3>
+        <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+          Tap any hanging garment to inspect fabric weight, sizing, and buy directly via verified Meesho/Myntra partner links.
+        </p>
+      </div>
+    </div>
+
   </div>
 </Layout>
